@@ -17,7 +17,8 @@ import java.io.IOException;
  * Work continued on 13/04/26 by jonat and ahq
  */
 public class ScreenNavigator {
-
+    //ScreenNavigator defines a new Instance of a stage, ergo, all controllers should be using the same instance
+    //to prevent 'rebooting'
     private final Stage stage;
 
     private final BorderPane rootPane;
@@ -31,6 +32,7 @@ public class ScreenNavigator {
         this.stage = stage;
 
         // Use a border pane as the root component to allow children to be resizable.
+        // If we DON'T want it to be resizeable, using an AnchorPane should kill it
         rootPane = new BorderPane();
         rootPane.setPrefHeight(400);
         rootPane.setPrefWidth(600);

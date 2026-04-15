@@ -19,13 +19,18 @@ public class MainWindow extends Application {
      * @param primaryStage The current fxml stage, handled by javaFX Application class
      * @throws IOException if there is an issue loading fxml file
      */
+    // Cause we want ScreenNavigator to take over as the manager, we can define this as the start point,
+    // CHATGPT has reccomended using one singular screenNavigator instance to prevent the stage from being 'rebooted'
+    // ScreenNavigator intiially defines a new stage (base on which we load our fxml panes), so this is fair
     @Override
     public void start(Stage primaryStage) throws IOException {
-        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+        //To initally launch a different start stage, must change file and controller
+                                                        //We cannot JUST change this to load another page
+        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/setup.fxml"));
         Parent root = baseLoader.load();
 
-        MainController baseController = baseLoader.getController();
-        baseController.init(primaryStage);
+        SetupController baseController = baseLoader.getController(); //Controller here
+        //baseController.init(primaryStage);                         //Currently Setup doesn't have init (no fxml funct)
 
         primaryStage.setTitle("SENG201 Example App");
         Scene scene = new Scene(root, 600, 400);
