@@ -1,4 +1,52 @@
 package seng201.team0.gui;
 
-public class CharacterManagementController {
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+public class CharacterManagementController extends ScreenController{
+    @FXML private Button mainCharacter1;
+    @FXML private Button mainCharacter2;
+    @FXML private Button mainCharacter3;
+    @FXML private Button mainCharacter4;
+    @FXML private Button mainCharacter5;
+
+    @FXML private Button ReserveCharacter1;
+    @FXML private Button ReserveCharacter2;
+    @FXML private Button ReserveCharacter3;
+    @FXML private Button ReserveCharacter4;
+    @FXML private Button ReserveCharacter5;
+
+    @FXML private Label currentReserveAmount;
+    @FXML private Label goldAmount;
+
+    //Current Character Section:
+    @FXML private Button currentCharacter;
+
+    @FXML private Label currentCharacterName;
+    @FXML private Label currentCharacterStamina;
+    @FXML private Label currentCharacterPerception;
+    @FXML private Label currentCharacterPay;
+
+    @FXML private Button equipButton;
+    @FXML private Button swapCharacterButton;
+    @FXML private Button retireCharacterButton;
+
+    //Item Section:
+    @FXML private Label chosenItemName;
+    @FXML private Label chosenItemValue;
+    @FXML private Label chosenItemEffect;
+
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/characterManagement2.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Characters";
+    }
+    @FXML
+    private void initialize() {
+    }
 }

@@ -10,7 +10,7 @@ import seng201.team0.services.CounterService;
  * Controller for the main.fxml window
  * @author seng201 teaching team
  */
-public class MainController {
+public class MainController extends ScreenController{
 
     @FXML
     private Label defaultLabel;
@@ -33,6 +33,16 @@ public class MainController {
      * Method to call when our counter button is clicked
      *
      */
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/menu.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Menu";
+    }
+
     @FXML
     public void onButtonClicked() {
         System.out.println("Button has been clicked");

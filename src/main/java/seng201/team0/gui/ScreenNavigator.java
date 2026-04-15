@@ -37,27 +37,27 @@ public class ScreenNavigator {
         stage.setScene(new Scene(rootPane));
         stage.show();
     }
-
     /**
-     * Launches the setup screen.
-     *
-     * @param rocketManager The rocket manager used by the setup screen controller
-     */
-    public void launchSetupScreen(RocketManager rocketManager) {
-        ScreenController controller = new SetupScreenController(rocketManager);
-        launchScreen(controller);
-    }
+        PREVIOUS FUNCTIONS FROM TUTORIAL TWO, we can definitely create a generic 'loadScene' 
+         * Launches the setup screen.
+         *
+         * @param rocketManager The rocket manager used by the setup screen controller
 
-    /**
-     * Launches the main screen.
-     *
-     * @param rocketManager The rocket manager used by the main screen controller
-     */
-    public void launchMainScreen(RocketManager rocketManager) {
-        ScreenController controller = new MainScreenController(rocketManager);
-        launchScreen(controller);
-    }
+        public void launchSetupScreen(RocketManager rocketManager) {
+            ScreenController controller = new SetupScreenController(rocketManager);
+            launchScreen(controller);
+        }
 
+
+         * Launches the main screen.
+         *
+         * @param rocketManager The rocket manager used by the main screen controller
+
+        public void launchMainScreen(RocketManager rocketManager) {
+            ScreenController controller = new MainScreenController(rocketManager);
+            launchScreen(controller);
+        }
+    */
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.
@@ -69,6 +69,7 @@ public class ScreenNavigator {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));
             // Set a controller factory that returns the given ScreenController.
             // This allows us to have screen controllers that take argument(s) in their constructor.
+            // - Will need to discuss in further depth what this means, as having 'unknown' code is probably not great
             setupLoader.setControllerFactory(param -> controller);
             Parent setupParent  = setupLoader.load();
             rootPane.setCenter(setupParent);
