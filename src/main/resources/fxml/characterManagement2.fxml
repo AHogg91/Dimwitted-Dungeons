@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="292.8" minWidth="10.0" prefWidth="237.600048828125" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="344.7999633789063" minWidth="10.0" prefWidth="161.59995117187503" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="206.79999389648438" minHeight="10.0" prefHeight="133.9999755859375" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="238.80001831054685" minHeight="10.0" prefHeight="132.20002441406254" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="128.19998779296873" minHeight="10.0" prefHeight="120.99997558593748" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <VBox maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2">
+         <children>
+            <Label text="CURRENT TEAM:">
+               <font>
+                  <Font name="Papyrus" size="19.0" />
+               </font>
+            </Label>
+            <GridPane prefHeight="103.0" prefWidth="440.0" style="-fx-border-color: black;">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;">
+                     <children>
+                        <Button fx:id="mainCharacter1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="90.0" text="Main1" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                     <children>
+                        <Button fx:id="mainCharacter2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main2" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="2">
+                     <children>
+                        <Button fx:id="mainCharacter3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main3" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="3">
+                     <children>
+                        <Button fx:id="mainCharacter4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main4" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="4">
+                     <children>
+                        <Button fx:id="mainCharacter5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main5" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+         </children>
+         <GridPane.margin>
+            <Insets left="10.0" />
+         </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+         <children>
+            <HBox prefHeight="26.0" prefWidth="395.0">
+               <children>
+                  <Label prefHeight="34.0" prefWidth="131.0" text="RESERVES:">
+                     <HBox.margin>
+                        <Insets top="-3.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="Papyrus" size="16.0" />
+                     </font>
+                  </Label>
+                  <Pane prefHeight="34.0" prefWidth="166.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="currentReserveAmount" text="Current">
+                     <font>
+                        <Font name="Papyrus" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label text="/">
+                     <HBox.margin>
+                        <Insets top="-3.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="Papyrus" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label text="5">
+                     <font>
+                        <Font name="Papyrus" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane prefHeight="103.0" prefWidth="440.0" style="-fx-border-color: black;">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;">
+                                 <children>
+                                    <Button fx:id="reserveCharacter1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve1" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                     <children>
+                        <Button fx:id="reserveCharacter2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve2" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="2">
+                     <children>
+                        <Button fx:id="reserveCharacter3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve3" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="3">
+                     <children>
+                        <Button fx:id="reserveCharacter4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve4" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="4">
+                     <children>
+                        <Button fx:id="reserveCharacter5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve5" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </GridPane>
+         </children>
+         <padding>
+            <Insets left="10.0" />
+         </padding>
+         <GridPane.margin>
+            <Insets bottom="5.0" />
+         </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowSpan="2">
+         <children>
+            <HBox prefHeight="0.0" prefWidth="200.0">
+               <children>
+                  <Label text="Gold:">
+                     <HBox.margin>
+                        <Insets top="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Label fx:id="goldAmount" text=" Amount">
+                     <HBox.margin>
+                        <Insets top="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="backButton" mnemonicParsing="false" text="Back">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </HBox>
+            <GridPane prefHeight="250.0" prefWidth="138.0" style="-fx-border-color: black;">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Button fx:id="currentCharacter" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="86.0" prefWidth="136.0" text="Current Character" GridPane.hgrow="SOMETIMES" GridPane.vgrow="SOMETIMES" />
+                  <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
+                     <children>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Name:" />
+                              <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="currentCharacterName" text="Current Name">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Stamina:" />
+                              <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="currentCharacterStamina" text="Current Stamina">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Perception:" />
+                              <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="currentCharacterPerception" text="Current Perception">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Pay:" />
+                              <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="currentCharacterPay" text="Current Pay">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                              </Label>
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" top="5.0" />
+                     </padding>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <GridPane.margin>
+                        <Insets />
+                     </GridPane.margin>
+                  </VBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="2">
+                     <children>
+                        <Button fx:id="equipButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equip" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="swapCharacterButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Swap" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets bottom="5.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="retireCharacterButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Retire" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets bottom="5.0" right="5.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </GridPane>
+         </children>
+         <GridPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+         <children>
+            <Label text="ITEM STORAGE:">
+               <font>
+                  <Font name="Papyrus" size="13.0" />
+               </font>
+               <padding>
+                  <Insets top="-5.0" />
+               </padding>
+            </Label>
+            <ScrollPane prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER">
+               <content>
+                  <HBox prefHeight="100.0" prefWidth="395.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" text="Button">
+                           <padding>
+                              <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                  </HBox>
+               </content>
+            </ScrollPane>
+         </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <GridPane.margin>
+            <Insets bottom="5.0" left="10.0" />
+         </GridPane.margin>
+      </VBox>
+      <VBox prefHeight="88.0" prefWidth="180.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+         <children>
+            <HBox prefHeight="0.0" prefWidth="200.0">
+               <children>
+                  <Label text="Item Name:" />
+                  <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="chosenItemName" text="Name">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="0.0" prefWidth="200.0">
+               <children>
+                  <Label text="Sell Value:" />
+                  <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="chosenItemValue" text="Value">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="68.0" prefWidth="180.0">
+               <children>
+                  <Label text="Item Effects:" />
+                  <Label fx:id="chosenItemEffect" maxHeight="1.7976931348623157E308" prefHeight="58.0" prefWidth="82.0" text="This Item does some cool stuff +1 luck +1 cool" wrapText="true">
+                     <HBox.margin>
+                        <Insets left="15.0" right="15.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+         <GridPane.margin>
+            <Insets bottom="5.0" left="15.0" top="10.0" />
+         </GridPane.margin>
+      </VBox>
+   </children>
+</GridPane>

@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <GridPane layoutX="6.0" layoutY="35.0" prefHeight="103.0" prefWidth="440.0" style="-fx-border-color: black;">
@@ -68,7 +67,7 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" prefHeight="86.0" prefWidth="136.0" text="Current Character" />
+            <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" prefHeight="86.0" prefWidth="136.0" text="Current Character" />
             <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
                <children>
                   <Label text="Name:" />
