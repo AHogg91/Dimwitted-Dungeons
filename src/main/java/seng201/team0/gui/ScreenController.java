@@ -1,0 +1,31 @@
+package seng201.team0.gui;
+
+/**
+ * Abstract parent class for all UI controller classes.
+ * @author seng201 teaching team - initially
+ * @author jonat 13/04/26 onwards
+ */
+public abstract class ScreenController {
+    /**
+     *
+     *
+     *   Potentially will input all 'state controller' classes or one superclass that has individual copies of all
+     *
+     * */
+
+
+    /**
+     * Gets the FXML file that will be loaded for this controller.
+     *
+     * @return The full path to the FXML file for this controller
+     */
+    protected abstract String getFxmlFile();
+
+    /**
+     * Gets the screen title for this controller.
+     *
+     * @return The title to be displayed for this screen
+     */
+    protected abstract String getTitle();
+
+}

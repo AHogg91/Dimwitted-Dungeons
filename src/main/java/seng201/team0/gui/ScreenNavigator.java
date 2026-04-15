@@ -1,4 +1,81 @@
 package seng201.team0.gui;
 
-public class ScreenNavigator { // Implementing mostly using the framing from tutorial two
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+/**
+ * Class that handles navigation between various {@link ScreenController}s. This navigator
+ * uses a {@link BorderPane} layout for the root pane. A launched screen is placed in the
+ * center area of the border pane, replacing the previous screen if any.
+ *
+ * initial @author seng201 teaching team
+ * Work continued on 13/04/26 by jonat and ahq
+ */
+public class ScreenNavigator {
+
+    private final Stage stage;
+
+    private final BorderPane rootPane;
+
+    /**
+     * Creates a ScreenNavigator with the given stage.
+     *
+     * @param stage The JavaFX stage
+     */
+    public ScreenNavigator(Stage stage) {
+        this.stage = stage;
+
+        // Use a border pane as the root component to allow children to be resizable.
+        rootPane = new BorderPane();
+        rootPane.setPrefHeight(400);
+        rootPane.setPrefWidth(600);
+        stage.setScene(new Scene(rootPane));
+        stage.show();
+    }
+
+    /**
+     * Launches the setup screen.
+     *
+     * @param rocketManager The rocket manager used by the setup screen controller
+     */
+    public void launchSetupScreen(RocketManager rocketManager) {
+        ScreenController controller = new SetupScreenController(rocketManager);
+        launchScreen(controller);
+    }
+
+    /**
+     * Launches the main screen.
+     *
+     * @param rocketManager The rocket manager used by the main screen controller
+     */
+    public void launchMainScreen(RocketManager rocketManager) {
+        ScreenController controller = new MainScreenController(rocketManager);
+        launchScreen(controller);
+    }
+
+    /**
+     * Replaces the root border pane's center component with the screen defined by the given
+     * {@link ScreenController}.
+     *
+     * @param controller The JavaFX screen controller for the screen to be launched
+     */
+    private void launchScreen(ScreenController controller) {
+        try {
+            FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));
+            // Set a controller factory that returns the given ScreenController.
+            // This allows us to have screen controllers that take argument(s) in their constructor.
+            setupLoader.setControllerFactory(param -> controller);
+            Parent setupParent  = setupLoader.load();
+            rootPane.setCenter(setupParent);
+            stage.setTitle(controller.getTitle());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
+
