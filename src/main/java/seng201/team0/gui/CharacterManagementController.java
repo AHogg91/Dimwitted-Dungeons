@@ -40,6 +40,11 @@ public class CharacterManagementController extends ScreenController{
     @FXML private Label chosenItemValue;
     @FXML private Label chosenItemEffect;
 
+    @FXML
+    private void onBackButtonClicked(){
+        navigator.launchScreen(new SetupController(navigator));
+        //will need to implement some 'unloading' of all given variables
+    }
     @Override
     protected String getFxmlFile() {
         return "/fxml/characterManagement2.fxml";

@@ -69,10 +69,13 @@ public class ScreenNavigator {
     public void launchScreen(ScreenController controller) { //Has to be public to be accessed by Controllers
         try {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));
+            //System.out.println(controller.getFxmlFile());
             // Set a controller factory that returns the given ScreenController.
             // This allows us to have screen controllers that take argument(s) in their constructor.
             // - Will need to discuss in further depth what this means, as having 'unknown' code is probably not great
-            setupLoader.setControllerFactory(param -> controller);
+
+            //setupLoader.setControllerFactory(param -> controller);
+            setupLoader.setController(controller);
             Parent setupParent  = setupLoader.load();
             rootPane.setCenter(setupParent);
             stage.setTitle(controller.getTitle());
