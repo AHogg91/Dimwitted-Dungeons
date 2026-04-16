@@ -56,12 +56,12 @@
             </VBox>
          </children>
       </GridPane>
-      <Button fx:id="toShopButton" layoutX="49.0" layoutY="325.0" mnemonicParsing="false" text="SHOP" />
-      <Button fx:id="toCharacterManagement" layoutX="118.0" layoutY="325.0" mnemonicParsing="false" text="CHARACTER MANAGEMENT" />
+      <Button fx:id="toShopButton" onAction="#onToShopButtonClicked" layoutX="49.0" layoutY="325.0" mnemonicParsing="false" text="SHOP" />
+      <Button fx:id="toCharacterManagement" onAction="#onToCharacterManagementClicked" layoutX="118.0" layoutY="325.0" mnemonicParsing="false" text="CHARACTER MANAGEMENT" />
       <Label layoutX="452.0" layoutY="329.0" />
       <Button fx:id="toNextExpedition" layoutX="442.0" layoutY="325.0" mnemonicParsing="false" text=" NEXT EXPEDITION" />
       <Label layoutX="466.0" layoutY="23.0" text="GOLD:" />
-      <Button fx:id="backButton" layoutX="23.0" layoutY="19.0" mnemonicParsing="false" text="BACK" />
+      <Button fx:id="backButton" onAction="#onBackButtonClicked" layoutX="23.0" layoutY="19.0" mnemonicParsing="false" text="BACK" />
       <HBox layoutX="240.0" layoutY="31.0" prefHeight="26.0" prefWidth="117.0">
          <children>
             <Label text="Expedition" />

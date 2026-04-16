@@ -1,10 +1,12 @@
-package seng201.team0.gui;
+package seng201.team0.gui.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import seng201.team0.gui.ScreenController;
+import seng201.team0.gui.ScreenNavigator;
 
-public class CharacterManagementController extends ScreenController{
+public class CharacterManagementController extends ScreenController {
     public CharacterManagementController(ScreenNavigator navigator){
         super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }
@@ -42,7 +44,7 @@ public class CharacterManagementController extends ScreenController{
 
     @FXML
     private void onBackButtonClicked(){
-        navigator.launchScreen(new SetupController(navigator));
+        navigator.launchScreen(new HallController(navigator));
         //will need to implement some 'unloading' of all given variables
     }
     @Override

@@ -1,11 +1,12 @@
-package seng201.team0.gui;
+package seng201.team0.gui.controllers;
 
 import javafx.fxml.FXML;
 
-import java.awt.*; //I don't think this does anything (it got loaded automatically)
 import javafx.scene.control.Button;
+import seng201.team0.gui.ScreenController;
+import seng201.team0.gui.ScreenNavigator;
 
-public class SetupController extends ScreenController{
+public class SetupController extends ScreenController {
     public SetupController(ScreenNavigator navigator){
         super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }                     //And construct super-wise with a navigator, allowing each Controller to load the next scene
@@ -17,7 +18,7 @@ public class SetupController extends ScreenController{
      */
     @FXML
     private void onStartGameButtonClicked(){
-        navigator.launchScreen(new CharacterManagementController(navigator));
+        navigator.launchScreen(new HallController(navigator));
         // creates a new controller using the current navigator, so we only use one instance
 
     }
