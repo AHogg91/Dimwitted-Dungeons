@@ -12,6 +12,12 @@ public abstract class ScreenController {
      *   Potentially will input all 'state controller' classes or one superclass that has individual copies of all
      *
      * */
+    protected final ScreenNavigator navigator;
+
+    public ScreenController(ScreenNavigator navigator) {
+        this.navigator = navigator;
+    }
+
 
 
     /**

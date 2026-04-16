@@ -66,7 +66,7 @@ public class ScreenNavigator {
      *
      * @param controller The JavaFX screen controller for the screen to be launched
      */
-    private void launchScreen(ScreenController controller) {
+    public void launchScreen(ScreenController controller) { //Has to be public to be accessed by Controllers
         try {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));
             // Set a controller factory that returns the given ScreenController.

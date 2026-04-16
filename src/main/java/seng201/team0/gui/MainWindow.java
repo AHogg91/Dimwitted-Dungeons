@@ -24,8 +24,10 @@ public class MainWindow extends Application {
     // ScreenNavigator intiially defines a new stage (base on which we load our fxml panes), so this is fair
     @Override
     public void start(Stage primaryStage) throws IOException {
+        ScreenNavigator navigator = new ScreenNavigator(primaryStage);
+        navigator.launchScreen(new SetupController(navigator));
         //To initally launch a different start stage, must change file and controller
-                                                        //We cannot JUST change this to load another page
+        /*                                                //We cannot JUST change this to load another page
         FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/setup.fxml"));
         Parent root = baseLoader.load();
 
@@ -36,6 +38,7 @@ public class MainWindow extends Application {
         Scene scene = new Scene(root, 600, 400);
         primaryStage.setScene(scene);
         primaryStage.show();
+    }*/
     }
 
     /**

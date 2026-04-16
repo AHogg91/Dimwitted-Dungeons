@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class CharacterManagementController extends ScreenController{
+    public CharacterManagementController(ScreenNavigator navigator){
+        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
+    }
     @FXML private Button mainCharacter1;
     @FXML private Button mainCharacter2;
     @FXML private Button mainCharacter3;
