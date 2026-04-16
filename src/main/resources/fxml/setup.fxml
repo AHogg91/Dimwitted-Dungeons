@@ -2,249 +2,260 @@
 
 <!-- test -->
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25">
   <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="339.0" minWidth="10.0" percentWidth="50.0" prefWidth="300.0" />
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="307.0" minWidth="10.0" percentWidth="50.0" prefWidth="300.0" />
+    <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
+    <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="65.0" minHeight="10.0" prefHeight="65.0" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="40.0" minHeight="0.0" prefHeight="15.0" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="150.0" minHeight="165.0" prefHeight="200.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints vgrow="NEVER" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER" />
   </rowConstraints>
    <children>
-      <Label alignment="CENTER" text="Welcome to (gamename)!" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+      <Label text="Welcome To (gamename)!" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
          <font>
-            <Font size="31.0" />
+            <Font size="21.0" />
          </font>
       </Label>
-      <TextField GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+         <children>
+            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Choose guild name:">
+               <VBox.margin>
+                  <Insets left="5.0" />
+               </VBox.margin>
+            </Label>
+            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Must be between 5-15 characters">
+               <VBox.margin>
+                  <Insets left="5.0" />
+               </VBox.margin>
+            </Label>
+         </children>
+      </VBox>
+      <TextField fx:id="chooseGuildName" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <GridPane.margin>
-            <Insets left="10.0" right="10.0" />
+            <Insets left="5.0" right="5.0" />
          </GridPane.margin>
       </TextField>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="15.0" GridPane.rowIndex="1">
-         <children>
-            <Label text="Choose guild name:">
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </Label>
-            <Label text="Must be between 3 and 15 characters long" />
-         </children>
+      <Label text="Choose difficulty" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <GridPane.margin>
             <Insets />
          </GridPane.margin>
-      </VBox>
-      <Label alignment="CENTER" text="Choose Difficulty:" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+      </Label>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+         <children>
+            <Button fx:id="easyButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Easy" HBox.hgrow="ALWAYS" />
+            <Button fx:id="normalButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Normal" HBox.hgrow="ALWAYS" />
+            <Button fx:id="hardButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Hard" HBox.hgrow="ALWAYS" />
+         </children>
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </GridPane.margin>
+      </HBox>
+      <Label text="Choose 3 starting adventurers" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+      <Label text="Selected: " GridPane.halignment="LEFT" GridPane.rowIndex="3">
+         <GridPane.margin>
+            <Insets left="5.0" />
          </GridPane.margin>
       </Label>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.vgrow="NEVER">
+      <HBox maxHeight="143.0" spacing="5.0" GridPane.columnSpan="2" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.valignment="TOP" GridPane.vgrow="NEVER">
          <children>
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="50.0" text="Easy" HBox.hgrow="ALWAYS" />
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="50.0" text="Normal" HBox.hgrow="ALWAYS" />
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="50.0" text="Hard" HBox.hgrow="ALWAYS" />
+            <VBox maxHeight="140.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="advName0" alignment="CENTER" maxWidth="1.7976931348623157E308" text="advname0">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advStam0" text="Stamina0:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPerc0" text="Perception0:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advHire0" text="Hiring Cost0:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPay0" text="Pay0:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_CENTER">
+                     <children>
+                        <Button fx:id="advBuy0" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox maxHeight="140.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="advName1" alignment="CENTER" maxWidth="1.7976931348623157E308" text="advname1" />
+                  <Label fx:id="advStam1" text="Stamina1:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPerc1" text="Perception1:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advHire1" text="Hiring Cost1:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPay1" text="Pay1:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_CENTER">
+                     <children>
+                        <Button fx:id="advBuy1" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                     </children>
+                     <padding>
+                        <Insets bottom="5.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox maxHeight="140.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="advName2" alignment="CENTER" maxWidth="1.7976931348623157E308" text="advname2">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advStam2" text="Stamina2:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPerc2" text="Perception2:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advHire2" text="Hiring Cost2:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPay2" text="Pay2:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_CENTER">
+                     <children>
+                        <Button fx:id="advBuy2" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox maxHeight="140.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="advName3" alignment="CENTER" maxWidth="1.7976931348623157E308" text="advname3" />
+                  <Label fx:id="advStam3" text="Stamina3:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPerc3" text="Perception3:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advHire3" text="Hiring Cost3:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPay3" text="Pay3:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_CENTER">
+                     <children>
+                        <Button fx:id="advBuy3" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox maxHeight="140.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="advName4" alignment="CENTER" maxWidth="1.7976931348623157E308" text="advname4" />
+                  <Label fx:id="advStam4" text="Stamina4:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPerc4" text="Perception4:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advHire4" text="Hiring Cost4:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="advPay4" text="Pay4:">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_CENTER">
+                     <children>
+                        <Button fx:id="advBuy4" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
          </children>
          <GridPane.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </GridPane.margin>
       </HBox>
-      <HBox alignment="CENTER" fillHeight="false" spacing="10.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
-         <children>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="120.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Name" />
-                  <Label text="Stamina: ">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Perception:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Hiring Cost:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Pay:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="TOP_CENTER" fillHeight="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="NEVER">
-                     <children>
-                        <Button alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Select" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="120.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Name" />
-                  <Label text="Stamina: ">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Perception:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Hiring Cost:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Pay:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="TOP_CENTER" fillHeight="false" VBox.vgrow="NEVER">
-                     <children>
-                        <Button mnemonicParsing="false" text="Select" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="120.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Name" />
-                  <Label text="Stamina: ">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Perception:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Hiring Cost:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Pay:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="TOP_CENTER" fillHeight="false" VBox.vgrow="NEVER">
-                     <children>
-                        <Button mnemonicParsing="false" text="Select" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="120.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Name" />
-                  <Label text="Stamina: ">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Perception:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Hiring Cost:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Pay:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="TOP_CENTER" fillHeight="false" VBox.vgrow="NEVER">
-                     <children>
-                        <Button mnemonicParsing="false" text="Select" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="120.0" spacing="5.0" style="-fx-border-color: black;" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Name" />
-                  <Label text="Stamina: ">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Perception:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Hiring Cost:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Pay:">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="TOP_CENTER" fillHeight="false" VBox.vgrow="NEVER">
-                     <children>
-                        <Button mnemonicParsing="false" text="Select" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-         </children>
-         <padding>
-            <Insets left="10.0" right="10.0" />
-         </padding>
-      </HBox>
-      <Label maxHeight="1.7976931348623157E308" text="Choose 3 adventurers" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.vgrow="ALWAYS" />
-      <Label text="Selected: " GridPane.rowIndex="3">
+      <Button fx:id="startGameButton" mnemonicParsing="false" text="Start Game" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets bottom="5.0" top="5.0" />
          </GridPane.margin>
-      </Label>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="5">
-         <children>
-            <Button fx:id="startGameButton" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="25.0" prefWidth="164.0" text="Start Game" textAlignment="CENTER" HBox.hgrow="ALWAYS">
-               <HBox.margin>
-                  <Insets bottom="10.0" left="200.0" right="200.0" top="10.0" />
-               </HBox.margin>
-            </Button>
-         </children>
-      </HBox>
+      </Button>
    </children>
 </GridPane>
