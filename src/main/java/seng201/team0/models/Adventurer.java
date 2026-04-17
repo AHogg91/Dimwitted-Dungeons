@@ -1,15 +1,21 @@
 package seng201.team0.models;
 
-public class Character {
+public class Adventurer {
     private final String name;
     private int stamina;
     private int perception;
+    private int hireCost;
+    private int pay;
 
-    public Character(String name, int stamina, int perception) {
+    public Adventurer(String name, int stamina, int perception, int hireCost, int pay) {
         this.name = name;
         this.stamina = stamina;
         this.perception = perception;
+        this.hireCost = hireCost;
+        this.pay = pay;
+
     }
+
     public String getName() {
         return name;
     }
@@ -18,5 +24,11 @@ public class Character {
     }
     public int getPerception() {
         return perception;
+    }
+    public int getHireCost() {
+        return hireCost;
+    }
+    public int getPay() {
+        return pay;
     }
 }
