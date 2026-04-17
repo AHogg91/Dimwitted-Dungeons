@@ -11,6 +11,41 @@ public class GuildHallController extends ScreenController {
     public GuildHallController(ScreenNavigator navigator){
         super(navigator);
     }
+
+    //adventurer shop
+    @FXML private Label advName0, advName1, advName2, advName3, advName4;
+    @FXML private Label advStam0, advStam1, advStam2, advStam3, advStam4;
+    @FXML private Label advPerc0, advPerc1, advPerc2, advPerc3, advPerc4;
+    @FXML private Label advHire0, advHire1, advHire2, advHire3, advHire4;
+    @FXML private Label advPay0, advPay1, advPay2, advPay3, advPay4;
+    @FXML private Button advBuy0, advBuy1, advBuy2, advBuy3, advBuy4;
+
+    //item shop
+    @FXML private Label itemName0, itemName1, itemName2, itemName3, itemName4;
+    @FXML private Label itemCost0, itemCost1, itemCost2, itemCost3, itemCost4;
+    @FXML private Label itemDesc0, itemDesc1, itemDesc2, itemDesc3, itemDesc4;
+    @FXML private Button itemBuy0, itemBuy1, itemBuy2, itemBuy3, itemBuy4;
+
+    //misc
+    @FXML private Label goldLabel;
+    @FXML private Button backButton;
+
+    @FXML
+    private void onBackButtonClicked() {
+        navigator.launchScreen(new HallController(navigator));
+        //unloading stuff later
+    }
+
+    @FXML
+    private void handleBuyAdv() { //to implement
+
+    }
+
+    @FXML
+    private void handleBuyItem() { //to implement
+
+    }
+
     @Override
     protected String getFxmlFile() {
         return "/fxml/guild_hall.fxml";
