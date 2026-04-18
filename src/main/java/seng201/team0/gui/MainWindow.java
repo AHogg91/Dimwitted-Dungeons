@@ -3,6 +3,7 @@ package seng201.team0.gui;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import seng201.team0.gui.controllers.SetupController;
+import seng201.team0.models.GameState;
 
 import java.io.IOException;
 
@@ -22,6 +23,7 @@ public class MainWindow extends Application {
     // ScreenNavigator intiially defines a new stage (base on which we load our fxml panes), so this is fair
     @Override
     public void start(Stage primaryStage) throws IOException {
+        GameState gameState = new GameState();
         ScreenNavigator navigator = new ScreenNavigator(primaryStage);
         navigator.launchScreen(new SetupController(navigator));
         //To initally launch a different start stage, must change file and controller

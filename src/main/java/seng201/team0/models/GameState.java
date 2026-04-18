@@ -1,0 +1,90 @@
+package seng201.team0.models;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Basic gameState class
+ * Need item class to finish
+ * decide on difficulty amount
+ * may need to change throwing exceptions but ok for now
+ */
+public class GameState {
+
+    private int gold;
+    private int difficulty;
+
+    private List<Adventurer> activeParty;
+    private List<Adventurer> reserveParty;
+
+    // add item storage variable
+
+    private int completedExpeditions;
+
+    public GameState() {
+        this.gold = 1000; //can change starting amount later
+        this.difficulty = 1; // 1: Normal, we need to decide value for hard/easy
+        this.activeParty = new ArrayList<>();
+        this.reserveParty = new ArrayList<>();
+        //item constructor
+        this.completedExpeditions = 0;
+    }
+
+    //gold methods
+    public int getGold() {
+        return gold;
+    }
+    public void addGold(int amount) {
+        this.gold += amount; //may need exception if amount negative
+    }
+    public void spendGold(int amount) {
+        if (amount > gold) throw new IllegalStateException("Not enough gold");
+        this.gold -= amount;
+    }
+
+    //difficulty methods
+    public int getDifficulty() {
+        return this.difficulty;
+    }
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    //basic party methods
+    public List<Adventurer> getActiveParty() {
+        return this.activeParty;
+    }
+    public void addToParty(Adventurer adventurer) {
+        if (activeParty.size() >= 5) throw new IllegalStateException("Party full");
+        activeParty.add(adventurer);
+    }
+    public void removeFromParty(Adventurer adventurer) {
+        activeParty.remove(adventurer);
+    }
+
+    public List<Adventurer> getReserveParty() {
+        return this.reserveParty;
+    }
+    public void addToReserves(Adventurer adventurer) {
+        if (reserveParty.size() >= 5) throw new IllegalStateException("Reserve Party Full");
+        reserveParty.add(adventurer);
+    }
+    public void removeFromReserves(Adventurer adventurer) {
+        reserveParty.remove(adventurer);
+    }
+
+    //item methods
+
+    public int getCompletedExpeditions() {
+        return completedExpeditions;
+    }
+    public void completeExpedition() {
+        this.completedExpeditions ++;
+    }
+
+
+
+
+
+
+}
