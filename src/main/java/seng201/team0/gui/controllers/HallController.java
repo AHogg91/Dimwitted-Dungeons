@@ -12,10 +12,22 @@ public class HallController extends ScreenController {
     public HallController(ScreenNavigator navigator){
         super(navigator);
     }
-    @FXML
-    private Button toCharacterManagement;
+    @FXML private Label expedition1Name;
+    @FXML private Label expedition2Name;
+    @FXML private Label expedition3Name;
+
+    @FXML private Button expedition1Button;
+    @FXML private Button expedition2Button;
+    @FXML private Button expedition3Button;
+
     @FXML private Button toShopButton;
+    @FXML private Button toCharacterManagement;
+    @FXML private Button toNextExpedition;
     @FXML private Button backButton;
+
+    @FXML private Label expeditionsFinished;
+    @FXML private Label totalExpeditions;
+    @FXML private Label goldAmount;
 
     @FXML
     private void onToCharacterManagementClicked(){
