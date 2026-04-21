@@ -79,6 +79,7 @@ public class ScreenNavigator {
             Parent setupParent  = setupLoader.load();
             rootPane.setCenter(setupParent);
             stage.setTitle(controller.getTitle());
+            stage.setResizable(false); //Locks Screen Size
         } catch (IOException e) {
             e.printStackTrace();
         }
