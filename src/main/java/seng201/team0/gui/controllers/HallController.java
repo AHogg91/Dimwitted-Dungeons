@@ -8,6 +8,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
+import java.awt.event.ActionEvent;
+
 public class HallController extends ScreenController {
     public HallController(ScreenNavigator navigator){
         super(navigator);
@@ -32,6 +34,11 @@ public class HallController extends ScreenController {
     @FXML
     private void onToCharacterManagementClicked(){
         navigator.launchScreen(new CharacterManagementController(navigator));
+    }
+
+    @FXML
+    private void onNextExpeditionClicked() {
+        //need to implement
     }
     @FXML
     private void onToShopButtonClicked(){
