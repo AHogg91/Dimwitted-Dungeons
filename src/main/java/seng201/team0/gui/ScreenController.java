@@ -1,5 +1,7 @@
 package seng201.team0.gui;
 
+import seng201.team0.models.GameState;
+
 /**
  * Abstract parent class for all UI controller classes.
  * @author seng201 teaching team - initially
@@ -13,9 +15,11 @@ public abstract class ScreenController {
      *
      * */
     protected final ScreenNavigator navigator;
+    protected final GameState gameState;
 
-    public ScreenController(ScreenNavigator navigator) {
+    public ScreenController(ScreenNavigator navigator, GameState gameState) {
         this.navigator = navigator;
+        this.gameState = gameState;
     }
 
 

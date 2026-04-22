@@ -32,11 +32,9 @@ public class SetupController extends ScreenController {
     private Button startGameButton;
 
     private SetUpService setUpService;
-    private GameState gameState;
 
     public SetupController(ScreenNavigator navigator, GameState gameState){
-        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
-        this.gameState = gameState;
+        super(navigator, gameState); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
         setUpService = new SetUpService();
     }//And construct super-wise with a navigator, allowing each Controller to load the next scene
 

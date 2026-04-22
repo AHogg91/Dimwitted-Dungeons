@@ -9,10 +9,8 @@ import javafx.scene.control.Label;
 import seng201.team0.models.GameState;
 
 public class GuildHallController extends ScreenController {
-    private GameState gameState;
     public GuildHallController(ScreenNavigator navigator, GameState gameState){
-        super(navigator);
-        this.gameState = gameState;
+        super(navigator, gameState);
     }
 
     //adventurer shop

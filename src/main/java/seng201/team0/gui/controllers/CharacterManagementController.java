@@ -8,10 +8,8 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.GameState;
 
 public class CharacterManagementController extends ScreenController {
-    private GameState gameState;
     public CharacterManagementController(ScreenNavigator navigator, GameState gameState){
-        super(navigator);
-        this.gameState = gameState;
+        super(navigator, gameState);
         //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }
     @FXML private Button mainCharacter1;

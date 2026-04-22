@@ -11,10 +11,8 @@ import seng201.team0.models.GameState;
 
 import java.awt.event.ActionEvent;
 public class HallController extends ScreenController {
-    private GameState gameState;
     public HallController(ScreenNavigator navigator, GameState gameState){
-        super(navigator);
-        this.gameState = gameState;
+        super(navigator, gameState);
     }
     @FXML private Label expedition1Name;
     @FXML private Label expedition2Name;

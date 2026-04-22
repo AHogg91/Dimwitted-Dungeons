@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import seng201.team0.models.GameState;
 import seng201.team0.services.CounterService;
 
 /**
@@ -11,8 +12,8 @@ import seng201.team0.services.CounterService;
  * @author seng201 teaching team
  */
 public class MainController extends ScreenController{
-    public MainController(ScreenNavigator navigator){
-        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
+    public MainController(ScreenNavigator navigator, GameState gameState){
+        super(navigator, gameState); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }
     @FXML
     private Label defaultLabel;
