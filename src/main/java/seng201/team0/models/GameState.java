@@ -11,8 +11,9 @@ import java.util.List;
  */
 public class GameState {
 
+    private String guildName;
     private int gold;
-    private int difficulty;
+    private double difficulty;
 
     private List<Adventurer> activeParty;
     private List<Adventurer> reserveParty;
@@ -22,12 +23,21 @@ public class GameState {
     private int completedExpeditions;
 
     public GameState() {
+        this.guildName = "";
         this.gold = 1000; //can change starting amount later
         this.difficulty = 1; // 1: Normal, we need to decide value for hard/easy
         this.activeParty = new ArrayList<>();
         this.reserveParty = new ArrayList<>();
         //item constructor
         this.completedExpeditions = 0;
+    }
+
+    //guild name methods
+    public String getGuildName() {
+        return guildName;
+    }
+    public void setGuildName(String name) {
+        guildName = name;
     }
 
     //gold methods
@@ -43,10 +53,10 @@ public class GameState {
     }
 
     //difficulty methods
-    public int getDifficulty() {
+    public double getDifficulty() {
         return this.difficulty;
     }
-    public void setDifficulty(int difficulty) {
+    public void setDifficulty(double difficulty) {
         this.difficulty = difficulty;
     }
 
@@ -75,6 +85,7 @@ public class GameState {
 
     //item methods
 
+    //expedition methods
     public int getCompletedExpeditions() {
         return completedExpeditions;
     }

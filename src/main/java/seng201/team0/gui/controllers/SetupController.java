@@ -8,14 +8,14 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.GameState;
+import seng201.team0.services.SetUpService;
 
-
+import static javafx.scene.paint.Color.RED;
 public class SetupController extends ScreenController {
-    public SetupController(ScreenNavigator navigator){
-        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
-    }                     //And construct super-wise with a navigator, allowing each Controller to load the next scene
 
     @FXML private TextField chooseGuildName;
+    @FXML private Label errorGuildName;
 
     @FXML private Button easyButton, normalButton, hardButton;
 
@@ -31,12 +31,26 @@ public class SetupController extends ScreenController {
     @FXML
     private Button startGameButton;
 
+    private SetUpService setUpService;
+    private GameState gameState;
+
+    public SetupController(ScreenNavigator navigator, GameState gameState){
+        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
+        this.gameState = gameState;
+        setUpService = new SetUpService();
+    }//And construct super-wise with a navigator, allowing each Controller to load the next scene
+
     /**
      * Loads the CharacterManagementScreen, will probably need to 'Lock' this, waiting for Characters, name, difficulty.
      */
     @FXML
     private void onStartGameButtonClicked(){
-        navigator.launchScreen(new HallController(navigator));
+        if (!setUpService.isValidGuildName(chooseGuildName.getText())) {
+            errorGuildName.setTextFill(RED);
+            return;
+        }
+        gameState.setGuildName(chooseGuildName.getText());
+        navigator.launchScreen(new HallController(navigator, gameState));
         // creates a new controller using the current navigator, so we only use one instance
 
     }

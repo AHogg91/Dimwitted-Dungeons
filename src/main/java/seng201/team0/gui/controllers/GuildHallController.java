@@ -6,10 +6,13 @@ import seng201.team0.gui.ScreenNavigator;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import seng201.team0.models.GameState;
 
 public class GuildHallController extends ScreenController {
-    public GuildHallController(ScreenNavigator navigator){
+    private GameState gameState;
+    public GuildHallController(ScreenNavigator navigator, GameState gameState){
         super(navigator);
+        this.gameState = gameState;
     }
 
     //adventurer shop
@@ -32,7 +35,7 @@ public class GuildHallController extends ScreenController {
 
     @FXML
     private void onBackButtonClicked() {
-        navigator.launchScreen(new HallController(navigator));
+        navigator.launchScreen(new HallController(navigator, gameState));
         //unloading stuff later
     }
 

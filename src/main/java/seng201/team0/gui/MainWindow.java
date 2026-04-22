@@ -25,7 +25,7 @@ public class MainWindow extends Application {
     public void start(Stage primaryStage) throws IOException {
         GameState gameState = new GameState();
         ScreenNavigator navigator = new ScreenNavigator(primaryStage);
-        navigator.launchScreen(new SetupController(navigator));
+        navigator.launchScreen(new SetupController(navigator, gameState));
         //To initally launch a different start stage, must change file and controller
         /*                                                //We cannot JUST change this to load another page
         FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/setup.fxml"));

@@ -7,12 +7,14 @@ import seng201.team0.gui.ScreenNavigator;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import seng201.team0.models.GameState;
 
 import java.awt.event.ActionEvent;
-
 public class HallController extends ScreenController {
-    public HallController(ScreenNavigator navigator){
+    private GameState gameState;
+    public HallController(ScreenNavigator navigator, GameState gameState){
         super(navigator);
+        this.gameState = gameState;
     }
     @FXML private Label expedition1Name;
     @FXML private Label expedition2Name;
@@ -33,7 +35,7 @@ public class HallController extends ScreenController {
 
     @FXML
     private void onToCharacterManagementClicked(){
-        navigator.launchScreen(new CharacterManagementController(navigator));
+        navigator.launchScreen(new CharacterManagementController(navigator, gameState));
     }
 
     @FXML
@@ -42,11 +44,11 @@ public class HallController extends ScreenController {
     }
     @FXML
     private void onToShopButtonClicked(){
-        navigator.launchScreen(new GuildHallController(navigator));
+        navigator.launchScreen(new GuildHallController(navigator, gameState));
     }
     @FXML
     private void onBackButtonClicked(){
-        navigator.launchScreen(new SetupController(navigator));
+        navigator.launchScreen(new SetupController(navigator, gameState));
     }
 
     @Override
@@ -56,6 +58,6 @@ public class HallController extends ScreenController {
 
     @Override
     protected String getTitle() {
-        return "Where to next?";
+        return gameState.getGuildName() + " Guild Menu";
     }
 }

@@ -5,10 +5,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.GameState;
 
 public class CharacterManagementController extends ScreenController {
-    public CharacterManagementController(ScreenNavigator navigator){
-        super(navigator); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
+    private GameState gameState;
+    public CharacterManagementController(ScreenNavigator navigator, GameState gameState){
+        super(navigator);
+        this.gameState = gameState;
+        //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }
     @FXML private Button mainCharacter1;
     @FXML private Button mainCharacter2;
@@ -44,7 +48,7 @@ public class CharacterManagementController extends ScreenController {
 
     @FXML
     private void onBackButtonClicked(){
-        navigator.launchScreen(new HallController(navigator));
+        navigator.launchScreen(new HallController(navigator, gameState));
         //will need to implement some 'unloading' of all given variables
     }
     @Override

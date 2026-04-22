@@ -36,7 +36,7 @@
                   <Insets left="5.0" />
                </VBox.margin>
             </Label>
-            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Must be between 5-15 characters">
+            <Label fx:id="errorGuildName" alignment="CENTER" maxWidth="1.7976931348623157E308" text="Must be between 5-15 characters">
                <VBox.margin>
                   <Insets left="5.0" />
                </VBox.margin>
