@@ -59,9 +59,9 @@
       <Button fx:id="toCharacterManagement" layoutX="118.0" layoutY="325.0" mnemonicParsing="false" onAction="#onToCharacterManagementClicked" text="CHARACTER MANAGEMENT" />
       <Label layoutX="452.0" layoutY="329.0" />
       <Button fx:id="toNextExpedition" layoutX="442.0" layoutY="325.0" mnemonicParsing="false" onAction="#onNextExpeditionClicked" text=" NEXT EXPEDITION" />
-      <Label layoutX="466.0" layoutY="23.0" text="GOLD:" />
+      <Label fx:id="goldAmount" layoutX="466.0" layoutY="24.0" text="GOLD:" />
       <Button fx:id="backButton" layoutX="23.0" layoutY="19.0" mnemonicParsing="false" onAction="#onBackButtonClicked" text="BACK" />
-      <HBox layoutX="240.0" layoutY="31.0" prefHeight="26.0" prefWidth="117.0">
+      <HBox layoutX="241.0" layoutY="24.0" prefHeight="26.0" prefWidth="117.0">
          <children>
             <Label text="Expedition" />
             <Pane maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
@@ -70,6 +70,5 @@
             <Label fx:id="totalExpeditions" text="total" />
          </children>
       </HBox>
-      <Label fx:id="goldAmount" layoutX="500.0" layoutY="22.0" text="goldamount" />
    </children>
 </AnchorPane>

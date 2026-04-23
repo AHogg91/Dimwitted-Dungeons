@@ -48,23 +48,18 @@
             <Insets left="5.0" right="5.0" />
          </GridPane.margin>
       </TextField>
-      <Label text="Choose difficulty" GridPane.halignment="CENTER" GridPane.rowIndex="3">
-         <GridPane.margin>
-            <Insets />
-         </GridPane.margin>
-      </Label>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
          <children>
-            <Button fx:id="easyButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Easy" HBox.hgrow="ALWAYS" />
-            <Button fx:id="normalButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Normal" HBox.hgrow="ALWAYS" />
-            <Button fx:id="hardButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="80.0" text="Hard" HBox.hgrow="ALWAYS" />
+            <Button fx:id="easyButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEasyClicked" prefWidth="80.0" text="Easy" HBox.hgrow="ALWAYS" />
+            <Button fx:id="normalButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNormalClicked" prefWidth="80.0" text="Normal" HBox.hgrow="ALWAYS" />
+            <Button fx:id="hardButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onHardClicked" prefWidth="80.0" text="Hard" HBox.hgrow="ALWAYS" />
          </children>
          <GridPane.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </GridPane.margin>
       </HBox>
       <Label text="Choose 3 starting adventurers" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
-      <Label text="Selected: " GridPane.halignment="LEFT" GridPane.rowIndex="4">
+      <Label fx:id="adventurersSelected" text="Selected: " GridPane.halignment="LEFT" GridPane.rowIndex="4">
          <GridPane.margin>
             <Insets left="5.0" />
          </GridPane.margin>
@@ -296,5 +291,16 @@
             <Insets left="5.0" right="5.0" />
          </GridPane.margin>
       </Slider>
+      <Label fx:id="goldAmount" text="Gold:" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+         <GridPane.margin>
+            <Insets right="5.0" />
+         </GridPane.margin>
+      </Label>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="3">
+         <children>
+            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Choose difficulty:" />
+            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Normal is default" />
+         </children>
+      </VBox>
    </children>
 </GridPane>

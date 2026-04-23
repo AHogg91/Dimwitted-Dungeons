@@ -27,6 +27,8 @@ public class SetupController extends ScreenController {
     @FXML private Label advHire0, advHire1, advHire2, advHire3, advHire4;
     @FXML private Label advPay0, advPay1, advPay2, advPay3, advPay4;
     @FXML private Button advBuy0, advBuy1, advBuy2, advBuy3, advBuy4;
+    @FXML private Label adventurersSelected;
+    @FXML private Label goldAmount;
 
     @FXML
     private Button startGameButton;
@@ -35,8 +37,27 @@ public class SetupController extends ScreenController {
 
     public SetupController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
-        setUpService = new SetUpService();
+        setUpService = new SetUpService(gameState);
     }//And construct super-wise with a navigator, allowing each Controller to load the next scene
+
+    public void initialize() {
+        goldAmount.setText("Gold: " + gameState.getGold());
+    }
+
+    @FXML
+    private void onEasyClicked() {
+        setUpService.setDifficulty(1.5);
+    }
+
+    @FXML
+    private void onNormalClicked() {
+        setUpService.setDifficulty(1);
+    }
+
+    @FXML
+    private void onHardClicked() {
+        setUpService.setDifficulty(0.5);
+    }
 
     /**
      * Loads the CharacterManagementScreen, will probably need to 'Lock' this, waiting for Characters, name, difficulty.
@@ -48,6 +69,7 @@ public class SetupController extends ScreenController {
             return;
         }
         gameState.setGuildName(chooseGuildName.getText());
+        gameState.setExpeditionsAmount((int) expeditionsSlider.getValue());
         navigator.launchScreen(new HallController(navigator, gameState));
         // creates a new controller using the current navigator, so we only use one instance
 

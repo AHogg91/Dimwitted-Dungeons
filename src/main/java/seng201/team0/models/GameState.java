@@ -21,6 +21,7 @@ public class GameState {
     // add item storage variable
 
     private int completedExpeditions;
+    private int expeditionsAmount;
 
     public GameState() {
         this.guildName = "";
@@ -30,6 +31,7 @@ public class GameState {
         this.reserveParty = new ArrayList<>();
         //item constructor
         this.completedExpeditions = 0;
+        this.expeditionsAmount = 5; //minimum amount
     }
 
     //guild name methods
@@ -91,6 +93,12 @@ public class GameState {
     }
     public void completeExpedition() {
         this.completedExpeditions ++;
+    }
+    public int getExpeditionsAmount() {
+        return expeditionsAmount;
+    }
+    public void setExpeditionsAmount(int amount) {
+        this.expeditionsAmount = amount;
     }
 
 

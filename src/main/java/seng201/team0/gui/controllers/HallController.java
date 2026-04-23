@@ -31,6 +31,12 @@ public class HallController extends ScreenController {
     @FXML private Label totalExpeditions;
     @FXML private Label goldAmount;
 
+    public void initialize() {
+        expeditionsFinished.setText(gameState.getCompletedExpeditions() + "");
+        totalExpeditions.setText(gameState.getExpeditionsAmount() + "");
+        goldAmount.setText("Gold: " + gameState.getGold());
+    }
+
     @FXML
     private void onToCharacterManagementClicked(){
         navigator.launchScreen(new CharacterManagementController(navigator, gameState));
