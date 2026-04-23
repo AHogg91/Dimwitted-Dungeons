@@ -20,8 +20,10 @@ import java.util.List;
 public class ExpeditionController extends ScreenController{
     private Expedition testExpedition; //in future will have expedition be randomly picked from list
     private List<ExpeditionOption> options;
+    private ExpeditionOption chosenOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
+        this.chosenOption = null;
         this.testExpedition=new Expedition("You walk into ENGCore, where do you go?",
                 Arrays.asList(
                         new ExpeditionOption("Mechanical", gameState, true, "Stamina",
@@ -58,12 +60,33 @@ public class ExpeditionController extends ScreenController{
     @FXML private Button makeExpeditionChoice;
 
     public void initialize() {
-
+        List <javafx.scene.control.Button> buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4);
         expeditionDescription.setText(testExpedition.getExpeditionMessage());
-        expeditionOption1.setText(options.get(0).getName());
-        expeditionOption2.setText(options.get(1).getName());
-        expeditionOption3.setText(options.get(2).getName());
-        expeditionOption4.setText(options.get(3).getName());
+        for (int i = 0;i<options.size();i++){
+            buttons.get(i).setText(options.get(i).getName());
+        } //I understand how to limit the amount of buttons appearing, but not how to stop their 'actions' from being implemented
+
+    }
+    @FXML
+    public void onOption1Clicked(){
+        this.chosenOption=options.get(0);
+    }
+    @FXML
+    public void onOption2Clicked(){
+        this.chosenOption=options.get(1);
+    }
+    @FXML
+    public void onOption3Clicked(){
+        this.chosenOption=options.get(2);
+    }
+    @FXML
+    public void onOption4Clicked(){
+        this.chosenOption=options.get(3);
+    }
+    @FXML
+    public void onMakeExpeditionChoiceClicked(){
+        //this.chosenOption.attemptOption(gameState);
+        System.out.println(this.chosenOption.getName());
     }
 
     @Override

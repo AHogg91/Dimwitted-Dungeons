@@ -74,7 +74,7 @@ public class ScreenNavigator {
             // This allows us to have screen controllers that take argument(s) in their constructor.
             // - Will need to discuss in further depth what this means, as having 'unknown' code is probably not great
 
-            //setupLoader.setControllerFactory(param -> controller);
+            setupLoader.setControllerFactory(param -> controller);
             setupLoader.setController(controller);
             Parent setupParent  = setupLoader.load();
             rootPane.setCenter(setupParent);
