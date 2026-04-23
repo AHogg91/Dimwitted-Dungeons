@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import seng201.team0.services.AdventurerService;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,8 +17,9 @@ public class GameState {
     private int gold;
     private double difficulty;
 
-    private List<Adventurer> activeParty;
-    private List<Adventurer> reserveParty;
+    private final AdventurerService adventurerService;
+    private final List<Adventurer> activeParty;
+    private final List<Adventurer> reserveParty;
 
     // add item storage variable
 
@@ -27,6 +30,7 @@ public class GameState {
         this.guildName = "";
         this.gold = 1000; //can change starting amount later
         this.difficulty = 1; // 1: Normal, we need to decide value for hard/easy
+        this.adventurerService = new AdventurerService(this);
         this.activeParty = new ArrayList<>();
         this.reserveParty = new ArrayList<>();
         //item constructor
