@@ -9,8 +9,10 @@ public class ExpeditionOption {
     private String failureMessage;
     private int statChange; //keeping int here, although probably better in the future to change
     private PartyService partyService;
+    private String optionDescription;
 
     public ExpeditionOption(String optionDescription, GameState gameState, boolean allPartyCheck,String stat,String successMessage,String failureMessage, int statChange){
+        this.optionDescription = optionDescription;
         this.allPartyCheck=allPartyCheck;
         this.stat=stat;
         this.successMessage = successMessage;
@@ -33,5 +35,10 @@ public class ExpeditionOption {
             //get random character and checkStamina against some threshold
             }
         }
+
+    public String getName() {
+        return this.optionDescription;
+    }
+
 }
 

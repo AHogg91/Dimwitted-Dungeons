@@ -44,7 +44,8 @@ public class HallController extends ScreenController {
 
     @FXML
     private void onNextExpeditionClicked() {
-        //need to implement
+        //need to
+        navigator.launchScreen(new ExpeditionController(navigator,gameState));
     }
     @FXML
     private void onToShopButtonClicked(){
