@@ -16,6 +16,17 @@ public class Adventurer {
 
     }
 
+    /*public void decreaseStamina(int stamina){
+        this.stamina -= stamina; //will need a check here to either throw error or retire characters
+    }
+    public void increaseStamina(int stamina){
+        // shall discuss whether or not having two seperate methods is better
+        this.stamina += stamina;
+    }*/
+    public void changeStamina(int stamina){
+        this.stamina += stamina;
+    }
+
     public String getName() {
         return name;
     }
@@ -30,5 +41,9 @@ public class Adventurer {
     }
     public int getPay() {
         return pay;
+    }
+    @Override
+    public String toString() {
+        return "(" + name + ", " + stamina + ")";
     }
 }

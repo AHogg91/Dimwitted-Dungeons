@@ -16,4 +16,30 @@ public class PartyService {
         }
         return totalStamina;
     }
+    public int partyTotalPerception(){
+        int totalPerception = 0;
+        for (Adventurer adventurer: this.activeParty){
+            totalPerception+=adventurer.getPerception();
+        }
+        return totalPerception;
+    }
+    public int partyTotalPay(){
+        int totalPay = 0;
+        for (Adventurer adventurer: this.activeParty){
+            totalPay+=adventurer.getPay();
+        }
+        return totalPay;
+    }
+    public void changePartyStamina(int stamina){
+        for (Adventurer adventurer: this.activeParty){
+            adventurer.changeStamina(stamina);
+        }
+    }
+    public void printParty(){
+        for (Adventurer adventurer: this.activeParty){
+            System.out.println(adventurer);
+        }
+    }
+    // I imagine if we're going the 'certain items allow different expeditionOptions' then we need to check if anyone has items
+
 }

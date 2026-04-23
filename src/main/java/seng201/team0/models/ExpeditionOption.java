@@ -1,13 +1,37 @@
 package seng201.team0.models;
 
+import seng201.team0.services.PartyService;
+
 public class ExpeditionOption {
     private boolean allPartyCheck;
     private String stat;
     private String successMessage;
     private String failureMessage;
+    private int statChange; //keeping int here, although probably better in the future to change
+    private PartyService partyService;
 
-    private double statChange;
-    public void attemptOption(GameState gameState){
-
+    public ExpeditionOption(String optionDescription, GameState gameState, boolean allPartyCheck,String stat,String successMessage,String failureMessage, int statChange){
+        this.allPartyCheck=allPartyCheck;
+        this.stat=stat;
+        this.successMessage = successMessage;
+        this.failureMessage=failureMessage;
+        this.statChange=statChange; //bit long of a constructor,
+        this.partyService = new PartyService(gameState.getActiveParty());
     }
+    public void attemptOption(GameState gameState){
+        if (allPartyCheck){
+            if (this.partyService.partyTotalStamina() > statChange*gameState.getDifficulty()) {
+                gameState.addGold(statChange);
+                System.out.println("does work, twat");
+                partyService.changePartyStamina((int) (((double) statChange) / partyService.activeParty.toArray().length)); //THIS is why we should change stats to double
+            }
+            else{
+                System.out.println("didn't work, twat");
+                }
+            }
+        else{
+            //get random character and checkStamina against some threshold
+            }
+        }
 }
+
