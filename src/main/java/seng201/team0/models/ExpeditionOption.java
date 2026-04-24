@@ -21,7 +21,10 @@ public class ExpeditionOption {
         this.partyService = new PartyService(gameState.getActiveParty());
     }
     public void attemptOption(GameState gameState){
-        if (allPartyCheck){
+        gameState.addGold(50); //Just a test for now, difficult to work on attemptOption as well as get FXML to work
+        System.out.println(gameState.getGold());
+    }
+        /*if (allPartyCheck){
             if (this.partyService.partyTotalStamina() > statChange*gameState.getDifficulty()) {
                 gameState.addGold(statChange);
                 System.out.println("does work, twat");
@@ -34,11 +37,12 @@ public class ExpeditionOption {
         else{
             //get random character and checkStamina against some threshold
             }
-        }
+        }*/
 
     public String getName() {
         return this.optionDescription;
     }
+    public String getSuccessMessage() {return this.successMessage;}
 
 }
 

@@ -21,29 +21,18 @@ public class ExpeditionController extends ScreenController{
     private Expedition testExpedition; //in future will have expedition be randomly picked from list
     private List<ExpeditionOption> options;
     private ExpeditionOption chosenOption;
+    private List <javafx.scene.control.Button> buttons;
+    private Boolean confirmedOption = false;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
         this.chosenOption = null;
-        this.testExpedition=new Expedition("You walk into ENGCore, where do you go?",
-                Arrays.asList(
-                        new ExpeditionOption("Mechanical", gameState, true, "Stamina",
-                                "You accurately differentiate a ball bearing to a fidget spinner",
-                                "You fall down a flight of stairs", 50),
-
-                        new ExpeditionOption("Electrical", gameState, true, "Stamina",
-                                "You successfully rewire the system and gain respect",
-                                "You short-circuit everything and look like an idiot", 50),
-
-                        new ExpeditionOption("Civil", gameState, true, "Stamina",
-                                "Your structure holds perfectly under pressure",
-                                "Your structure collapses embarrassingly", 50),
-
-                        new ExpeditionOption("Software", gameState, true, "Stamina",
-                                "Your code runs flawlessly on the first try",
-                                "Your code crashes immediately in front of everyone", 50)
-                ));
+        this.testExpedition=new Expedition(gameState);
         this.options = testExpedition.getExpeditionOptions();
-        System.out.println(options);
+        System.out.println(this.options);
+
+
+        //System.out.println(this.buttons.get(0).getText());
+        //Cannot set buttonlist in constructor
     }
 
     @FXML private Label expeditionsFinished;
@@ -51,42 +40,80 @@ public class ExpeditionController extends ScreenController{
     @FXML private Label expeditionDescription;
     @FXML private Label goldAmount;
 
-    @FXML private VBox optionsContainer; //I'm not sure how we're going to do "dynamic" buttons (2-4)
+    @FXML private VBox optionsContainer; //For dynamic systems, I'm thinking we just get length of expedition options, and
     @FXML private Button expeditionOption1;
     @FXML private Button expeditionOption2;
     @FXML private Button expeditionOption3;
     @FXML private Button expeditionOption4;
-
+    @FXML private Label chosenOptionMessage;
     @FXML private Button makeExpeditionChoice;
 
     public void initialize() {
-        List <javafx.scene.control.Button> buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4);
+        this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4);
+        expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
+        totalExpeditions.setText(gameState.getExpeditionsAmount()+"");
         expeditionDescription.setText(testExpedition.getExpeditionMessage());
         for (int i = 0;i<options.size();i++){
             buttons.get(i).setText(options.get(i).getName());
         } //I understand how to limit the amount of buttons appearing, but not how to stop their 'actions' from being implemented
-
     }
     @FXML
     public void onOption1Clicked(){
-        this.chosenOption=options.get(0);
+        handleOptionClick(0);
     }
     @FXML
     public void onOption2Clicked(){
-        this.chosenOption=options.get(1);
+        handleOptionClick(1);
     }
     @FXML
     public void onOption3Clicked(){
-        this.chosenOption=options.get(2);
+        handleOptionClick(2);
     }
     @FXML
     public void onOption4Clicked(){
-        this.chosenOption=options.get(3);
+        handleOptionClick(3);
+    }
+    private void handleOptionClick(int index) {
+        this.chosenOption = options.get(index);
+        handleSelectedButton(index);
+    }
+    /**
+     * Sets the style of each of our buttons to none,
+     * then takes the chosenOption and emboldens to make
+     * clear which button is to be selected
+     * */
+    private void handleSelectedButton(int index){
+        for (int i = 0;i<options.size();i++){
+            this.buttons.get(i).setStyle("");
+        }
+        this.buttons.get(index).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: #bfbfab");
+        //buttons.get(index).setStyle("-fx-border-color: #bfbfab");
+    }
+    private void lockButtons(){
+        for (int i = 0;i<options.size();i++){
+            this.buttons.get(i).setStyle("-fx-background-color: #dfdfd5");
+            this.buttons.get(i).setDisable(true);
+        }
     }
     @FXML
     public void onMakeExpeditionChoiceClicked(){
-        //this.chosenOption.attemptOption(gameState);
-        System.out.println(this.chosenOption.getName());
+        if (!this.confirmedOption){
+            if (this.chosenOption == null){
+                return;
+            } else {
+                this.chosenOption.attemptOption(gameState);
+                gameState.completeExpedition(); //Will need to update page
+                //System.out.println(this.chosenOption.getName());
+                lockButtons();
+                chosenOptionMessage.setText(this.chosenOption.getSuccessMessage());
+                makeExpeditionChoice.setText("Move Forth!");
+                makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
+                this.confirmedOption = true;
+            }
+        } else {
+            navigator.launchScreen(new HallController(navigator,gameState));
+        }
+
     }
 
     @Override

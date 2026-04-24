@@ -89,7 +89,7 @@ public class GameState {
         reserveParty.remove(adventurer);
     }
 
-    //item methods
+    //item
 
     //expedition methods
     public int getCompletedExpeditions() {

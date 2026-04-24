@@ -6,33 +6,50 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox layoutX="241.0" layoutY="25.0" prefHeight="26.0" prefWidth="117.0">
+      <HBox layoutX="199.0" layoutY="17.0" prefHeight="43.0" prefWidth="200.0">
          <children>
-            <Label text="Expedition" />
+            <Label text="Expedition">
+               <font>
+                  <Font name="Papyrus" size="21.0" />
+               </font></Label>
             <Pane maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="expeditionsFinished" text="cur" />
-            <Label text="/" />
-            <Label fx:id="totalExpeditions" text="total" />
+            <Label fx:id="expeditionsFinished" text="cur">
+               <font>
+                  <Font name="Papyrus" size="21.0" />
+               </font></Label>
+            <Label text="/">
+               <font>
+                  <Font name="Papyrus" size="21.0" />
+               </font></Label>
+            <Label fx:id="totalExpeditions" text="total">
+               <font>
+                  <Font name="Papyrus" size="21.0" />
+               </font></Label>
          </children>
       </HBox>
-      <Label fx:id="expeditionDescription" layoutX="286.0" layoutY="64.0" text="Label" />
-      <VBox fx:id="optionsContainer" layoutX="98.0" layoutY="100.0" prefHeight="200.0" prefWidth="403.0">
+      <Label fx:id="expeditionDescription" alignment="CENTER" layoutX="97.0" layoutY="64.0" prefHeight="18.0" prefWidth="403.0" text="Label" />
+      <VBox fx:id="optionsContainer" layoutX="98.0" layoutY="100.0" prefHeight="134.0" prefWidth="403.0">
          <children>
-            <Button onAction="#onOption1Clicked" fx:id="expeditionOption1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Option One" />
+            <Button fx:id="expeditionOption1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption1Clicked" text="Option One" />
             <Pane prefHeight="200.0" prefWidth="200.0" />
-            <Button onAction="#onOption2Clicked" fx:id="expeditionOption2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Option Two" />
+            <Button fx:id="expeditionOption2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption2Clicked" text="Option Two" />
             <Pane prefHeight="200.0" prefWidth="200.0" />
-            <Button onAction="#onOption3Clicked" fx:id="expeditionOption3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Option Three" />
+            <Button fx:id="expeditionOption3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption3Clicked" text="Option Three" />
             <Pane prefHeight="200.0" prefWidth="200.0" />
-            <Button onAction="#onOption4Clicked" fx:id="expeditionOption4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Option Four" />
+            <Button fx:id="expeditionOption4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption4Clicked" text="Option Four" />
          </children>
       </VBox>
       <Button layoutX="30.0" layoutY="26.0" mnemonicParsing="false" text="Give Up" />
       <Label fx:id="goldAmount" layoutX="518.0" layoutY="30.0" text="Gold?" />
-      <Button onAction="#onMakeExpeditionChoiceClicked" fx:id="makeExpeditionChoice" layoutX="261.0" layoutY="337.0" mnemonicParsing="false" text="Move Forth" />
+      <Button fx:id="makeExpeditionChoice" alignment="CENTER" layoutX="271.0" layoutY="317.0" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" text="Choose" />
+      <HBox layoutX="99.0" layoutY="250.0" prefHeight="11.0" prefWidth="403.0">
+         <children>
+            <Label fx:id="chosenOptionMessage" alignment="CENTER" prefHeight="18.0" prefWidth="496.0" text="Make your choice..." textAlignment="CENTER" />
+         </children>
+      </HBox>
    </children>
 </AnchorPane>
