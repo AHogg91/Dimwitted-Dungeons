@@ -66,6 +66,10 @@ public class GameState {
         this.difficulty = difficulty;
     }
 
+    public AdventurerService getAdventurerService() {
+        return adventurerService;
+    }
+
     //basic party methods
     public List<Adventurer> getActiveParty() {
         return this.activeParty;

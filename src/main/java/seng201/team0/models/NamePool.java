@@ -4,10 +4,17 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Generates a name pool to use for adventurer names
+ */
 public class NamePool {
 
+    /** Array list for possible adventurer names */
     private final ArrayList<String> names = new ArrayList<>();
 
+    /** Constructs names by combining first and last name lists
+     * shuffles list for uniqueness
+     */
     public NamePool() {
         List<String> firstNames = List.of("Gael", "Roderika", "Rodrigo", "Sinn", "Theoden", "Gough", "Boggart", "Heimdall", "Sarene", "Jareth", "Albert", "Ledo", "Yoel", "Maeve", "Vin");
         List<String> lastNames = List.of("Grubb", "The Wise", "The Great", "Ashe", "Izalith", "Wolfheart", "Blackwood", "Treebeard", "The Warden", "Kingslayer", "Pyke", "Bashere", "Astoria", "IronFist", "Ergen");
@@ -19,6 +26,9 @@ public class NamePool {
         Collections.shuffle(names);
     }
 
+    /**
+     * @return next name in list and removes it to avoid duplicates
+     */
     public String nextName() {
         return names.removeFirst();
     }
