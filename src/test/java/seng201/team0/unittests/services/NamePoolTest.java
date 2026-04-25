@@ -15,24 +15,30 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
  */
 public class NamePoolTest {
 
-    private NamePool namePool;
+    private NamePool namePoolTester;
 
     @BeforeEach
     public void setUpTest() {
-        namePool = new NamePool();
+        namePoolTester = new NamePool();
     }
 
+    /**
+     * Test if the names have a first and last name
+     */
     @Test
     void namesHaveFirstAndLastName() {
-        String name = namePool.nextName();
+        String name = namePoolTester.nextName();
         String[] parts = name.split(" ", 2);
         assertEquals(2, parts.length);
     }
 
+    /**
+     * Test if there is duplicates
+     */
     @Test
     void noDuplicatesTest() {
-        String first = namePool.nextName();
-        String second = namePool.nextName();
+        String first = namePoolTester.nextName();
+        String second = namePoolTester.nextName();
         assertNotEquals(first, second);
     }
 
