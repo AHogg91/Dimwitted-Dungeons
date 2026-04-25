@@ -20,16 +20,17 @@ public class AdventurerService {
     private final NamePool namePool;
 
     /** Create rng to be used to randomize adventurer stats */
-    Random rng = new Random();
+    private final Random rng;
 
     /**
      * Constructor for AdventurerService
      * @param gameState gameState to be used for difficulty
      * Creates new NamePool to be used for adventurer names
      */
-    public AdventurerService(GameState gameState) {
+    public AdventurerService(GameState gameState, Random rng) {
         this.gameState = gameState;
         this.namePool = new NamePool();
+        this.rng = rng;
     }
 
     /**

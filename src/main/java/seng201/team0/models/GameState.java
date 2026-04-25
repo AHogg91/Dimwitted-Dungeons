@@ -4,6 +4,7 @@ import seng201.team0.services.AdventurerService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Basic gameState class
@@ -30,7 +31,7 @@ public class GameState {
         this.guildName = "";
         this.gold = 1000; //can change starting amount later
         this.difficulty = 1; // 1: Normal, we need to decide value for hard/easy
-        this.adventurerService = new AdventurerService(this);
+        this.adventurerService = new AdventurerService(this, new Random());
         this.activeParty = new ArrayList<>();
         this.reserveParty = new ArrayList<>();
         //item constructor
