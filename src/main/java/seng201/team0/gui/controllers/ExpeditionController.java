@@ -9,6 +9,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
+import seng201.team0.services.ExpeditionService;
 
 
 import java.util.Arrays;
@@ -25,11 +26,6 @@ public class ExpeditionController extends ScreenController{
         this.chosenOption = null;
         this.testExpedition=new Expedition(gameState);
         this.options = testExpedition.getExpeditionOptions();
-        System.out.println(this.options);
-
-
-        //System.out.println(this.buttons.get(0).getText());
-        //Cannot set buttonlist in constructor
     }
 
     @FXML private Label expeditionsFinished;
@@ -98,7 +94,7 @@ public class ExpeditionController extends ScreenController{
             if (this.chosenOption == null){
                 return;
             } else {
-                this.chosenOption.attemptOption(gameState);
+                this.chosenOption.attemptOption();
                 gameState.completeExpedition(); //Will need to update page
                 //System.out.println(this.chosenOption.getName());
                 lockButtons();
