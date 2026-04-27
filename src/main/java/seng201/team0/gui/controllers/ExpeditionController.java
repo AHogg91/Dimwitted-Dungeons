@@ -105,7 +105,7 @@ public class ExpeditionController extends ScreenController{
                 gameState.completeExpedition(); //Will need to update page
                 //System.out.println(this.chosenOption.getName());
                 lockButtons();
-                chosenOptionMessage.setText(this.chosenOption.getSuccessMessage());
+                chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
                 makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
                 this.confirmedOption = true;
