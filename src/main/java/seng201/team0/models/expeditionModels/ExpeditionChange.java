@@ -49,6 +49,44 @@ public class ExpeditionChange {
         }
     }
     public String getChangeText(){
-        return ""; //will add later
+        String text = ""; //Bound to be some way to shorten this I reckon
+        if (isParty){
+            if (perceptionChange > 0) {
+                text += "The Party gained " + perceptionChange + " perception";
+            } else if (perceptionChange < 0) {
+                text += "The Party lost " + Math.abs(perceptionChange) + " perception";
+            }
+            if (staminaChange > 0) {
+                if (!text.isEmpty()) text += "\n"; //if I do this outside it creates a newline ALWAYS
+                text += "The Party gained " + staminaChange + " stamina";
+            } else if (staminaChange < 0) {
+                if (!text.isEmpty()) text += "\n";
+                text += "The Party lost " + Math.abs(staminaChange) + " stamina";
+            }
+        } else {
+            if (perceptionChange > 0) {
+                text += this.chosenAdventurer.getName() + " gained " + perceptionChange + " perception";
+            } else if (perceptionChange < 0) {
+                text += this.chosenAdventurer.getName() +" lost " + Math.abs(perceptionChange) + " perception";
+            }
+
+            if (staminaChange > 0) {
+                if (!text.isEmpty()) text += "\n";
+                text += this.chosenAdventurer.getName() +" gained " + staminaChange + " stamina";
+            } else if (staminaChange < 0) {
+                if (!text.isEmpty()) text += "\n";
+                text += this.chosenAdventurer.getName() +" lost " + Math.abs(staminaChange) + " stamina";
+            }
+        }
+        if (!text.isEmpty()) text += "\n";
+        if (goldChange > 0) {
+            text += "The Party gained " + goldChange + " gold";
+        } else if (goldChange < 0) {
+            text += "The Party lost " + Math.abs(goldChange) + " gold";
+        }
+        if (text.isEmpty()) {
+            text = "You walk away feeling unchanged...";
+        }
+        return text;
     }
 }

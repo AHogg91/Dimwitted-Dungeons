@@ -21,6 +21,7 @@ public class ExpeditionController extends ScreenController{
     private ExpeditionOption chosenOption;
     private List <javafx.scene.control.Button> buttons;
     private Boolean confirmedOption = false;
+    private Boolean passedExpeditionOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
         this.chosenOption = null;
@@ -80,13 +81,17 @@ public class ExpeditionController extends ScreenController{
             this.buttons.get(i).setStyle("");
         }
         this.buttons.get(index).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: #bfbfab");
-        //buttons.get(index).setStyle("-fx-border-color: #bfbfab");
     }
     private void lockButtons(){
         for (int i = 0;i<options.size();i++){
             this.buttons.get(i).setStyle("-fx-background-color: #dfdfd5");
             this.buttons.get(i).setDisable(true);
         }
+        String passColour; //had to define here, freaked out otherwise
+        if (passedExpeditionOption){passColour = "Green";
+        } else{passColour = "Red";}
+        int chosenIndex = this.options.indexOf(this.chosenOption);
+        this.buttons.get(chosenIndex).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: "+passColour);
     }
     @FXML
     public void onMakeExpeditionChoiceClicked(){
@@ -94,16 +99,18 @@ public class ExpeditionController extends ScreenController{
             if (this.chosenOption == null){
                 return;
             } else {
-                this.chosenOption.attemptOption();
-                gameState.completeExpedition(); //Will need to update page
-                //System.out.println(this.chosenOption.getName());
+                this.chosenOption.attemptOption(); //Still need to update page
+                this.passedExpeditionOption = chosenOption.getPassedAttempt();
+                gameState.completeExpedition();
                 lockButtons();
+
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
                 makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
                 this.confirmedOption = true;
             }
-        } else {
+        } else { //if we're doing a few back to back expeditions, maybe have some static number, and it returns you to hall
+                //every 4-5 attempts (mod)
             navigator.launchScreen(new HallController(navigator,gameState));
         }
 

@@ -8,6 +8,7 @@ public class ExpeditionOption {
     private final ExpeditionCheck currentCheck;
     private final ExpeditionChange successChange;
     private final ExpeditionChange failureChange;
+    private boolean passedAttempt;
 
     public ExpeditionOption(String optionDescription, String successMessage, String failureMessage,
                             ExpeditionCheck currentCheck, ExpeditionChange successChange, ExpeditionChange failureChange){
@@ -22,19 +23,27 @@ public class ExpeditionOption {
     public void attemptOption() {
         if (currentCheck.makeCheck()){
             successChange.makeChange();
-            this.completionMessage = successMessage;
+            this.completionMessage = successMessage+"\n"+successChange.getChangeText();
+            this.passedAttempt=true;
         } else {
             failureChange.makeChange();
-            this.completionMessage = failureMessage;
+            this.completionMessage = failureMessage+"\n"+failureChange.getChangeText();
+            this.passedAttempt=false;
         }
     }
 
     public String getName() {
-        return this.optionDescription;
+        return
+                this.optionDescription;
     }
-    public String getSuccessMessage() {return this.successMessage;}
+    public String getSuccessMessage() {return
+            this.successMessage;} //not used anymore, consider removing
     public String getCompletionMessage(){
-        return this.completionMessage;
+        return
+                this.completionMessage;
+    }
+    public boolean getPassedAttempt() {
+        return this.passedAttempt;
     }
 }
 

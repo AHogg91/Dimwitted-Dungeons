@@ -45,13 +45,13 @@
       </VBox>
       <Button layoutX="30.0" layoutY="26.0" mnemonicParsing="false" text="Give Up" />
       <Label fx:id="goldAmount" layoutX="518.0" layoutY="30.0" text="Gold?" />
-      <HBox layoutX="182.0" layoutY="285.0" prefHeight="11.0" prefWidth="403.0">
+      <HBox layoutX="181.0" layoutY="254.0" prefHeight="79.0" prefWidth="403.0">
          <children>
-            <Label fx:id="chosenOptionMessage" alignment="CENTER" prefHeight="18.0" prefWidth="496.0" text="Make your choice..." textAlignment="CENTER" />
+            <Label fx:id="chosenOptionMessage" alignment="CENTER" prefHeight="95.0" prefWidth="403.0" text="Make your choice..." textAlignment="CENTER" wrapText="true" />
          </children>
       </HBox>
       <VBox layoutX="264.0" layoutY="334.0" prefHeight="26.0" prefWidth="71.0" />
-      <Button fx:id="makeExpeditionChoice" alignment="CENTER" layoutX="356.0" layoutY="321.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" text="Choose" />
+      <Button fx:id="makeExpeditionChoice" alignment="CENTER" layoutX="355.0" layoutY="347.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" text="Choose" />
       <Label layoutX="14.0" layoutY="187.0" prefHeight="72.0" prefWidth="134.0" text="probably good to have adventurers here, to keep track of what's going on" wrapText="true" />
       <Label layoutX="17.0" layoutY="48.0" prefHeight="66.0" prefWidth="111.0" text="might just have this be a static &quot;take damage and run away&quot;" wrapText="true" />
    </children>

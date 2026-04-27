@@ -39,8 +39,8 @@ public class Expedition {
                 new ExpeditionOption(
                         "Say hello to the troll and walk past",
                         "The troll is gobsmacked, and in shock, lets you pass",
-                        "'WHAT?!' the troll lunges at *partymember* (currently first party member takes damage)",
-                        new ExpeditionCheck(gameState, 60, 40, 0),
+                        "'WHAT?!' the troll lunges at "+gameState.getActiveParty().get(0).getName(),
+                        new ExpeditionCheck(gameState, 80, 40, 0),
                         new ExpeditionChange(gameState, 4, 0, 0),
                         new ExpeditionChange(gameState, -1, -10, gameState.getActiveParty().get(0)))
         );
