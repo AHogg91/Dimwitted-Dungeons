@@ -6,14 +6,11 @@ import javafx.scene.control.Label; //Errors when I used the alternative versions
 import javafx.scene.layout.VBox;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
-import seng201.team0.models.Expedition;
-import seng201.team0.models.ExpeditionOption;
+import seng201.team0.models.expeditionModels.Expedition;
+import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
 
 
-
-
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 

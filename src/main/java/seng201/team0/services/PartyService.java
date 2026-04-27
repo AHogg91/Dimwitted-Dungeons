@@ -35,6 +35,11 @@ public class PartyService {
             adventurer.changeStamina(stamina);
         }
     }
+    public void changePartyPerception(int perception){
+        for (Adventurer adventurer: this.activeParty){
+            adventurer.changePerception(perception);
+        }
+    }
     public void printParty(){
         for (Adventurer adventurer: this.activeParty){
             System.out.println(adventurer);

@@ -1,5 +1,7 @@
-package seng201.team0.models;
+package seng201.team0.models.expeditionModels;
 
+import seng201.team0.models.Adventurer;
+import seng201.team0.models.GameState;
 import seng201.team0.services.PartyService;
 
 public class ExpeditionOption {
@@ -12,7 +14,7 @@ public class ExpeditionOption {
     private String optionDescription;
     private String completionMessage;
 
-    public ExpeditionOption(String optionDescription, GameState gameState, boolean allPartyCheck,String stat,String successMessage,String failureMessage, int statChange){
+    public ExpeditionOption(String optionDescription, GameState gameState, boolean allPartyCheck, String stat, String successMessage, String failureMessage, int statChange){
         this.optionDescription = optionDescription;
         this.allPartyCheck=allPartyCheck;
         this.stat=stat;

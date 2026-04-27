@@ -1,4 +1,6 @@
-package seng201.team0.models;
+package seng201.team0.models.expeditionModels;
+
+import seng201.team0.models.GameState;
 
 import java.util.Arrays;
 import java.util.List;
