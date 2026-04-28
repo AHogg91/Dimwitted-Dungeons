@@ -73,7 +73,7 @@ public class ExpeditionController extends ScreenController{
     }
     /**
      * Sets the style of each of our buttons to none,
-     * then takes the chosenOption and emboldens to make
+     * then takes the chosenOption (via param index) and emboldens to make
      * clear which button is to be selected
      * */
     private void handleSelectedButton(int index){

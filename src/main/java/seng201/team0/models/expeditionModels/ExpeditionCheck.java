@@ -38,14 +38,14 @@ public class ExpeditionCheck {
     public boolean makeCheck(){
         Random rng = new Random();
         double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        double difficulty = gameState.getDifficulty()*variance;
+        double difficulty = gameState.getDifficulty();
         if (this.isParty) {
-            return partyService.partyTotalStamina() >= staminaThreshold/difficulty //using difficulty here, so we don't change threshold
-                && partyService.partyTotalPerception() >= perceptionThreshold/difficulty
+            return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
+                && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
                 && gameState.getGold() >= goldThreshold; //could even make GoldCheck another type of check
         } else {                                         //Also won't mess with difficulty here, as you will GET
-            return this.chosenAdventurer.getStamina() >= staminaThreshold/difficulty //more/less gold on different difficulties
-                && this.chosenAdventurer.getPerception() >= perceptionThreshold/difficulty;
+            return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance//more/less gold on different difficulties
+                && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance;
         }
     }
 

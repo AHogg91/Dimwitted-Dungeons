@@ -31,7 +31,6 @@ public class ExpeditionOption {
             this.passedAttempt=false;
         }
     }
-
     public String getName() {
         return
                 this.optionDescription;

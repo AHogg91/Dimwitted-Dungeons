@@ -20,7 +20,7 @@ public class ExpeditionService {
                         "Punch him in the nose",
                         "He runs off crying, dropping 200 gold",
                         "You all underestimate the troll's strength, he punches ALL of you in the nose",
-                        new ExpeditionCheck(gameState,20,100,0),
+                        new ExpeditionCheck(gameState,20,75,0),
                         new ExpeditionChange(gameState,0,0,200),
                         new ExpeditionChange(gameState,-2,-5,0)),
                 new ExpeditionOption(

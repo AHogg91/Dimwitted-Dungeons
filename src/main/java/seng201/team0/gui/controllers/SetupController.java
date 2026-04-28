@@ -76,6 +76,7 @@ public class SetupController extends ScreenController {
      */
     public void initialize() {
         refresh();
+        onNormalClicked();
         nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);
         stamLabels = List.of(advStam0, advStam1, advStam2, advStam3, advStam4);
         percLabels = List.of(advPerc0, advPerc1, advPerc2, advPerc3, advPerc4);
@@ -131,6 +132,9 @@ public class SetupController extends ScreenController {
     @FXML
     private void onEasyClicked() {
         setUpService.setDifficulty(1.5);
+        easyButton.setStyle("-fx-background-color: #8FB341; -fx-text-fill: white");
+        normalButton.setStyle("");
+        hardButton.setStyle("");
     }
 
     /**
@@ -139,6 +143,9 @@ public class SetupController extends ScreenController {
     @FXML
     private void onNormalClicked() {
         setUpService.setDifficulty(1);
+        easyButton.setStyle("");
+        normalButton.setStyle("-fx-background-color: #4DB5B8; -fx-text-fill: white");
+        hardButton.setStyle("");
     }
 
     /**
@@ -147,6 +154,9 @@ public class SetupController extends ScreenController {
     @FXML
     private void onHardClicked() {
         setUpService.setDifficulty(0.5);
+        easyButton.setStyle("");
+        normalButton.setStyle("");
+        hardButton.setStyle("-fx-background-color: #B34040; -fx-text-fill: white");
     }
 
     /**

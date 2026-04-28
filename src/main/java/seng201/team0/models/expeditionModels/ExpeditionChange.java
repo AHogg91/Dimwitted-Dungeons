@@ -4,6 +4,8 @@ import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
 import seng201.team0.services.PartyService;
 
+import java.util.Random;
+
 import static java.lang.Math.abs;
 
 public class ExpeditionChange {
@@ -35,17 +37,20 @@ public class ExpeditionChange {
     }
 
     public void makeChange(){
+        //Random rng = new Random();
+        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
+        double difficulty = gameState.getDifficulty();//*variance;
         if (this.isParty){
-            partyService.changePartyStamina(this.staminaChange);
-            partyService.changePartyPerception(this.perceptionChange);
+            partyService.changePartyStamina((int)(this.staminaChange*difficulty));
+            partyService.changePartyPerception((int)(this.perceptionChange*difficulty));
             if (this.goldChange >= 0){
-                gameState.addGold(this.goldChange);
+                gameState.addGold((int)(this.goldChange*difficulty));
             } else {
-                gameState.spendGold(abs(this.goldChange)); //there is no 'changeGold' method, spendGold takes pos number
+                gameState.spendGold(abs((int)(this.goldChange*difficulty))); //there is no 'changeGold' method, spendGold takes pos number
             }
         } else {
-            this.chosenAdventurer.changeStamina(this.staminaChange);
-            this.chosenAdventurer.changePerception(this.perceptionChange);
+            this.chosenAdventurer.changeStamina((int)(this.staminaChange*difficulty));
+            this.chosenAdventurer.changePerception((int)(this.perceptionChange*difficulty));
         }
     }
     public String getChangeText(){
