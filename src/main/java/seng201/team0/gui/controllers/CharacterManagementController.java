@@ -5,44 +5,85 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
+import seng201.team0.services.CharacterManagementService;
+
+import java.util.List;
 
 public class CharacterManagementController extends ScreenController {
     public CharacterManagementController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
-        //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
-    }
-    @FXML private Button mainCharacter1;
-    @FXML private Button mainCharacter2;
-    @FXML private Button mainCharacter3;
-    @FXML private Button mainCharacter4;
-    @FXML private Button mainCharacter5;
+        characterManagementService = new CharacterManagementService(gameState);
 
-    @FXML private Button ReserveCharacter1;
-    @FXML private Button ReserveCharacter2;
-    @FXML private Button ReserveCharacter3;
-    @FXML private Button ReserveCharacter4;
-    @FXML private Button ReserveCharacter5;
+    }
+    @FXML private Button mainAdventurer1, mainAdventurer2, mainAdventurer3, mainAdventurer4, mainAdventurer5;
+
+    @FXML private Button reserveAdventurer1, reserveAdventurer2, reserveAdventurer3, reserveAdventurer4, reserveAdventurer5;
 
     @FXML private Label currentReserveAmount;
     @FXML private Label goldAmount;
 
-    //Current Character Section:
-    @FXML private Button currentCharacter;
-
-    @FXML private Label currentCharacterName;
-    @FXML private Label currentCharacterStamina;
-    @FXML private Label currentCharacterPerception;
-    @FXML private Label currentCharacterPay;
+    //Current Adventurer Section:
+    @FXML private Button currentAdventurerName;
+    @FXML private Label currentAdventurerStamina;
+    @FXML private Label currentAdventurerPerception;
+    @FXML private Label currentAdventurerPay;
 
     @FXML private Button equipButton;
-    @FXML private Button swapCharacterButton;
-    @FXML private Button retireCharacterButton;
+    @FXML private Button swapAdventurerButton;
+    @FXML private Button retireAdventurerButton;
 
     //Item Section:
     @FXML private Label chosenItemName;
     @FXML private Label chosenItemValue;
     @FXML private Label chosenItemEffect;
+
+    private List<Button> adventurerMainNames, adventurerReserveNames;
+
+    private final CharacterManagementService characterManagementService;
+
+
+    public void initialize() {
+        goldAmount.setText(" " + gameState.getGold());
+        adventurerMainNames = List.of(mainAdventurer1, mainAdventurer2, mainAdventurer3, mainAdventurer4, mainAdventurer5);
+        adventurerReserveNames = List.of(reserveAdventurer1, reserveAdventurer2, reserveAdventurer3, reserveAdventurer4, reserveAdventurer5);
+
+
+        //pretty lazy way of doing it, probably better ways, slight delay when opening menu due to all the loops
+        adventurerMainNames.forEach(button -> {
+            button.setText("Empty");
+            button.setDisable(true);
+        });
+        adventurerReserveNames.forEach(button -> {
+            button.setText("Empty");
+            button.setDisable(true);
+        });
+
+        for (int i = 0; i < gameState.getActiveParty().size(); i++) {
+            adventurerMainNames.get(i).setText(gameState.getActiveParty().get(i).getName());
+            adventurerMainNames.get(i).setDisable(false);
+        }
+        for (int i = 0; i < gameState.getReserveParty().size(); i++) {
+            adventurerReserveNames.get(i).setText(gameState.getReserveParty().get(i).getName());
+            adventurerReserveNames.get(i).setDisable(false);
+        }
+
+        for (int i = 0; i < adventurerMainNames.size(); i++) {
+            final int index = i;
+            adventurerMainNames.get(i).setOnAction(event -> displayMainAdventurer(index));
+        }
+
+    }
+
+    private void displayMainAdventurer(int index) {
+        Adventurer adventurer = gameState.getActiveParty().get(index);
+        currentAdventurerName.setText(adventurer.getName());
+        currentAdventurerStamina.setText(adventurer.getStamina() + "");
+        currentAdventurerPerception.setText(adventurer.getPerception() + "");
+        currentAdventurerPay.setText(adventurer.getPay() + "");
+    }
+
 
     @FXML
     private void onBackButtonClicked(){
@@ -56,9 +97,6 @@ public class CharacterManagementController extends ScreenController {
 
     @Override
     protected String getTitle() {
-        return "Characters";
-    }
-    @FXML
-    private void initialize() {
+        return gameState.getGuildName() + " Adventurers";
     }
 }

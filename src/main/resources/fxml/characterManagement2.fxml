@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
       <ColumnConstraints hgrow="SOMETIMES" maxWidth="292.8" minWidth="10.0" prefWidth="237.600048828125" />
@@ -45,27 +45,27 @@
                <children>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;">
                      <children>
-                        <Button fx:id="mainCharacter1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="90.0" text="Main1" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="mainAdventurer1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="90.0" text="Main1" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
                      <children>
-                        <Button fx:id="mainCharacter2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main2" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="mainAdventurer2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main2" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="2">
                      <children>
-                        <Button fx:id="mainCharacter3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main3" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="mainAdventurer3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main3" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="3">
                      <children>
-                        <Button fx:id="mainCharacter4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main4" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="mainAdventurer4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main4" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="4">
                      <children>
-                        <Button fx:id="mainCharacter5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main5" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="mainAdventurer5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Main5" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </children>
@@ -126,7 +126,7 @@
                            <children>
                               <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;">
                                  <children>
-                                    <Button fx:id="reserveCharacter1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve1" VBox.vgrow="ALWAYS" />
+                                    <Button fx:id="reserveAdventurer1" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve1" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                                  </children>
                               </VBox>
                            </children>
@@ -135,22 +135,22 @@
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
                      <children>
-                        <Button fx:id="reserveCharacter2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve2" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="reserveAdventurer2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve2" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="2">
                      <children>
-                        <Button fx:id="reserveCharacter3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve3" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="reserveAdventurer3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve3" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="3">
                      <children>
-                        <Button fx:id="reserveCharacter4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve4" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="reserveAdventurer4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve4" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="4">
                      <children>
-                        <Button fx:id="reserveCharacter5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve5" VBox.vgrow="ALWAYS" />
+                        <Button fx:id="reserveAdventurer5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="74.0" prefWidth="88.0" text="Reserve5" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </children>
@@ -181,7 +181,7 @@
                      </HBox.margin>
                   </Label>
                   <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                  <Button fx:id="backButton" mnemonicParsing="false" text="Back" onAction="#onBackButtonClicked" >
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackButtonClicked" text="Back">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
@@ -201,25 +201,14 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button fx:id="currentCharacter" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="86.0" prefWidth="136.0" text="Current Character" GridPane.hgrow="SOMETIMES" GridPane.vgrow="SOMETIMES" />
+                  <Button fx:id="currentAdventurerName" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="86.0" prefWidth="136.0" text="Select Adventurer" GridPane.hgrow="SOMETIMES" GridPane.vgrow="SOMETIMES" />
                   <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Label text="Name:" />
-                              <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                              <Label fx:id="currentCharacterName" text="Current Name">
-                                 <HBox.margin>
-                                    <Insets right="5.0" />
-                                 </HBox.margin>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
                               <Label text="Stamina:" />
                               <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                              <Label fx:id="currentCharacterStamina" text="Current Stamina">
+                              <Label fx:id="currentAdventurerStamina">
                                  <HBox.margin>
                                     <Insets right="5.0" />
                                  </HBox.margin>
@@ -230,7 +219,7 @@
                            <children>
                               <Label text="Perception:" />
                               <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                              <Label fx:id="currentCharacterPerception" text="Current Perception">
+                              <Label fx:id="currentAdventurerPerception">
                                  <HBox.margin>
                                     <Insets right="5.0" />
                                  </HBox.margin>
@@ -241,7 +230,7 @@
                            <children>
                               <Label text="Pay:" />
                               <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                              <Label fx:id="currentCharacterPay" text="Current Pay">
+                              <Label fx:id="currentAdventurerPay">
                                  <HBox.margin>
                                     <Insets right="5.0" />
                                  </HBox.margin>
@@ -267,13 +256,13 @@
                            </HBox.margin>
                         </Button>
                         <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="swapCharacterButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Swap" HBox.hgrow="ALWAYS">
+                        <Button fx:id="swapAdventurerButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Swap" HBox.hgrow="ALWAYS">
                            <HBox.margin>
                               <Insets bottom="5.0" />
                            </HBox.margin>
                         </Button>
                         <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="retireCharacterButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Retire" HBox.hgrow="ALWAYS">
+                        <Button fx:id="retireAdventurerButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Retire" HBox.hgrow="ALWAYS">
                            <HBox.margin>
                               <Insets bottom="5.0" right="5.0" />
                            </HBox.margin>
