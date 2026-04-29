@@ -53,7 +53,7 @@
                   </Label>
                   <HBox alignment="TOP_CENTER">
                      <children> <!--needed to remove "onAction="#handleBuyAdv"" from all buy items-->
-                        <Button fx:id="advBuy0" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                        <Button fx:id="advBuy0" alignment="TOP_CENTER" mnemonicParsing="false" text="Buy" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="5.0" />
@@ -86,7 +86,7 @@
                   </Label>
                   <HBox alignment="TOP_CENTER">
                      <children>
-                        <Button fx:id="advBuy1" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                        <Button fx:id="advBuy1" alignment="TOP_CENTER" mnemonicParsing="false" text="Buy" />
                      </children>
                      <padding>
                         <Insets bottom="5.0" />
@@ -123,7 +123,7 @@
                   </Label>
                   <HBox alignment="TOP_CENTER">
                      <children>
-                        <Button fx:id="advBuy2" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                        <Button fx:id="advBuy2" alignment="TOP_CENTER" mnemonicParsing="false" text="Buy" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="5.0" />
@@ -156,7 +156,7 @@
                   </Label>
                   <HBox alignment="TOP_CENTER">
                      <children>
-                        <Button fx:id="advBuy3" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                        <Button fx:id="advBuy3" alignment="TOP_CENTER" mnemonicParsing="false" text="Buy" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="5.0" />
@@ -189,7 +189,7 @@
                   </Label>
                   <HBox alignment="TOP_CENTER">
                      <children>
-                        <Button fx:id="advBuy4" alignment="TOP_CENTER" mnemonicParsing="false" onAction="#handleBuyAdv" text="Buy" />
+                        <Button fx:id="advBuy4" alignment="TOP_CENTER" mnemonicParsing="false" text="Buy" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="5.0" />
@@ -337,6 +337,11 @@
       <Label text="Adventurers:" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
       <Label text="Items:" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
       <Label fx:id="goldLabel" text="Gold:">
+         <GridPane.margin>
+            <Insets left="5.0" />
+         </GridPane.margin>
+      </Label>
+      <Label fx:id="status" text="status" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="5.0" />
          </GridPane.margin>
