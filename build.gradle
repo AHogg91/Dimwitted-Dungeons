@@ -3,6 +3,7 @@ plugins {
     id 'java'
     id "org.openjfx.javafxplugin" version "0.1.0"
     id 'jacoco'
+
 }
 
 base {
@@ -23,6 +24,7 @@ java {
 
 repositories {
     mavenCentral()
+
 }
 
 dependencies {
@@ -40,6 +42,9 @@ dependencies {
 
     // https://mvnrepository.com/artifact/org.junit.platform/junit-platform-launcher
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.0.3'
+
+    // Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple
+    implementation("com.googlecode.json-simple:json-simple:1.1.1")
 }
 
 application {

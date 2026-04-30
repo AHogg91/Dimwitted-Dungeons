@@ -1,4 +1,7 @@
 package seng201.team0.services;
+import org.json.simple.JSONObject;
+import org.json.simple.JSONArray;
+import org.json.simple.parser.JSONParser;
 
 import seng201.team0.models.GameState;
 import seng201.team0.models.expeditionModels.ExpeditionChange;
@@ -13,8 +16,35 @@ public class ExpeditionService {
     private String testExpeditionMessage;
     private GameState gameState;
     public ExpeditionService(GameState gameState){
-        this.gameState=gameState; //just defining this here so it stops freaking out
-        this.testExpeditionMessage = "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll";
+
+
+
+
+    }
+    public List<ExpeditionOption> getOptions(){
+        return this.testExpeditionOptions;
+    }
+    public String getExpeditionMessage(){
+        return this.testExpeditionMessage;
+    }
+    //Implement JSON or getter of expeditions from here
+
+    /*this.expeditionOptions= Arrays.asList(  //Just keeping this here for noting formatting
+            new ExpeditionOption("Mechanical", gameState, true, "Stamina",
+            "You accurately differentiate a ball bearing to a fidget spinner",
+            "You fall down a flight of stairs", 50),
+                        new ExpeditionOption("Electrical", gameState, true, "Stamina",
+            "You successfully rewire the system and gain respect",
+            "You short-circuit everything and look like an idiot", 50),
+                        new ExpeditionOption("Civil", gameState, true, "Stamina",
+            "Your structure holds perfectly under pressure",
+            "Your structure collapses embarrassingly", 50),
+                        new ExpeditionOption("Software", gameState, true, "Stamina",
+            "Your code runs flawlessly on the first try",
+            "Your code crashes immediately in front of everyone", 50));
+
+
+this.testExpeditionMessage = "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll";
         this.testExpeditionOptions = Arrays.asList(
                 new ExpeditionOption(
                         "Punch him in the nose",
@@ -44,30 +74,7 @@ public class ExpeditionService {
                         new ExpeditionCheck(gameState, 60, 40, 0),
                         new ExpeditionChange(gameState, 4, 0, 0),
                         new ExpeditionChange(gameState, -1, -10, gameState.getActiveParty().get(0)))
-        );
 
-    }
-    public List<ExpeditionOption> getOptions(){
-        return this.testExpeditionOptions;
-    }
-    public String getExpeditionMessage(){
-        return this.testExpeditionMessage;
-    }
-    //Implement JSON or getter of expeditions from here
-
-    /*this.expeditionOptions= Arrays.asList(  //Just keeping this here for noting formatting
-            new ExpeditionOption("Mechanical", gameState, true, "Stamina",
-            "You accurately differentiate a ball bearing to a fidget spinner",
-            "You fall down a flight of stairs", 50),
-                        new ExpeditionOption("Electrical", gameState, true, "Stamina",
-            "You successfully rewire the system and gain respect",
-            "You short-circuit everything and look like an idiot", 50),
-                        new ExpeditionOption("Civil", gameState, true, "Stamina",
-            "Your structure holds perfectly under pressure",
-            "Your structure collapses embarrassingly", 50),
-                        new ExpeditionOption("Software", gameState, true, "Stamina",
-            "Your code runs flawlessly on the first try",
-            "Your code crashes immediately in front of everyone", 50));
 
      */
 

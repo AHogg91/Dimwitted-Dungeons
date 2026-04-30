@@ -39,27 +39,7 @@ public class ScreenNavigator {
         stage.setScene(new Scene(rootPane));
         stage.show();
     }
-    /**
-        PREVIOUS FUNCTIONS FROM TUTORIAL TWO, we can definitely create a generic 'loadScene' 
-         * Launches the setup screen.
-         *
-         * @param rocketManager The rocket manager used by the setup screen controller
 
-        public void launchSetupScreen(RocketManager rocketManager) {
-            ScreenController controller = new SetupScreenController(rocketManager);
-            launchScreen(controller);
-        }
-
-
-         * Launches the main screen.
-         *
-         * @param rocketManager The rocket manager used by the main screen controller
-
-        public void launchMainScreen(RocketManager rocketManager) {
-            ScreenController controller = new MainScreenController(rocketManager);
-            launchScreen(controller);
-        }
-    */
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.

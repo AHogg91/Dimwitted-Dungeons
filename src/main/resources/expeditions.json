@@ -1,0 +1,40 @@
+[
+  {
+    "message": "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll",
+    "options": [
+      {
+        "text": "Punch him in the nose",
+        "success": "He runs off crying, dropping 200 gold",
+        "failure": "You all underestimate the troll's strength, he punches ALL of you in the nose",
+        "check": { "stamina": 20, "perception": 100, "gold": 0 },
+        "successChange": { "stamina": 0, "perception": 0, "gold": 200 },
+        "failChange": { "stamina": -2, "perception": -5, "gold": 0 }
+      },
+      {
+        "text": "Try beat the troll at his own game, give him a riddle.",
+        "success": "'Uhh yeah, I know that one, go ahead', the troll lets you pass",
+        "failure": "'What? That doesn't even make sense, take this!' *throws rock at you all*",
+        "check": { "stamina": 70, "perception": 0, "gold": 0 },
+        "successChange": { "stamina": 5, "perception": 0, "gold": 50 },
+        "failChange": { "stamina": -3, "perception": -3, "gold": 0 }
+      },
+      {
+        "text": "Throw the troll some Gold",
+        "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
+        "failure": "'Not a lot there bro, I'mma just have a quick check in your knapsack real quick...'",
+        "check": { "stamina": 40, "perception": 0, "gold": 100 },
+        "successChange": { "stamina": 0, "perception": 5, "gold": -50 },
+        "failChange": { "stamina": -2, "perception": -6, "gold": -100 }
+      },
+      {
+        "text": "Say hello to the troll and walk past",
+        "success": "The troll is gobsmacked, and in shock, lets you pass",
+        "failure": "'WHAT?!' the troll lunges at random member",
+        "check": { "stamina": 80, "perception": 40, "gold": 0 },
+        "successChange": { "stamina": 4, "perception": 0, "gold": 0 },
+        "failChange": {"stamina": -1, "perception": -10, "target": "random member"
+        }
+      }
+    ]
+  }
+]
