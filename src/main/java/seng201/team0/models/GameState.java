@@ -1,5 +1,6 @@
 package seng201.team0.models;
 
+import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.services.AdventurerService;
 
 import java.util.ArrayList;
@@ -26,6 +27,8 @@ public class GameState {
 
     private int completedExpeditions;
     private int expeditionsAmount;
+
+    private ArrayList<Expedition> allExpeditions;
 
     public GameState() {
         this.guildName = "";
@@ -109,6 +112,7 @@ public class GameState {
     public void setExpeditionsAmount(int amount) {
         this.expeditionsAmount = amount;
     }
+
 
 
 

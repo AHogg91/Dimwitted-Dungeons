@@ -1,8 +1,7 @@
-package seng201.team0.services;
+package seng201.team0.services.expeditionServices;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
-import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionChange;
@@ -15,11 +14,10 @@ import org.json.simple.parser.ParseException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 
-//Our json file will be storing more than one
+//Our json file will be storing more than one expedition, so the first "item" is a list of all the expeditions
 public class ExpeditionCreator {
     private JSONArray allJsonExpeditions;
     public void loadExpeditions() {
@@ -38,10 +36,10 @@ public class ExpeditionCreator {
     }
 
     public ExpeditionCreator(){
-        loadExpeditions();
     }
 
     public ArrayList<Expedition> createExpeditions(GameState gameState) {
+        loadExpeditions();
         ArrayList<Expedition> allExpeditions = new ArrayList<>();
         for (Object term : this.allJsonExpeditions) { //goes through each expedition
             JSONObject jsonExpedition = (JSONObject) term;

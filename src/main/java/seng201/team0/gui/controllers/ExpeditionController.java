@@ -9,7 +9,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
-import seng201.team0.services.ExpeditionService;
+import seng201.team0.services.expeditionServices.ExpeditionService;
 
 
 import java.util.Arrays;
