@@ -42,6 +42,7 @@ public class CharacterManagementController extends ScreenController {
     private List<Button> adventurerMainNames, adventurerReserveNames;
     private int adventurerIndex = -1;
     private boolean isMainPartySelected = false;
+    private boolean swapMode = false;
 
     private final CharacterManagementService characterManagementService;
 
@@ -72,9 +73,25 @@ public class CharacterManagementController extends ScreenController {
 
         for (int i = 0; i < adventurerMainNames.size(); i++) {
             final int index = i;
-            adventurerMainNames.get(i).setOnAction(event -> displayMainAdventurer(index));
+            adventurerMainNames.get(i).setOnAction(event -> {
+                if (swapMode) {
+                    performSwap(index);
+                } else {
+                    displayMainAdventurer(index);
+                }
+            });
         }
 
+        for (int i = 0; i < adventurerReserveNames.size(); i++) {
+            final int index = i;
+            adventurerReserveNames.get(i).setOnAction(event -> {
+                if (swapMode) {
+                    performSwap(index);
+                } else {
+                    displayReserveAdventurer(index);
+                }
+            });
+        }
     }
 
     private void displayMainAdventurer(int index) {
@@ -86,6 +103,37 @@ public class CharacterManagementController extends ScreenController {
         currentAdventurerPerception.setText(adventurer.getPerception() + "");
         currentAdventurerPay.setText(adventurer.getPay() + "");
         retireAdventurerButton.setDisable(false);
+        swapAdventurerButton.setDisable(false);
+    }
+
+    private void displayReserveAdventurer(int index) {
+        adventurerIndex = index;
+        isMainPartySelected = false;
+        Adventurer adventurer = gameState.getReserveParty().get(index);
+        currentAdventurerName.setText(adventurer.getName());
+        currentAdventurerStamina.setText(adventurer.getStamina() + "");
+        currentAdventurerPerception.setText(adventurer.getPerception() + "");
+        currentAdventurerPay.setText(adventurer.getPay() + "");
+        retireAdventurerButton.setDisable(false);
+        swapAdventurerButton.setDisable(false);
+    }
+
+    private void performSwap(int targetIndex) {
+        swapMode = false;
+        characterManagementService.swapAdventurer(adventurerIndex, isMainPartySelected, targetIndex);
+        adventurerIndex = -1;
+        isMainPartySelected = false;
+        clearAdventurerDisplay();
+        initialize();
+    }
+
+    private void clearAdventurerDisplay() {
+        currentAdventurerName.setText("Select Adventurer");
+        currentAdventurerStamina.setText("");
+        currentAdventurerPerception.setText("");
+        currentAdventurerPay.setText("");
+        retireAdventurerButton.setDisable(true);
+        swapAdventurerButton.setDisable(true);
     }
 
 
@@ -99,7 +147,20 @@ public class CharacterManagementController extends ScreenController {
     private void onRetireClicked() {
         characterManagementService.retireAdventurer(adventurerIndex, isMainPartySelected);
         retireAdventurerButton.setDisable(true);
+        clearAdventurerDisplay();
         initialize();
+    }
+
+    @FXML
+    private void onSwapClicked() {
+        swapMode = true;
+        if (isMainPartySelected) {
+            adventurerReserveNames.forEach(button -> button.setDisable(false));
+            adventurerMainNames.forEach(button -> button.setDisable(true));
+        } else {
+            adventurerMainNames.forEach(button -> button.setDisable(false));
+            adventurerReserveNames.forEach(button -> button.setDisable(true));
+        }
     }
 
     @Override

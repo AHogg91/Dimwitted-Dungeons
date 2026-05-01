@@ -256,7 +256,7 @@
                            </HBox.margin>
                         </Button>
                         <Pane prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="swapAdventurerButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Swap" HBox.hgrow="ALWAYS">
+                        <Button fx:id="swapAdventurerButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSwapClicked" text="Swap" HBox.hgrow="ALWAYS">
                            <HBox.margin>
                               <Insets bottom="5.0" />
                            </HBox.margin>
