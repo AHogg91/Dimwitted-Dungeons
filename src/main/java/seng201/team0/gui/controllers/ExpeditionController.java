@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ExpeditionController extends ScreenController{
+    private ExpeditionService expeditionService;
     private Expedition testExpedition; //in future will have expedition be randomly picked from list
     private List<ExpeditionOption> options;
     private ExpeditionOption chosenOption;
@@ -23,9 +24,10 @@ public class ExpeditionController extends ScreenController{
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
+        this.expeditionService=new ExpeditionService(gameState);
         super(navigator, gameState);
         this.chosenOption = null;
-        this.testExpedition=new Expedition(gameState);
+        this.testExpedition=expeditionService.getFirstExpedition();
         this.options = testExpedition.getExpeditionOptions();
     }
 

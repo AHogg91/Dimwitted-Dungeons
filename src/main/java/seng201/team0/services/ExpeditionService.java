@@ -4,28 +4,30 @@ import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 
 import seng201.team0.models.GameState;
+import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionChange;
 import seng201.team0.models.expeditionModels.ExpeditionCheck;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class ExpeditionService {
-    private List<ExpeditionOption> testExpeditionOptions;
-    private String testExpeditionMessage;
     private GameState gameState;
+    private ExpeditionCreator expeditionCreator;
+    private ArrayList<Expedition> allExpeditions;
     public ExpeditionService(GameState gameState){
-
-
-
-
+        this.gameState=gameState;
+        this.expeditionCreator=new ExpeditionCreator();
+        this.allExpeditions = expeditionCreator.createExpeditions(gameState);
     }
-    public List<ExpeditionOption> getOptions(){
-        return this.testExpeditionOptions;
+
+    public Expedition getFirstExpedition(){
+        return allExpeditions.getFirst();
     }
-    public String getExpeditionMessage(){
-        return this.testExpeditionMessage;
+    public Expedition getRandomExpedition(){
+        return allExpeditions.getFirst();
     }
     //Implement JSON or getter of expeditions from here
 

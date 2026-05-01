@@ -32,8 +32,7 @@
         "failure": "'WHAT?!' the troll lunges at random member",
         "check": { "stamina": 80, "perception": 40, "gold": 0 },
         "successChange": { "stamina": 4, "perception": 0, "gold": 0 },
-        "failChange": {"stamina": -1, "perception": -10, "target": "random member"
-        }
+        "failChange": {"stamina": -1, "perception": -10, "gold": -10}
       }
     ]
   }
