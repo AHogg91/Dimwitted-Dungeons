@@ -40,6 +40,8 @@ public class CharacterManagementController extends ScreenController {
     @FXML private Label chosenItemEffect;
 
     private List<Button> adventurerMainNames, adventurerReserveNames;
+    private int adventurerIndex = -1;
+    private boolean isMainPartySelected = false;
 
     private final CharacterManagementService characterManagementService;
 
@@ -48,7 +50,6 @@ public class CharacterManagementController extends ScreenController {
         goldAmount.setText(" " + gameState.getGold());
         adventurerMainNames = List.of(mainAdventurer1, mainAdventurer2, mainAdventurer3, mainAdventurer4, mainAdventurer5);
         adventurerReserveNames = List.of(reserveAdventurer1, reserveAdventurer2, reserveAdventurer3, reserveAdventurer4, reserveAdventurer5);
-
 
         //pretty lazy way of doing it, probably better ways, slight delay when opening menu due to all the loops
         adventurerMainNames.forEach(button -> {
@@ -77,11 +78,14 @@ public class CharacterManagementController extends ScreenController {
     }
 
     private void displayMainAdventurer(int index) {
+        adventurerIndex = index;
+        isMainPartySelected = true;
         Adventurer adventurer = gameState.getActiveParty().get(index);
         currentAdventurerName.setText(adventurer.getName());
         currentAdventurerStamina.setText(adventurer.getStamina() + "");
         currentAdventurerPerception.setText(adventurer.getPerception() + "");
         currentAdventurerPay.setText(adventurer.getPay() + "");
+        retireAdventurerButton.setDisable(false);
     }
 
 
@@ -90,6 +94,14 @@ public class CharacterManagementController extends ScreenController {
         navigator.launchScreen(new HallController(navigator, gameState));
         //will need to implement some 'unloading' of all given variables
     }
+
+    @FXML
+    private void onRetireClicked() {
+        characterManagementService.retireAdventurer(adventurerIndex, isMainPartySelected);
+        retireAdventurerButton.setDisable(true);
+        initialize();
+    }
+
     @Override
     protected String getFxmlFile() {
         return "/fxml/characterManagement2.fxml";
