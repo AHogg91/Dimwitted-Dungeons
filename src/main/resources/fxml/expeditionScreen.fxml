@@ -41,6 +41,8 @@
             <Button fx:id="expeditionOption3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption3Clicked" text="Option Three" />
             <Pane prefHeight="200.0" prefWidth="200.0" />
             <Button fx:id="expeditionOption4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption4Clicked" text="Option Four" />
+            <Pane prefHeight="200.0" prefWidth="200.0" />
+            <Button fx:id="expeditionOption5" mnemonicParsing="false" onAction="#onOption5Clicked" prefHeight="26.0" prefWidth="523.0" text="Button" />
          </children>
       </VBox>
       <Button layoutX="30.0" layoutY="26.0" mnemonicParsing="false" text="Give Up" />

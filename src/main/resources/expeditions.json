@@ -72,5 +72,81 @@
         "failChange": { "stamina": -2, "perception": -1, "gold": 0 }
       }
     ]
+  },
+  {
+    "message": "You arrive at the edge of an old mining site. The supports groan under their own weight, it doesn’t look stable.",
+    "options": [
+      {
+        "text": "Carefully inspect the entrance for structural weaknesses",
+        "check": { "stamina": 5, "perception": 50, "gold": 0 },
+        "success": "You identify safe support beams and mark a stable route inside",
+        "failure": "A rock falls, followed by another, then another... RUN!",
+        "successChange": { "stamina": 0, "perception": 2, "gold": 50 },
+        "failChange": { "stamina": -10, "perception": -1, "gold": 0 }
+      },
+      {
+        "text": "Can't collapse if you just go inside quick, right?",
+        "check": { "stamina": 50, "perception": 10, "gold": 0 },
+        "success": "You sprint through unstable tunnels and grab a stash of old ore.",
+        "failure": "You immediately fall face-flat, before scrambling out while the cave collapses",
+        "successChange": { "stamina": -2, "perception": 0, "gold": 60 },
+        "failChange": { "stamina": -8, "perception": 0, "gold": 0 }
+      },
+      {
+        "text": "Check the exterior for any goods",
+        "check": { "stamina": 5, "perception": 20, "gold": 0 },
+        "success": "You find a decent looking pickaxe, made of some ephemeral blue material",
+        "failure": "There is litterally nothing... walk away.",
+        "successChange": { "stamina": 0, "perception": 1, "gold": 15 },
+        "failChange": { "stamina": 0, "perception": 0, "gold": 0 }
+      }
+    ]
+  },
+  {
+    "message": "A half-submerged stone ruin lies ahead, beneath the pond's shimmering light, you see another glimmer",
+    "options": [
+      {
+        "text": "Have someone dive in to have a squiz",
+        "check": { "stamina": 70, "perception": 20, "gold": 0 },
+        "success": "You navigate submerged corridors and recover an ancient relic.",
+        "failure": "Cold currents drag you off balance and you surface exhausted.",
+        "successChange": { "stamina": -3, "perception": 0, "gold": 500 },
+        "failChange": { "stamina": -10, "perception": 0, "gold": 0 }
+      },
+      {
+        "text": "Search the shoreline for clues instead",
+        "check": { "stamina": 10, "perception": 50, "gold": 0 },
+        "success": "Buried beneath sand, you find an ancient amulet",
+        "failure": "Pretty much just sand, your party kicks a little into your eyes",
+        "successChange": { "stamina": 0, "perception": 1, "gold": 100 },
+        "failChange": { "stamina": 0, "perception": -1, "gold": 0 }
+      },
+      {
+        "text": "Send the strongest party member into the ruins",
+        "check": { "stamina": 45, "perception": 0, "gold": 0 },
+        "success": "Without breaking a sweat, they return, arms full of goods",
+        "failure": "You really sent them alone?? They wash back up a couple minutes later",
+        "successChange": { "stamina": -2, "perception": 0, "gold": 150 },
+        "failChange": { "stamina": -15, "perception": 0, "gold": 0 }
+      },
+      {
+        "text": "Attempt to drain part of the flooded area",
+        "check": { "stamina": 30, "perception": 80, "gold": 10 },
+        "success": "You redirect water flow, revealing hidden walkways",
+        "failure": "Your drainage system fails, and *Party member* gets yanked away, cursing you.",
+        "successChange": { "stamina": -2, "perception": 4, "gold": 300 },
+        "failChange": { "stamina": -5, "perception": 0, "gold": -10 }
+      },
+      {
+        "text": "Ignore the ruins and set up camp nearby",
+        "check": { "stamina": 10, "perception": 10, "gold": 0 },
+        "success": "You rest and recover while observing the ruins safely, with a little bit of hurt ego",
+        "failure": "You watch as another party dives, then surfaces, laden with loot",
+        "successChange": { "stamina": 1, "perception": 1, "gold": 0 },
+        "failChange": { "stamina": 0, "perception": -1, "gold": 0 }
+      }
+    ]
   }
+
+
 ]

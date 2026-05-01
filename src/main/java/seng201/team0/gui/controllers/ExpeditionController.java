@@ -24,7 +24,7 @@ public class ExpeditionController extends ScreenController{
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
-        this.expeditionService=new ExpeditionService(gameState);//should move this out, as it constantly reloads all expeditions
+        this.expeditionService=new ExpeditionService(gameState);
         super(navigator, gameState);
         this.chosenOption = null;
         this.testExpedition=expeditionService.getRandomExpedition();
@@ -36,21 +36,29 @@ public class ExpeditionController extends ScreenController{
     @FXML private Label expeditionDescription;
     @FXML private Label goldAmount;
 
-    @FXML private VBox optionsContainer; //For dynamic systems, I'm thinking we just get length of expedition options, and
     @FXML private Button expeditionOption1;
     @FXML private Button expeditionOption2;
     @FXML private Button expeditionOption3;
     @FXML private Button expeditionOption4;
+    @FXML private Button expeditionOption5;
     @FXML private Label chosenOptionMessage;
     @FXML private Button makeExpeditionChoice;
 
     public void initialize() {
-        this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4);
+        this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4,expeditionOption5);
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
         totalExpeditions.setText(gameState.getExpeditionsAmount()+"");
         expeditionDescription.setText(testExpedition.getExpeditionMessage());
+        for (Button button:buttons){
+            button.setDisable(true);
+            button.setStyle("-fx-background-color: #9d9d97; -fx-border-color: #84847d");
+            button.setText("");
+        }
         for (int i = 0;i<options.size();i++){
+            buttons.get(i).setStyle("");
+            buttons.get(i).setDisable(false);
             buttons.get(i).setText(options.get(i).getName());
+
         } //I understand how to limit the amount of buttons appearing, but not how to stop their 'actions' from being implemented
     }
     @FXML
@@ -68,6 +76,10 @@ public class ExpeditionController extends ScreenController{
     @FXML
     public void onOption4Clicked(){
         handleOptionClick(3);
+    }
+    @FXML
+    public void onOption5Clicked(){
+        handleOptionClick(4);
     }
     private void handleOptionClick(int index) {
         this.chosenOption = options.get(index);

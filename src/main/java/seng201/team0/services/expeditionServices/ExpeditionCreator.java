@@ -61,15 +61,15 @@ public class ExpeditionCreator {
                 JSONObject checkJson = (JSONObject) optionJson.get("check");
                 ExpeditionCheck check = new ExpeditionCheck(
                         gameState,
-                        ((Long) checkJson.get("stamina")).intValue(),
                         ((Long) checkJson.get("perception")).intValue(),
+                        ((Long) checkJson.get("stamina")).intValue(),
                         ((Long) checkJson.get("gold")).intValue()
                 );
                 JSONObject successJson = (JSONObject) optionJson.get("successChange");
                 ExpeditionChange successChange = new ExpeditionChange(
                         gameState,
-                        ((Long) successJson.get("stamina")).intValue(),
                         ((Long) successJson.get("perception")).intValue(),
+                        ((Long) successJson.get("stamina")).intValue(),
                         ((Long) successJson.get("gold")).intValue()
                 );
                 JSONObject failureJson = (JSONObject) optionJson.get("failChange");
@@ -81,11 +81,17 @@ public class ExpeditionCreator {
                 }*/
                 ExpeditionChange failureChange = new ExpeditionChange(
                         gameState,
-                        ((Long) failureJson.get("stamina")).intValue(),
                         ((Long) failureJson.get("perception")).intValue(),
+                        ((Long) failureJson.get("stamina")).intValue(),
                         ((Long) failureJson.get("gold")).intValue()
                 );
                 options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
+            }
+            if (options.size()<3){
+                throw new IllegalStateException("Not enough expedition options"); //Could probably test these
+            }
+            if (options.size()>5){
+                throw new IllegalStateException("Too many expedition options");
             }
             allExpeditions.add(new Expedition(expeditionTitle, options));
         }
