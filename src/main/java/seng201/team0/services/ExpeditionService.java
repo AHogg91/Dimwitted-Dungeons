@@ -12,6 +12,7 @@ import seng201.team0.models.expeditionModels.ExpeditionOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 public class ExpeditionService {
     private GameState gameState;
@@ -27,7 +28,9 @@ public class ExpeditionService {
         return allExpeditions.getFirst();
     }
     public Expedition getRandomExpedition(){
-        return allExpeditions.getFirst();
+        Random rng = new Random();
+        int expIndex = rng.nextInt(allExpeditions.size());
+        return  allExpeditions.remove(expIndex); //like pop, returns
     }
     //Implement JSON or getter of expeditions from here
 

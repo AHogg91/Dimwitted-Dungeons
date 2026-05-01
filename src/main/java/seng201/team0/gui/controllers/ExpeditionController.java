@@ -24,10 +24,10 @@ public class ExpeditionController extends ScreenController{
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState){
-        this.expeditionService=new ExpeditionService(gameState);
+        this.expeditionService=new ExpeditionService(gameState);//should move this out, as it constantly reloads all expeditions
         super(navigator, gameState);
         this.chosenOption = null;
-        this.testExpedition=expeditionService.getFirstExpedition();
+        this.testExpedition=expeditionService.getRandomExpedition();
         this.options = testExpedition.getExpeditionOptions();
     }
 

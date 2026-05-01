@@ -57,21 +57,24 @@ public class ExpeditionCreator {
                 String successMessage = (String) optionJson.get("success");
                 String failureMessage = (String) optionJson.get("failure");
 
+                //cannot type cast to int, throws error as is Long
+                // there is a wrapper that allow sus to change
+
                 JSONObject checkJson = (JSONObject) optionJson.get("check");
                 ExpeditionCheck check = new ExpeditionCheck(
                         gameState,
-                        (int) checkJson.get("stamina"),
-                        (int) checkJson.get("perception"),
-                        (int) checkJson.get("gold")
+                        ((Long) checkJson.get("stamina")).intValue(),
+                        ((Long) checkJson.get("perception")).intValue(),
+                        ((Long) checkJson.get("gold")).intValue()
                 );
                 JSONObject successJson = (JSONObject) optionJson.get("successChange");
                 ExpeditionChange successChange = new ExpeditionChange(
                         gameState,
-                        (int) successJson.get("stamina"),
-                        (int) successJson.get("perception"),
-                        (int) successJson.get("gold")
+                        ((Long) successJson.get("stamina")).intValue(),
+                        ((Long) successJson.get("perception")).intValue(),
+                        ((Long) successJson.get("gold")).intValue()
                 );
-                JSONObject failureJson = (JSONObject) optionJson.get("failureChange");
+                JSONObject failureJson = (JSONObject) optionJson.get("failChange");
 
                 /*if (failureJson.get("gold") != null){
                     int final_check = (int)failureJson.get("gold");
@@ -80,9 +83,9 @@ public class ExpeditionCreator {
                 }*/
                 ExpeditionChange failureChange = new ExpeditionChange(
                         gameState,
-                        (int) failureJson.get("stamina"),
-                        (int) failureJson.get("perception"),
-                        (int) failureJson.get("gold")
+                        ((Long) failureJson.get("stamina")).intValue(),
+                        ((Long) failureJson.get("perception")).intValue(),
+                        ((Long) failureJson.get("gold")).intValue()
                 );
                 options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
             }

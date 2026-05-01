@@ -35,5 +35,42 @@
         "failChange": {"stamina": -1, "perception": -10, "gold": -10}
       }
     ]
+  },
+  {
+    "message": "You wander upon an abandoned campsite. The fire is still warm, and a suspiciously full backpack lays alongside.",
+    "options": [
+      {
+        "text": "Ruffle through the backpack",
+        "success": "You find 150 gold and some useful supplies.",
+        "failure": "The bag is filled with nails, tough luck.",
+        "check": { "stamina": 30, "perception": 70, "gold": 0 },
+        "successChange": { "stamina": 2, "perception": 1, "gold": 150 },
+        "failChange": { "stamina": -3, "perception": -2, "gold": 0 }
+      },
+      {
+        "text": "Call out to see if anyone is nearby",
+        "success": "A friendly traveler emerges and tells you about the local area.",
+        "failure": "A knife is thrown at the party from the darkness, before you run away",
+        "check": { "stamina": 10, "perception": 50, "gold": 0 },
+        "successChange": { "stamina": 0, "perception": 7, "gold": 0 },
+        "failChange": { "stamina": -7, "perception": -3, "gold": 0 }
+      },
+      {
+        "text": "Steal everything you can and run",
+        "success": "You grab everything, the party runs off with kleptomaniac glee",
+        "failure": "An Ogre steps out from the darkness, and with one kick, sends the party flying",
+        "check": { "stamina": 70, "perception": 70, "gold": 0 },
+        "successChange": { "stamina": 0, "perception": 0, "gold": 250 },
+        "failChange": { "stamina": -4, "perception": -1, "gold": -50 }
+      },
+      {
+        "text": "Ignore it and move on",
+        "success": "You avoid potential danger and stay safe.",
+        "failure": "You miss an easy opportunity for resources, coward. The party gets hit with a tree-branch",
+        "check": { "stamina": 0, "perception": 10, "gold": 0 },
+        "successChange": { "stamina": 2, "perception": 0, "gold": 0 },
+        "failChange": { "stamina": -2, "perception": -1, "gold": 0 }
+      }
+    ]
   }
 ]
