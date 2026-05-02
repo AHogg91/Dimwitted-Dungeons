@@ -8,11 +8,11 @@ import seng201.team0.models.expeditionModels.ExpeditionChange;
 import seng201.team0.models.expeditionModels.ExpeditionCheck;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 
-import java.io.FileReader;
-import java.io.Reader;
+import java.io.*;
+
 import org.json.simple.parser.ParseException;
-import java.io.FileNotFoundException;
-import java.io.IOException;
+
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,8 +22,14 @@ public class ExpeditionCreator {
     private JSONArray allJsonExpeditions;
     public void loadExpeditions() {
         JSONParser ourParser = new JSONParser();
-        try (Reader reader = new FileReader("src/main/resources/expeditions.json")) {
-            Object jsonObj = ourParser.parse(reader);
+        //Reader reader = new FileReader("src/main/resources/expeditions.json")
+        //got this line from https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/
+        try (InputStream inputStream = ExpeditionCreator.class.getResourceAsStream("/expeditions.json")) {
+            //parse takes a reader, I see that theres a inputStreamReader
+            if (inputStream == null){ //only doing this cause I feel asserting it's not null is dangerous and it was freaking out
+                throw new IllegalStateException("Input stream is null");
+            }
+            Object jsonObj = ourParser.parse((Reader) new InputStreamReader(inputStream, StandardCharsets.UTF_8 ));
             this.allJsonExpeditions = (JSONArray) jsonObj;
             //doing all this error stuff here so I don't have to pass "throws" all the way up
         } catch (FileNotFoundException e) {
@@ -57,7 +63,6 @@ public class ExpeditionCreator {
 
                 //cannot type cast to int, throws error as is Long
                 // there is a wrapper that allow sus to change
-
                 JSONObject checkJson = (JSONObject) optionJson.get("check");
                 ExpeditionCheck check = new ExpeditionCheck(
                         gameState,
@@ -73,7 +78,6 @@ public class ExpeditionCreator {
                         ((Long) successJson.get("gold")).intValue()
                 );
                 JSONObject failureJson = (JSONObject) optionJson.get("failChange");
-
                 /*if (failureJson.get("gold") != null){
                     int final_check = (int)failureJson.get("gold");
                 } else {

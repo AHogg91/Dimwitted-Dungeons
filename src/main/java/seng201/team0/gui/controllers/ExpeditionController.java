@@ -48,6 +48,7 @@ public class ExpeditionController extends ScreenController{
         this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4,expeditionOption5);
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
         totalExpeditions.setText(gameState.getExpeditionsAmount()+"");
+        goldAmount.setText(gameState.getGold()+"");
         expeditionDescription.setText(testExpedition.getExpeditionMessage());
         for (Button button:buttons){
             button.setDisable(true);
@@ -58,8 +59,7 @@ public class ExpeditionController extends ScreenController{
             buttons.get(i).setStyle("");
             buttons.get(i).setDisable(false);
             buttons.get(i).setText(options.get(i).getName());
-
-        } //I understand how to limit the amount of buttons appearing, but not how to stop their 'actions' from being implemented
+        }
     }
     @FXML
     public void onOption1Clicked(){
