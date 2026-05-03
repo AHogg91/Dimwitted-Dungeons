@@ -96,6 +96,12 @@ public class ExpeditionController extends ScreenController{
         }
         this.buttons.get(index).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: #bfbfab");
     }
+
+    /**
+     * After we've selected and confirmed our option choice, locks and disables all buttons
+     * makes clear our choice by emboldening, color dependent on success/failure of option
+     * for extra clarity.
+     */
     private void lockButtons(){
         for (int i = 0;i<options.size();i++){
             this.buttons.get(i).setStyle("-fx-background-color: #dfdfd5");
