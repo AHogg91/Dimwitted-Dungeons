@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
+import seng201.team0.models.items.Item;
 import seng201.team0.services.BuyResult;
 import seng201.team0.services.GuildHallService;
 
@@ -41,14 +42,16 @@ public class GuildHallController extends ScreenController {
     @FXML private Button backButton;
     @FXML private Label status;
 
-    /** labels for adventurer statistics */
-    private List<Label> nameLabels, stamLabels, percLabels, hireLabels, payLabels;
+    /** labels for adventurer/item statistics */
+    private List<Label> nameLabels, stamLabels, percLabels, hireLabels, payLabels, itemNames, itemCosts, itemDescs;
 
     /** List of buy buttons for adventurers */
-    private List<Button> buyButtons;
+    private List<Button> buyButtons, itemBuyButtons;
 
     /** List of available adventurers to buy */
     private List<Adventurer> availableAdventurers;
+
+    private List<Item> availableItems;
 
     private final GuildHallService guildHallService;
 
@@ -67,6 +70,11 @@ public class GuildHallController extends ScreenController {
         payLabels = List.of(advPay0, advPay1, advPay2, advPay3, advPay4);
         buyButtons = List.of(advBuy0, advBuy1, advBuy2, advBuy3, advBuy4);
 
+        itemNames = List.of(itemName0, itemName1, itemName2, itemName3, itemName4);
+        itemCosts = List.of(itemCost0, itemCost1, itemCost2, itemCost3, itemCost4);
+        itemDescs = List.of(itemDesc0, itemDesc1, itemDesc2, itemDesc3, itemDesc4);
+        itemBuyButtons = List.of(itemBuy0, itemBuy1, itemBuy2, itemBuy3, itemBuy4);
+
         availableAdventurers = guildHallService.getAvailableAdventurers();
         for (int i = 0; i < availableAdventurers.size(); i++) {
             Adventurer adventurer = availableAdventurers.get(i);
@@ -75,6 +83,14 @@ public class GuildHallController extends ScreenController {
             percLabels.get(i).setText("Perception: " + adventurer.getPerception());
             hireLabels.get(i).setText("Hiring Cost: " + adventurer.getHireCost());
             payLabels.get(i).setText("Pay: " + adventurer.getPay());
+        }
+
+        availableItems = guildHallService.getCurrentItems();
+        for (int i = 0; i < availableItems.size(); i++) {
+            Item item = availableItems.get(i);
+            itemNames.get(i).setText(item.getName());
+            itemDescs.get(i).setText(item.getDescription());
+            itemCosts.get(i).setText("Cost: " + item.getCost());
         }
 
         for (int i = 0; i < buyButtons.size(); i++) {
@@ -111,12 +127,6 @@ public class GuildHallController extends ScreenController {
         }
 
     }
-
-    @FXML
-    private void handleBuyItem() { //to implement
-
-    }
-
 
     private void refresh() {
         goldLabel.setText("Gold: " + gameState.getGold());

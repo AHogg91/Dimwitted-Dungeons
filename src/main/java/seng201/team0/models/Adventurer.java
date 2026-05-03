@@ -22,6 +22,13 @@ public class Adventurer {
     public void changePerception(int perception){
         this.perception += perception;
     }
+    public void changePay(int pay) {
+        if (pay > this.pay) {
+            this.pay = 1;
+        } else {
+            this.pay -= pay;
+        }
+    }
 
     public String getName() {
         return name;
