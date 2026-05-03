@@ -11,35 +11,47 @@ public class ExpeditionCheck {
     private final int perceptionThreshold;
     private int staminaThreshold;
     private int goldThreshold;
-    private final boolean isParty;
+    //private final boolean isParty;
     private Adventurer chosenAdventurer;
     private PartyService partyService;
+    private ExpeditionTarget target;
 
     //Check all members
-    public ExpeditionCheck(GameState gameState, int perceptionThreshold, int staminaThreshold, int goldThreshold){
+    public ExpeditionCheck(GameState gameState, ExpeditionTarget target, int perceptionThreshold, int staminaThreshold, int goldThreshold){
         this.gameState=gameState;
         double difficulty = gameState.getDifficulty();
         this.perceptionThreshold=perceptionThreshold;
         this.staminaThreshold=staminaThreshold;
-        this.goldThreshold=goldThreshold; //gold should be done as a party check as characters don't have their own wallets
-        this.isParty = true;              // HOWEVER, counter-argument is if we have a character 'bartering', we spend money
-                                            // and depending if we pass or fail, may get a discount...
+        this.goldThreshold=goldThreshold;
+
+        this.target = target;
         this.partyService=new PartyService(gameState.getActiveParty());
+        if (this.target!=ExpeditionTarget.PARTY){
+            this.chosenAdventurer = switch (this.target) {
+                case STRONGEST -> partyService.getStrongestAdventurer();
+                case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
+                case RANDOM -> partyService.getRandomAdventurer();
+                default -> null;
+            };
+        }
 
     }
+    /*
     //Check one member
     public ExpeditionCheck(GameState gameState, int perceptionThreshold, int staminaThreshold, Adventurer chosenAdventurer){
         this.perceptionThreshold=perceptionThreshold;
         this.staminaThreshold=staminaThreshold;
-        this.isParty = false;
+        this.isParty = false; //gold should be done as a party check as characters don't have their own wallets
+        this.isParty = true;              // HOWEVER, counter-argument is if we have a character 'bartering', we spend money
+                                            // and depending if we pass or fail, may get a discount...
         this.chosenAdventurer=chosenAdventurer;
         this.gameState=gameState;
-    }
+    }*/
     public boolean makeCheck(){
         Random rng = new Random();
         double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
         double difficulty = gameState.getDifficulty();
-        if (this.isParty) {
+        if (this.target==ExpeditionTarget.PARTY) {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
                 && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
                 && gameState.getGold() >= goldThreshold; //could even make GoldCheck another type of check

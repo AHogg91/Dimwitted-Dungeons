@@ -63,6 +63,7 @@ public class ExpeditionCreator {
                 JSONObject checkJson = (JSONObject) optionJson.get("check");
                 ExpeditionCheck check = new ExpeditionCheck(
                         gameState,
+                        iterateTargetEnum((String) checkJson.get("target")),
                         ((Long) checkJson.get("perception")).intValue(),
                         ((Long) checkJson.get("stamina")).intValue(),
                         ((Long) checkJson.get("gold")).intValue()
