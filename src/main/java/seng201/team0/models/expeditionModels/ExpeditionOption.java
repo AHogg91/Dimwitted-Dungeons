@@ -38,8 +38,7 @@ public class ExpeditionOption {
     public String getSuccessMessage() {return
             this.successMessage;} //not used anymore, consider removing
     public String getCompletionMessage(){
-        return
-                this.completionMessage;
+        return this.completionMessage;
     }
     public boolean getPassedAttempt() {
         return this.passedAttempt;

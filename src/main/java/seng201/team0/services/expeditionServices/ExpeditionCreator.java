@@ -3,10 +3,7 @@ import org.json.simple.JSONObject;
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 import seng201.team0.models.GameState;
-import seng201.team0.models.expeditionModels.Expedition;
-import seng201.team0.models.expeditionModels.ExpeditionChange;
-import seng201.team0.models.expeditionModels.ExpeditionCheck;
-import seng201.team0.models.expeditionModels.ExpeditionOption;
+import seng201.team0.models.expeditionModels.*;
 
 import java.io.*;
 
@@ -73,6 +70,7 @@ public class ExpeditionCreator {
                 JSONObject successJson = (JSONObject) optionJson.get("successChange");
                 ExpeditionChange successChange = new ExpeditionChange(
                         gameState,
+                        iterateTargetEnum((String) successJson.get("target")),
                         ((Long) successJson.get("perception")).intValue(),
                         ((Long) successJson.get("stamina")).intValue(),
                         ((Long) successJson.get("gold")).intValue()
@@ -85,6 +83,7 @@ public class ExpeditionCreator {
                 }*/
                 ExpeditionChange failureChange = new ExpeditionChange(
                         gameState,
+                        iterateTargetEnum((String) failureJson.get("target")),
                         ((Long) failureJson.get("perception")).intValue(),
                         ((Long) failureJson.get("stamina")).intValue(),
                         ((Long) failureJson.get("gold")).intValue()
@@ -100,5 +99,10 @@ public class ExpeditionCreator {
             allExpeditions.add(new Expedition(expeditionTitle, options));
         }
         return allExpeditions;
+    }
+
+    public ExpeditionTarget iterateTargetEnum(String jsonEnum){
+        String targetStr = jsonEnum.trim().toUpperCase();
+        return ExpeditionTarget.valueOf(targetStr);
     }
 }
