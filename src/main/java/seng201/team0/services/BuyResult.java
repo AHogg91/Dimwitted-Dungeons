@@ -4,5 +4,7 @@ public enum BuyResult {
     SUCCESS_PARTY,
     SUCCESS_RESERVE,
     NO_GOLD,
-    FULL
+    FULL,
+    SUCCESS_ITEM_STORAGE,
+    SUCCESS_ITEM_APPLIED
 }

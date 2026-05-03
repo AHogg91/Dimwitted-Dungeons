@@ -5,18 +5,16 @@ import seng201.team0.models.GameState;
 import seng201.team0.models.items.Item;
 import seng201.team0.models.items.ItemCreator;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class GuildHallService {
 
     GameState gameState;
     private final ArrayList<Adventurer> availableAdventurers = new ArrayList<>();
-    private final ArrayList<Item> availableItems = new ArrayList<>();
     private final ItemCreator itemCreator = new ItemCreator();
     private List<Item> currentItems = new ArrayList<>();
-
+    private final Set<Integer> purchasedAdventurers = new HashSet<>();
+    private final Set<Integer> purchasedItems = new HashSet<>();
 
     public GuildHallService(GameState gameState) {
         this.gameState = gameState;
@@ -50,14 +48,46 @@ public class GuildHallService {
         if (gameState.getActiveParty().size() < 5) {
             gameState.spendGold(adventurer.getHireCost());
             gameState.addToParty(adventurer);
+            purchasedAdventurers.add(availableAdventurers.indexOf(adventurer));
             return BuyResult.SUCCESS_PARTY;
         }
         if (gameState.getReserveParty().size() < 5) {
             gameState.spendGold(adventurer.getHireCost());
             gameState.addToReserves(adventurer);
+            purchasedAdventurers.add(availableAdventurers.indexOf(adventurer));
             return BuyResult.SUCCESS_RESERVE;
         }
         return BuyResult.FULL;
+    }
+
+    public BuyResult isItemBuySuccess(Item item) {
+        if (item.getCost() > gameState.getGold()) {
+            return BuyResult.NO_GOLD;
+        }
+        if (item.getApplyToAdventurer() && gameState.getItemStorage().size() < 5) {
+            gameState.spendGold(item.getCost());
+            gameState.addToItemStorage(item);
+            purchasedItems.add(currentItems.indexOf(item));
+            return BuyResult.SUCCESS_ITEM_STORAGE;
+        }
+        if (item.getApplyWholeParty()) {
+            PartyService partyService = new PartyService(gameState.getActiveParty());
+            gameState.spendGold(item.getCost());
+            partyService.changePartyStamina(item.getStamina());
+            partyService.changePartyPerception(item.getPerception());
+            partyService.changePartyPay(item.getPay());
+            purchasedItems.add(currentItems.indexOf(item));
+            return BuyResult.SUCCESS_ITEM_APPLIED;
+        }
+        return BuyResult.FULL;
+    }
+
+    public boolean isAdventurerPurchases(int index) {
+        return purchasedAdventurers.contains(index);
+    }
+
+    public boolean isItemPurchases(int index) {
+        return purchasedItems.contains(index);
     }
 
     /**
@@ -70,4 +100,6 @@ public class GuildHallService {
     public List<Item> getCurrentItems() {
         return currentItems;
     }
+
+
 }

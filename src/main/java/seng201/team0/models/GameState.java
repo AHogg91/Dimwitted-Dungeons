@@ -1,7 +1,9 @@
 package seng201.team0.models;
 
 import seng201.team0.models.expeditionModels.Expedition;
+import seng201.team0.models.items.Item;
 import seng201.team0.services.AdventurerService;
+import seng201.team0.services.GuildHallService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +25,9 @@ public class GameState {
     private final List<Adventurer> activeParty;
     private final List<Adventurer> reserveParty;
 
-    // add item storage variable
+    private final List<Item> itemStorage;
+
+    private GuildHallService guildHallService;
 
     private int completedExpeditions;
     private int expeditionsAmount;
@@ -37,7 +41,7 @@ public class GameState {
         this.adventurerService = new AdventurerService(this, new Random());
         this.activeParty = new ArrayList<>();
         this.reserveParty = new ArrayList<>();
-        //item constructor
+        this.itemStorage = new ArrayList<>();
         this.completedExpeditions = 0;
         this.expeditionsAmount = 5; //minimum amount
     }
@@ -97,7 +101,28 @@ public class GameState {
         reserveParty.remove(adventurer);
     }
 
-    //item
+    public List<Item> getItemStorage() {
+        return this.itemStorage;
+    }
+    public void addToItemStorage(Item item) {
+        if (itemStorage.size() >= 5) throw new IllegalStateException("Item Storage full");
+        itemStorage.add(item);
+    }
+    public void removeFromItemStorage(Item item) {
+        itemStorage.remove(item);
+    }
+
+    public GuildHallService getGuildHallService() {
+        if (guildHallService == null) {
+            guildHallService = new GuildHallService(this);
+        }
+        return guildHallService;
+    }
+
+    public void resetGuildHall() {
+        guildHallService = new GuildHallService(this);
+    }
+
 
     //expedition methods
     public int getCompletedExpeditions() {

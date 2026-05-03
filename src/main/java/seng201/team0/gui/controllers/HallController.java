@@ -79,6 +79,7 @@ public class HallController extends ScreenController {
     @FXML
     private void onNextExpeditionClicked() {
         //need to
+        gameState.resetGuildHall();
         navigator.launchScreen(new ExpeditionController(navigator,gameState));
     }
     @FXML

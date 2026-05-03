@@ -41,10 +41,10 @@ public class Item {
     public int getPay() {
         return pay;
     }
-    public Boolean getApplyWholeParty() {
+    public boolean getApplyWholeParty() {
         return applyWholeParty;
     }
-    public Boolean getApplyToAdventurer() {
+    public boolean getApplyToAdventurer() {
         return  applyToAdventurer;
     }
 }

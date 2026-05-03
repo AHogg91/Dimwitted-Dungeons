@@ -20,7 +20,7 @@ import static javafx.scene.paint.Color.RED;
 public class GuildHallController extends ScreenController {
     public GuildHallController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
-        guildHallService = new GuildHallService(gameState);
+        guildHallService = gameState.getGuildHallService();
     }
 
     //adventurer shop
@@ -96,8 +96,47 @@ public class GuildHallController extends ScreenController {
         for (int i = 0; i < buyButtons.size(); i++) {
             final int index = i;
             buyButtons.get(i).setOnAction(event -> handleBuyAdv(index));
+            if (guildHallService.isAdventurerPurchases(i)) {
+                buyButtons.get(index).setText("Sold");
+                buyButtons.get(index).setDisable(true);
+            }
         }
 
+        for (int i = 0; i < itemBuyButtons.size(); i++) {
+            final int index = i;
+            itemBuyButtons.get(i).setOnAction(event -> handleBuyItem(index));
+            if (guildHallService.isItemPurchases(i)) {
+                itemBuyButtons.get(index).setText("Sold");
+                itemBuyButtons.get(index).setDisable(true);
+            }
+        }
+    }
+
+    private void handleBuyItem(int index) {
+        BuyResult result = guildHallService.isItemBuySuccess(availableItems.get(index));
+
+        switch (result) {
+            case SUCCESS_ITEM_APPLIED:
+                itemBuyButtons.get(index).setText("Sold");
+                itemBuyButtons.get(index).setDisable(true);
+                refresh();
+                status.setText("Item successfully used!");
+                break;
+            case SUCCESS_ITEM_STORAGE:
+                itemBuyButtons.get(index).setText("Sold");
+                itemBuyButtons.get(index).setDisable(true);
+                refresh();
+                status.setText("Item send to storage!");
+                break;
+            case FULL:
+                status.setText("Item storage full!");
+                status.setTextFill(RED);
+                break;
+            case NO_GOLD:
+                status.setText("Not Enough Gold!");
+                status.setTextFill(RED);
+                break;
+        }
     }
 
     private void handleBuyAdv(int index) {
