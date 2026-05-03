@@ -26,9 +26,10 @@ public class ExpeditionController extends ScreenController{
     private Boolean passedExpeditionOption;
     public ExpeditionController(ScreenNavigator navigator, GameState gameState, ExpeditionType expeditionType){
         super(navigator, gameState);
+        System.out.println(expeditionType);
         this.expeditionService=new ExpeditionService(gameState);
         this.chosenOption = null;
-        this.testExpedition=expeditionService.getRandomExpedition(); //pass expeditionType here
+        this.testExpedition=expeditionService.getExpeditionFromType(expeditionType); //pass expeditionType here
         this.options = testExpedition.getExpeditionOptions();
     }
 

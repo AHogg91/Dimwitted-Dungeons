@@ -21,4 +21,5 @@ public class Expedition {
     public List<ExpeditionOption> getExpeditionOptions() {
         return expeditionOptions;
     }
+    public ExpeditionType getExpeditionType(){return expeditionType;}
 }

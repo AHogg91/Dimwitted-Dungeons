@@ -58,12 +58,12 @@ public class HallController extends ScreenController {
             ExpeditionType randomType = typeEnums.get(i);
             labelList.get(i).setText(randomType.getName());
             buttonList.get(i).setBackground(imageLoader.getExpediitonTypeBackground(randomType));
+            System.out.println(randomType);
         }
         expeditionsFinished.setText(gameState.getCompletedExpeditions() + "");
         totalExpeditions.setText(gameState.getExpeditionsAmount() + "");
         goldAmount.setText("Gold: " + gameState.getGold());
     }
-
     @FXML
     private void onExpedition1ButtonClicked(){handleExpeditionButtonClicked(0);}
     @FXML
@@ -78,8 +78,11 @@ public class HallController extends ScreenController {
         for (int i = 0; i<3; i++){
             ExpeditionType randomType = typeEnums.get(i);
             buttonList.get(i).setStyle("");
+
         }
-        buttonList.get(index).setStyle("-fx-border-color: #84847d");
+        this.chosenExpeditionType = typeEnums.get(index);
+        System.out.println(this.chosenExpeditionType);
+        buttonList.get(index).setStyle("-fx-border-color: #4DB5B8; -fx-border-width: 4;");
     }
 
     @FXML

@@ -2,8 +2,10 @@ package seng201.team0.services.expeditionServices;
 
 import seng201.team0.models.GameState;
 import seng201.team0.models.expeditionModels.Expedition;
+import seng201.team0.models.expeditionModels.ExpeditionType;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class ExpeditionService {
@@ -27,6 +29,26 @@ public class ExpeditionService {
         Random rng = new Random();
         int expIndex = rng.nextInt(allExpeditions.size());
         return  allExpeditions.remove(expIndex); //like pop, returns
+    }
+    public Expedition getExpeditionFromType(ExpeditionType type){
+        System.out.println(type); //correct
+        if (allExpeditions == null || allExpeditions.isEmpty()) {
+            throw new IndexOutOfBoundsException("No expeditions available to retrieve.");
+        }
+        ArrayList<Expedition> expeditionByType = new ArrayList<>();
+        for (Expedition e : allExpeditions){
+            if (e.getExpeditionType() == type){
+                expeditionByType.add(e);
+            }
+        }
+        if (expeditionByType.isEmpty()) {
+            throw new IllegalStateException("No expeditions found for type: " + type);
+        }
+        Random rng = new Random();
+        int expIndex = rng.nextInt(expeditionByType.size());
+
+        allExpeditions.remove(expIndex);
+        return  expeditionByType.get(expIndex); //bug was here, at the very very bottom >:(
     }
 
 }
