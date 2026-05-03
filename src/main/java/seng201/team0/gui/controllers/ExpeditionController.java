@@ -9,6 +9,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
+import seng201.team0.models.expeditionModels.ExpeditionType;
 import seng201.team0.services.expeditionServices.ExpeditionService;
 
 
@@ -23,11 +24,11 @@ public class ExpeditionController extends ScreenController{
     private List <javafx.scene.control.Button> buttons;
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
-    public ExpeditionController(ScreenNavigator navigator, GameState gameState){
-        this.expeditionService=new ExpeditionService(gameState);
+    public ExpeditionController(ScreenNavigator navigator, GameState gameState, ExpeditionType expeditionType){
         super(navigator, gameState);
+        this.expeditionService=new ExpeditionService(gameState);
         this.chosenOption = null;
-        this.testExpedition=expeditionService.getRandomExpedition();
+        this.testExpedition=expeditionService.getRandomExpedition(); //pass expeditionType here
         this.options = testExpedition.getExpeditionOptions();
     }
 
@@ -61,36 +62,26 @@ public class ExpeditionController extends ScreenController{
             buttons.get(i).setText(options.get(i).getName());
         }
     }
+
     @FXML
-    public void onOption1Clicked(){
-        handleOptionClick(0);
-    }
+    public void onOption1Clicked(){handleOptionClick(0);}
     @FXML
-    public void onOption2Clicked(){
-        handleOptionClick(1);
-    }
+    public void onOption2Clicked(){handleOptionClick(1);}
     @FXML
-    public void onOption3Clicked(){
-        handleOptionClick(2);
-    }
+    public void onOption3Clicked(){handleOptionClick(2);}
     @FXML
-    public void onOption4Clicked(){
-        handleOptionClick(3);
-    }
+    public void onOption4Clicked(){handleOptionClick(3);}
     @FXML
-    public void onOption5Clicked(){
-        handleOptionClick(4);
-    }
-    private void handleOptionClick(int index) {
-        this.chosenOption = options.get(index);
-        handleSelectedButton(index);
-    }
+    public void onOption5Clicked(){handleOptionClick(4);}
+
     /**
+     * Defines our chosenOption;
      * Sets the style of each of our buttons to none,
      * then takes the chosenOption (via param index) and emboldens to make
-     * clear which button is to be selected
+     * clear which button is to be selected;
      * */
-    private void handleSelectedButton(int index){
+    private void handleOptionClick(int index) {
+        this.chosenOption = options.get(index);
         for (int i = 0;i<options.size();i++){
             this.buttons.get(i).setStyle("");
         }

@@ -1,6 +1,7 @@
 [
   {
     "message": "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll",
+    "type": "FOREST",
     "options": [
       {
         "text": "Punch him in the nose",
@@ -39,6 +40,7 @@
 
   {
     "message": "You wander upon an abandoned campsite. The fire is still warm, and a suspiciously full backpack lays alongside.",
+    "type": "FOREST",
     "options": [
       {
         "text": "Ruffle through the backpack",

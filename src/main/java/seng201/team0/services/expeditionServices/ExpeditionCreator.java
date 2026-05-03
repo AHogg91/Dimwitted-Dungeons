@@ -46,7 +46,9 @@ public class ExpeditionCreator {
         ArrayList<Expedition> allExpeditions = new ArrayList<>();
         for (Object term : this.allJsonExpeditions) { //goes through each expedition
             JSONObject jsonExpedition = (JSONObject) term;
+
             String expeditionTitle = (String) jsonExpedition.get("message");
+            ExpeditionType expeditionType = iterateTypeEnum((String) jsonExpedition.get("type"));
             JSONArray optionsJson = (JSONArray) jsonExpedition.get("options"); //still has stuff inside
             List<ExpeditionOption> options = new ArrayList<>();
 
@@ -97,7 +99,7 @@ public class ExpeditionCreator {
             if (options.size()>5){
                 throw new IllegalStateException("Too many expedition options");
             }
-            allExpeditions.add(new Expedition(expeditionTitle, options));
+            allExpeditions.add(new Expedition(expeditionTitle, expeditionType, options));
         }
         return allExpeditions;
     }
@@ -105,5 +107,9 @@ public class ExpeditionCreator {
     public ExpeditionTarget iterateTargetEnum(String jsonEnum){
         String targetStr = jsonEnum.trim().toUpperCase();
         return ExpeditionTarget.valueOf(targetStr);
+    }
+    public ExpeditionType iterateTypeEnum(String jsonEnum){
+        String targetStr = jsonEnum.trim().toUpperCase(); //I've been putting them in uppercase, this is just hedging bets
+        return ExpeditionType.valueOf(targetStr);
     }
 }

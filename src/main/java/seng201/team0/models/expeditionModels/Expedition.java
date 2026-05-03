@@ -8,8 +8,10 @@ import java.util.List;
 public class Expedition {
     private String expeditionMessage;
     private List<ExpeditionOption> expeditionOptions;
-    public Expedition(String expeditionMessage, List<ExpeditionOption> expeditionOptions){
+    private ExpeditionType expeditionType;
+    public Expedition(String expeditionMessage, ExpeditionType type, List<ExpeditionOption> expeditionOptions){
         this.expeditionMessage =expeditionMessage;
+        this.expeditionType=type;
         this.expeditionOptions=expeditionOptions;
     }
 
