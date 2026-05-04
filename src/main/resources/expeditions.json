@@ -6,10 +6,10 @@
       {
         "text": "Have *Strongest* punch him in the nose",
         "success": "He runs off crying, dropping 200 gold",
-        "failure": "You all underestimate the troll's strength, he punches *random* in the nose",
+        "failure": "You all underestimate the troll's strength, he punches *Strongest* in the nose",
         "check": { "target": "STRONGEST", "stamina": 40, "perception": 5, "gold": 0 },
         "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 200 },
-        "failChange": { "target": "RANDOM", "stamina": -2, "perception": -5, "gold": 0 }
+        "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -5, "gold": 0 }
       },
       {
         "text": "Try beat the troll at his own game, give him a riddle.",

@@ -55,8 +55,9 @@ public class ExpeditionCheck {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
                 && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
                 && gameState.getGold() >= goldThreshold; //could even make GoldCheck another type of check
-        } else {                                         //Also won't mess with difficulty here, as you will GET
-            return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance//more/less gold on different difficulties
+        } else {
+            //switch (this.target),
+            return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance
                 && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance;
         }
     }

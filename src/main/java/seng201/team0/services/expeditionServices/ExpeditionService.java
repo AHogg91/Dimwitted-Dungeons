@@ -46,9 +46,9 @@ public class ExpeditionService {
         }
         Random rng = new Random();
         int expIndex = rng.nextInt(expeditionByType.size());
-
-        allExpeditions.remove(expIndex);
-        return  expeditionByType.get(expIndex); //bug was here, at the very very bottom >:(
+        Expedition tempExp = expeditionByType.get(expIndex);
+        allExpeditions.remove(tempExp);
+        return  tempExp; //bug was here, at the very very bottom >:(
     }
 
 }
