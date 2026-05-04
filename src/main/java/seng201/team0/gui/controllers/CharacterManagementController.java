@@ -7,6 +7,7 @@ import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
+import seng201.team0.models.items.Item;
 import seng201.team0.services.CharacterManagementService;
 
 import java.util.List;
@@ -21,7 +22,8 @@ public class CharacterManagementController extends ScreenController {
 
     @FXML private Button reserveAdventurer1, reserveAdventurer2, reserveAdventurer3, reserveAdventurer4, reserveAdventurer5;
 
-    @FXML private Label currentReserveAmount;
+    @FXML private Button item1, item2, item3, item4, item5;
+
     @FXML private Label goldAmount;
 
     //Current Adventurer Section:
@@ -38,8 +40,9 @@ public class CharacterManagementController extends ScreenController {
     @FXML private Label chosenItemName;
     @FXML private Label chosenItemValue;
     @FXML private Label chosenItemEffect;
+    @FXML private Button sellItemButton;
 
-    private List<Button> adventurerMainNames, adventurerReserveNames;
+    private List<Button> adventurerMainNames, adventurerReserveNames, itemNames;
     private int adventurerIndex = -1;
     private boolean isMainPartySelected = false;
     private boolean swapMode = false;
@@ -51,6 +54,7 @@ public class CharacterManagementController extends ScreenController {
         goldAmount.setText(" " + gameState.getGold());
         adventurerMainNames = List.of(mainAdventurer1, mainAdventurer2, mainAdventurer3, mainAdventurer4, mainAdventurer5);
         adventurerReserveNames = List.of(reserveAdventurer1, reserveAdventurer2, reserveAdventurer3, reserveAdventurer4, reserveAdventurer5);
+        itemNames = List.of(item1, item2, item3, item4, item5);
 
         //pretty lazy way of doing it, probably better ways, slight delay when opening menu due to all the loops
         adventurerMainNames.forEach(button -> {
@@ -58,6 +62,10 @@ public class CharacterManagementController extends ScreenController {
             button.setDisable(true);
         });
         adventurerReserveNames.forEach(button -> {
+            button.setText("Empty");
+            button.setDisable(true);
+        });
+        itemNames.forEach(button -> {
             button.setText("Empty");
             button.setDisable(true);
         });
@@ -69,6 +77,10 @@ public class CharacterManagementController extends ScreenController {
         for (int i = 0; i < gameState.getReserveParty().size(); i++) {
             adventurerReserveNames.get(i).setText(gameState.getReserveParty().get(i).getName());
             adventurerReserveNames.get(i).setDisable(false);
+        }
+        for (int i = 0; i < gameState.getItemStorage().size(); i++) {
+            itemNames.get(i).setText(gameState.getItemStorage().get(i).getName());
+            itemNames.get(i).setDisable(false);
         }
 
         for (int i = 0; i < adventurerMainNames.size(); i++) {
@@ -92,30 +104,45 @@ public class CharacterManagementController extends ScreenController {
                 }
             });
         }
+
+        for (int i = 0; i < itemNames.size(); i++) {
+            final int index = i;
+            itemNames.get(i).setOnAction(event -> displayItem(index));
+        }
     }
+
+
 
     private void displayMainAdventurer(int index) {
         adventurerIndex = index;
         isMainPartySelected = true;
         Adventurer adventurer = gameState.getActiveParty().get(index);
-        currentAdventurerName.setText(adventurer.getName());
-        currentAdventurerStamina.setText(adventurer.getStamina() + "");
-        currentAdventurerPerception.setText(adventurer.getPerception() + "");
-        currentAdventurerPay.setText(adventurer.getPay() + "");
-        retireAdventurerButton.setDisable(false);
-        swapAdventurerButton.setDisable(false);
+        displayAdventurer(adventurer);
     }
 
     private void displayReserveAdventurer(int index) {
         adventurerIndex = index;
         isMainPartySelected = false;
         Adventurer adventurer = gameState.getReserveParty().get(index);
+        displayAdventurer(adventurer);
+    }
+
+    private void displayAdventurer(Adventurer adventurer) {
         currentAdventurerName.setText(adventurer.getName());
         currentAdventurerStamina.setText(adventurer.getStamina() + "");
         currentAdventurerPerception.setText(adventurer.getPerception() + "");
         currentAdventurerPay.setText(adventurer.getPay() + "");
         retireAdventurerButton.setDisable(false);
         swapAdventurerButton.setDisable(false);
+        equipButton.setDisable(false);
+    }
+
+    private void displayItem(int index) {
+        Item item = gameState.getItemStorage().get(index);
+        chosenItemName.setText(item.getName());
+        chosenItemValue.setText(item.getCost() + "");
+        chosenItemEffect.setText(item.getDescription());
+        sellItemButton.setDisable(false);
     }
 
     private void performSwap(int targetIndex) {
@@ -134,6 +161,13 @@ public class CharacterManagementController extends ScreenController {
         currentAdventurerPay.setText("");
         retireAdventurerButton.setDisable(true);
         swapAdventurerButton.setDisable(true);
+    }
+
+    private void clearItemDisplay() {
+        chosenItemName.setText("");
+        chosenItemValue.setText("");
+        chosenItemEffect.setText("");
+        sellItemButton.setDisable(true);
     }
 
 
