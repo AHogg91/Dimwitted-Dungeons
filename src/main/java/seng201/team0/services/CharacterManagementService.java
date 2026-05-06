@@ -6,57 +6,89 @@ import seng201.team0.models.items.Item;
 
 import java.util.List;
 
+/**
+ * Service class for handling logic for character management.
+ * Logic for retiring adventures, swapping adventurers, selling items, equipping items.
+ * Also handles checking if you can retire adventurer and if active party is empty.
+ */
 public class CharacterManagementService {
+    /** Carry over gameState from controller */
     GameState gameState;
 
+    /**
+     * Constructor for adventurer service
+     * @param gameState set gameState from controller
+     */
     public CharacterManagementService(GameState gameState) {
         this.gameState = gameState;
     }
 
-    public void retireAdventurer(int index, boolean isMainPartySelected) {
+    /**
+     * Retires an adventurer by removing it from active or reserve adventurer list.
+     * @param adventurerIndex integer of current selected adventurer index
+     * @param isMainPartySelected true if user selected an adventurer from active party
+     */
+    public void retireAdventurer(int adventurerIndex, boolean isMainPartySelected) {
         if (isMainPartySelected) {
-            gameState.removeFromParty(gameState.getActiveParty().get(index));
+            gameState.removeFromParty(gameState.getActiveParty().get(adventurerIndex));
         } else {
-            gameState.removeFromReserves(gameState.getReserveParty().get(index));
+            gameState.removeFromReserves(gameState.getReserveParty().get(adventurerIndex));
         }
     }
 
+    /**
+     * Swaps an adventurer between active and reserve party (or simply remove and add if selected no adventurer).
+     * Checks if main party selected and sets source list to active party and target list to reserve party.
+     * Else, reverse of it.
+     * Checks if user selected an adventurer to swap with and then swaps them.
+     * Else, simply remove adventurer from source and add it to target.
+     * @param adventurerIndex integer of current selected adventurer index
+     * @param isMainPartySelected true if user selected an adventurer from active party
+     * @param targetIndex integer index of what the user wants adventurer to swap with
+     */
     public void swapAdventurer(int adventurerIndex, boolean isMainPartySelected, int targetIndex) {
-
-        if (isMainPartySelected) {
-            Adventurer source = gameState.getActiveParty().get(adventurerIndex);
-
-            if (targetIndex < gameState.getReserveParty().size()) {
-                Adventurer target = gameState.getReserveParty().get(targetIndex);
-                gameState.removeFromParty(source);
-                gameState.removeFromReserves(target);
-                gameState.addToReserves(source);
-                gameState.addToParty(target);
-            } else {
-                gameState.removeFromParty(source);
-                gameState.addToReserves(source);
-            }
-        } else {
-            Adventurer source = gameState.getReserveParty().get(adventurerIndex);
-
-            if (targetIndex < gameState.getActiveParty().size()) {
-                Adventurer target = gameState.getActiveParty().get(targetIndex);
-                gameState.removeFromParty(target);
-                gameState.removeFromReserves(source);
-                gameState.addToReserves(target);
-                gameState.addToParty(source);
-            } else {
-                gameState.removeFromReserves(source);
-                gameState.addToParty(source);
-            }
+        List<Adventurer> sourceList;
+        List<Adventurer> targetList;
+        if (isMainPartySelected) { //if user selected an active party member
+            sourceList = gameState.getActiveParty();
+            targetList = gameState.getReserveParty();
+        } else { //if user selected a reserve party member
+            sourceList = gameState.getReserveParty();
+            targetList = gameState.getActiveParty();
+        }
+        Adventurer source = sourceList.get(adventurerIndex);
+        if (targetIndex < targetList.size()) { //user clicked on an adventurer so swap source with target
+            Adventurer target = targetList.get(targetIndex);
+            sourceList.remove(source);
+            targetList.remove(target);
+            sourceList.add(target);
+            targetList.add(source);
+        } else { //user clicked on blank adventurer, simply add to target list
+            sourceList.remove(source);
+            targetList.add(source);
         }
     }
 
+    /**
+     * Sells item
+     * Adds gold by item cost
+     * Then remove item from storage
+     * @param item Item type, item selected
+     */
     public void sellItem(Item item) {
         gameState.addGold(item.getCost());
         gameState.removeFromItemStorage(item);
     }
 
+    /**
+     * Equips an item to an adventurer
+     * Determines if adventurer is active or reserve party
+     * Then change adventurer stats by item stats
+     * Removes item from storage
+     * @param adventurerIndex Integer of current selected adventurer index
+     * @param itemIndex Integer of current selected item index
+     * @param isMainPartySelected true if user selected an adventurer from active party
+     */
     public void equipItem(int adventurerIndex, int itemIndex, boolean isMainPartySelected) {
         Item item = gameState.getItemStorage().get(itemIndex);
         Adventurer adventurer;
@@ -71,11 +103,24 @@ public class CharacterManagementService {
         gameState.removeFromItemStorage(item);
     }
 
-    public boolean isActivePartyEmpty() {
-        return gameState.getActiveParty().isEmpty();
+    /**
+     * Checks if you can retire an adventurer
+     * If from main party, check that active party is not <= 1
+     * Else, check active party is not empty or reserve party is not <= 1
+     * @param isMainPartySelected true if user selected an adventurer from active party
+     * @return true if you can retire adventurer
+     */
+    public boolean ifRetire(boolean isMainPartySelected) {
+        if (isMainPartySelected) {
+            return !(gameState.getActiveParty().size() <= 1);
+        }
+        return !isActivePartyEmpty() || !(gameState.getReserveParty().size() <= 1);
     }
 
-    public boolean isActivePartyLessThanEqualOne() {
-        return gameState.getActiveParty().size() <= 1;
+    /**
+     * @return true if active party empty
+     */
+    public boolean isActivePartyEmpty() {
+        return gameState.getActiveParty().isEmpty();
     }
 }

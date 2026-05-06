@@ -6,7 +6,8 @@ import seng201.team0.models.GameState;
 import java.util.ArrayList;
 
 /**
- * Handles logic used for SetUpController
+ * Handles logic used for SetUpController.
+ * Includes checking if guild name valid, setting difficulty, generating adventurers and buying adventurers.
  */
 public class SetUpService {
 

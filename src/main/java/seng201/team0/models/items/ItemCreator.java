@@ -2,8 +2,16 @@ package seng201.team0.models.items;
 
 import java.util.List;
 
+/**
+ * Creates items using item builder that are stored in a item list to be used for guild hall / shop
+ */
 public class ItemCreator {
 
+    /**
+     * Method that creates a list of items with item builder.
+     * Can easily add new items to list.
+     * @return List containing items made with item builder
+     */
     public List<Item> getAllItems() {
         return List.of(
                 new ItemBuilderImpl().withName("Mocha").withDescription("Gives 5 stamina to an adventurer").withCost(25).withStamina(5).withApplyToAdventurer(true).build(),
