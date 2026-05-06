@@ -2,6 +2,7 @@ package seng201.team0.services.expeditionServices;
 
 import seng201.team0.models.GameState;
 import seng201.team0.models.expeditionModels.Expedition;
+import seng201.team0.models.expeditionModels.ExpeditionSequence;
 import seng201.team0.models.expeditionModels.ExpeditionType;
 
 import java.util.ArrayList;
@@ -10,7 +11,7 @@ import java.util.Random;
 
 public class ExpeditionService {
     private GameState gameState;
-    private static ArrayList<Expedition> allExpeditions;// = ExpeditionStorage.getAllExpeditions();
+    private static ArrayList<ExpeditionSequence> allExpeditions;// = ExpeditionStorage.getAllExpeditions();
 
     public ExpeditionService(GameState gameState){
         this.gameState=gameState;

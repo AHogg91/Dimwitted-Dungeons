@@ -41,67 +41,65 @@ public class ExpeditionCreator {
     public ExpeditionCreator(){
     }
 
-    public ArrayList<Expedition> createExpeditions(GameState gameState) {
+    public ArrayList<ExpeditionSequence> createExpeditions(GameState gameState) {
         loadExpeditions();
-        ArrayList<Expedition> allExpeditions = new ArrayList<>();
-        for (Object term : this.allJsonExpeditions) { //goes through each expedition
-            JSONObject jsonExpedition = (JSONObject) term;
+        ArrayList<ExpeditionSequence> allExpeditionSequences = new ArrayList<>();
+        for (Object term : this.allJsonExpeditions) { //goes through each expedition )( now SEQUENCE
+            JSONObject jsonSequence = (JSONObject) term;
+            ExpeditionType expeditionType = iterateTypeEnum((String) jsonSequence.get("type"));
 
-            String expeditionTitle = (String) jsonExpedition.get("message");
-            ExpeditionType expeditionType = iterateTypeEnum((String) jsonExpedition.get("type"));
-            JSONArray optionsJson = (JSONArray) jsonExpedition.get("options"); //still has stuff inside
-            List<ExpeditionOption> options = new ArrayList<>();
+            JSONArray expeditionsJson = (JSONArray) jsonSequence.get("sequence"); //still has stuff inside
+            List<Expedition> expeditions = new ArrayList<>();
 
-            for (Object optTerm : optionsJson) { //goes through each expeditionOption (3-5 likely)
+            for (Object expTerm : expeditionsJson){
+                JSONObject jsonExpedition = (JSONObject) expTerm;
+                String expeditionTitle = (String) jsonExpedition.get("message");
+                JSONArray optionsJson = (JSONArray) jsonExpedition.get("options"); //still has stuff inside
+                List<ExpeditionOption> options = new ArrayList<>();
+                for (Object optTerm : optionsJson) { //goes through each expeditionOption (3-5 likely)
 
-                JSONObject optionJson = (JSONObject) optTerm;
+                    JSONObject optionJson = (JSONObject) optTerm;
 
-                String optionTitle = (String) optionJson.get("text");
-                String successMessage = (String) optionJson.get("success");
-                String failureMessage = (String) optionJson.get("failure");
+                    String optionTitle = (String) optionJson.get("text");
+                    String successMessage = (String) optionJson.get("success");
+                    String failureMessage = (String) optionJson.get("failure");
 
-                //cannot type cast to int, throws error as is Long
-                // there is a wrapper that allow sus to change
-                JSONObject checkJson = (JSONObject) optionJson.get("check");
-                ExpeditionCheck check = new ExpeditionCheck(
-                        gameState,
-                        iterateTargetEnum((String) checkJson.get("target")),
-                        ((Long) checkJson.get("perception")).intValue(),
-                        ((Long) checkJson.get("stamina")).intValue(),
-                        ((Long) checkJson.get("gold")).intValue()
-                );
-                JSONObject successJson = (JSONObject) optionJson.get("successChange");
-                ExpeditionChange successChange = new ExpeditionChange(
-                        gameState,
-                        iterateTargetEnum((String) successJson.get("target")),
-                        ((Long) successJson.get("perception")).intValue(),
-                        ((Long) successJson.get("stamina")).intValue(),
-                        ((Long) successJson.get("gold")).intValue()
-                );
-                JSONObject failureJson = (JSONObject) optionJson.get("failChange");
-                /*if (failureJson.get("gold") != null){
-                    int final_check = (int)failureJson.get("gold");
-                } else {
-                    Adventurer final_check = (Adventurer)failureJson.get("target");
-                }*/
-                ExpeditionChange failureChange = new ExpeditionChange(
-                        gameState,
-                        iterateTargetEnum((String) failureJson.get("target")),
-                        ((Long) failureJson.get("perception")).intValue(),
-                        ((Long) failureJson.get("stamina")).intValue(),
-                        ((Long) failureJson.get("gold")).intValue()
-                );
-                options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
-            }
-            if (options.size()<3){
-                throw new IllegalStateException("Not enough expedition options"); //Could probably test these
-            }
-            if (options.size()>5){
-                throw new IllegalStateException("Too many expedition options");
-            }
-            allExpeditions.add(new Expedition(expeditionTitle, expeditionType, options));
+                    JSONObject checkJson = (JSONObject) optionJson.get("check");
+                    ExpeditionCheck check = new ExpeditionCheck(
+                            gameState,
+                            iterateTargetEnum((String) checkJson.get("target")),
+                            ((Long) checkJson.get("perception")).intValue(),
+                            ((Long) checkJson.get("stamina")).intValue(),
+                            ((Long) checkJson.get("gold")).intValue()
+                    );
+                    JSONObject successJson = (JSONObject) optionJson.get("successChange");
+                    ExpeditionChange successChange = new ExpeditionChange(
+                            gameState,
+                            iterateTargetEnum((String) successJson.get("target")),
+                            ((Long) successJson.get("perception")).intValue(),
+                            ((Long) successJson.get("stamina")).intValue(),
+                            ((Long) successJson.get("gold")).intValue()
+                    );
+                    JSONObject failureJson = (JSONObject) optionJson.get("failChange");
+                    ExpeditionChange failureChange = new ExpeditionChange(
+                            gameState,
+                            iterateTargetEnum((String) failureJson.get("target")),
+                            ((Long) failureJson.get("perception")).intValue(),
+                            ((Long) failureJson.get("stamina")).intValue(),
+                            ((Long) failureJson.get("gold")).intValue()
+                    );
+                    options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
+                }
+                if (options.size()<3){
+                    throw new IllegalStateException("Not enough expedition options"); //Could probably test these
+                }
+                if (options.size()>5){
+                    throw new IllegalStateException("Too many expedition options");
+                }
+                expeditions.add(new Expedition(expeditionTitle, options));
+            } allExpeditionSequences.add(new ExpeditionSequence(expeditionType,expeditions));
         }
-        return allExpeditions;
+        return allExpeditionSequences;
     }
 
     public ExpeditionTarget iterateTargetEnum(String jsonEnum){

@@ -30,7 +30,7 @@
          <children>
             <VBox prefHeight="105.0" prefWidth="350.0" style="-fx-border-color: black;">
                <children>
-                  <Label  fx:id="expedition1Name" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="468.0" text="Expedition 1" textAlignment="CENTER">
+                  <Label fx:id="expedition1Name" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="468.0" text="Expedition 1" textAlignment="CENTER">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -41,7 +41,7 @@
                         <Insets bottom="5.0" />
                      </padding>
                   </Label>
-                  <Button fx:id="expedition1Button" onAction = "#onExpedition1ButtonClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="203.0" prefWidth="136.0" />
+                  <Button fx:id="expedition1Button" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onExpedition1ButtonClicked" prefHeight="203.0" prefWidth="136.0" />
                </children>
             </VBox>
             <Pane maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" />
@@ -58,7 +58,7 @@
                         <Insets bottom="5.0" />
                      </padding>
                   </Label>
-                  <Button fx:id="expedition2Button" onAction = "#onExpedition2ButtonClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="244.0" prefWidth="135.0" />
+                  <Button fx:id="expedition2Button" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onExpedition2ButtonClicked" prefHeight="244.0" prefWidth="135.0" />
                </children>
             </VBox>
             <Pane maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" />
@@ -75,7 +75,7 @@
                         <Insets bottom="5.0" />
                      </padding>
                   </Label>
-                  <Button fx:id="expedition3Button" onAction = "#onExpedition3ButtonClicked" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="255.0" prefWidth="140.0" />
+                  <Button fx:id="expedition3Button" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onExpedition3ButtonClicked" prefHeight="255.0" prefWidth="140.0" />
                </children>
             </VBox>
          </children>

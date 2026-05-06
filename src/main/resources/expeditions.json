@@ -1,201 +1,109 @@
 [
   {
-    "message": "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll",
     "type": "FOREST",
-    "options": [
+    "sequence": [
       {
-        "text": "Have *Strongest* punch him in the nose",
-        "success": "He runs off crying, dropping 200 gold",
-        "failure": "You all underestimate the troll's strength, he punches *Strongest* in the nose",
-        "check": { "target": "STRONGEST", "stamina": 40, "perception": 5, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 200 },
-        "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -5, "gold": 0 }
+        "message": "As you wander through the deep forest, you come across a old stone bridge, you come face to face with a troll",
+        "options": [
+          {
+            "text": "Have *Strongest* punch him in the nose",
+            "success": "He runs off crying, dropping 200 gold",
+            "failure": "You all underestimate the troll's strength, he punches *Strongest* in the nose",
+            "check": { "target": "STRONGEST", "stamina": 40, "perception": 5, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 200 },
+            "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -5, "gold": 0 }
+          },
+          {
+            "text": "Try beat the troll at his own game, give him a riddle.",
+            "success": "'Uhh yeah, I know that one, go ahead', the troll lets you pass",
+            "failure": "'What? That doesn't even make sense, take this!' *throws rock at you all*",
+            "check": { "target": "PARTY", "stamina": 70, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 0, "gold": 50 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Throw the troll some Gold",
+            "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
+            "failure": "'Not a lot there bro, I'mma just have a quick check in your knapsack real quick...'",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 0, "gold": 100 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": -50 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -100 }
+          },
+          {
+            "text": "Say hello to the troll and walk past",
+            "success": "The troll is gobsmacked, and in shock, lets you pass",
+            "failure": "'WHAT?!' the troll lunges at random member",
+            "check": { "target": "PARTY", "stamina": 80, "perception": 40, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 4, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -1, "perception": -10, "gold": -10 }
+          }
+        ]
       },
       {
-        "text": "Try beat the troll at his own game, give him a riddle.",
-        "success": "'Uhh yeah, I know that one, go ahead', the troll lets you pass",
-        "failure": "'What? That doesn't even make sense, take this!' *throws rock at you all*",
-        "check": { "target": "PARTY", "stamina": 70, "perception": 0, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 5, "perception": 0, "gold": 50 },
-        "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": 0 }
+        "message": "You wander upon an abandoned campsite. The fire is still warm, and a suspiciously full backpack lays alongside.",
+        "options": [
+          {
+            "text": "Ruffle through the backpack",
+            "success": "You find 150 gold and some useful supplies.",
+            "failure": "The bag is filled with nails, tough luck.",
+            "check": { "target": "PARTY", "stamina": 30, "perception": 70, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 150 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Call out to see if anyone is nearby",
+            "success": "A friendly traveler emerges and tells you about the local area.",
+            "failure": "A knife is thrown at the party from the darkness, before you run away",
+            "check": { "target": "PARTY", "stamina": 10, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 7, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -7, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Steal everything you can and run",
+            "success": "You grab everything, the party runs off with kleptomaniac glee",
+            "failure": "An Ogre steps out from the darkness, and with one kick, sends the party flying",
+            "check": { "target": "PARTY", "stamina": 70, "perception": 70, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 250 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": -50 }
+          },
+          {
+            "text": "Ignore it and move on",
+            "success": "You avoid potential danger and stay safe.",
+            "failure": "You miss an easy opportunity for resources, coward. The party gets hit with a tree-branch",
+            "check": { "target": "PARTY", "stamina": 0, "perception": 10, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+          }
+        ]
       },
       {
-        "text": "Throw the troll some Gold",
-        "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
-        "failure": "'Not a lot there bro, I'mma just have a quick check in your knapsack real quick...'",
-        "check": { "target": "PARTY", "stamina": 40, "perception": 0, "gold": 100 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": -50 },
-        "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -100 }
-      },
-      {
-        "text": "Say hello to the troll and walk past",
-        "success": "The troll is gobsmacked, and in shock, lets you pass",
-        "failure": "'WHAT?!' the troll lunges at random member",
-        "check": { "target": "PARTY", "stamina": 80, "perception": 40, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 4, "perception": 0, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -1, "perception": -10, "gold": -10 }
-      }
-    ]
-  },
-
-  {
-    "message": "You wander upon an abandoned campsite. The fire is still warm, and a suspiciously full backpack lays alongside.",
-    "type": "FOREST",
-    "options": [
-      {
-        "text": "Ruffle through the backpack",
-        "success": "You find 150 gold and some useful supplies.",
-        "failure": "The bag is filled with nails, tough luck.",
-        "check": { "target": "PARTY", "stamina": 30, "perception": 70, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 150 },
-        "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
-      },
-      {
-        "text": "Call out to see if anyone is nearby",
-        "success": "A friendly traveler emerges and tells you about the local area.",
-        "failure": "A knife is thrown at the party from the darkness, before you run away",
-        "check": { "target": "PARTY", "stamina": 10, "perception": 50, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 7, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -7, "perception": -3, "gold": 0 }
-      },
-      {
-        "text": "Steal everything you can and run",
-        "success": "You grab everything, the party runs off with kleptomaniac glee",
-        "failure": "An Ogre steps out from the darkness, and with one kick, sends the party flying",
-        "check": { "target": "PARTY", "stamina": 70, "perception": 70, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 250 },
-        "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": -50 }
-      },
-      {
-        "text": "Ignore it and move on",
-        "success": "You avoid potential danger and stay safe.",
-        "failure": "You miss an easy opportunity for resources, coward. The party gets hit with a tree-branch",
-        "check": { "target": "PARTY", "stamina": 0, "perception": 10, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
-      }
-    ]
-  },
-  {
-    "message": "You hear rustling in the bushes nearby.",
-    "type": "FOREST",
-    "options": [
-      {
-        "text": "Investigate the noise",
-        "success": "A deer dashes away from a full-looking knapsack",
-        "failure": "A wild boar charges at *strongest*!",
-        "check": { "target": "PARTY", "stamina": 40, "perception": 50, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 120 },
-        "failChange": { "target": "PARTY", "stamina": -5, "perception": -2, "gold": 0 }
-      },
-      {
-        "text": "Stay on your toes, move on",
-        "success": "You safely move on.",
-        "failure": "Coward. You trip over roots and your supplies get covered in mud.",
-        "check": { "target": "PARTY", "stamina": 10, "perception": 30, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 1, "perception": 0, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": -20 }
-      },
-      {
-        "text": "Set a trap",
-        "success": "We're having hare for dinner!",
-        "failure": "After all that time of setting up the trap, you catch nothing, it gets dark.",
-        "check": { "target": "PARTY", "stamina": 20, "perception": 60, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 5, "perception": 1, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
-      }
-    ]
-  },
-
-  {
-    "message": "You enter a damp cave, dark, echoey, and brim with danger",
-    "type": "CAVE",
-    "options": [
-      {
-        "text": "Explore deeper",
-        "success": "You uncover a clearing, as you light up your torches, you find a beautiful waterfall, so invigorating",
-        "failure": "You get lost. Idiot",
-        "check": { "target": "PARTY", "stamina": 50, "perception": 60, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 2, "perception": 4, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -8, "perception": -3, "gold": 0 }
-      },
-      {
-        "text": "Map out the cave",
-        "success": "You guys actually kind of have a knack for cartography! This map has gotta be worth something!",
-        "failure": "Your map looks like it was drawn by a child, so bad you can't even leave the way you came",
-        "check": { "target": "PARTY", "stamina": 20, "perception": 60, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 100 },
-        "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
-      },
-      {
-        "text": "Leave immediately",
-        "success": "Boring, but fair.",
-        "failure": "Coward. I hate you.",
-        "check": { "target": "PARTY", "stamina": 5, "perception": 75, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 1, "perception": 0, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
-      }
-    ]
-  },
-
-  {
-    "message": "You stand before a crumbling castle gate.",
-    "type": "CASTLE",
-    "options": [
-      {
-        "text": "Get *Strongest* to run into it",
-        "success": "The gate bursts open, funnily enough, the door leads straight to treasure",
-        "failure": "Wow, why did you think that would work??",
-        "check": { "target": "STRONGEST", "stamina": 40, "perception": 5, "gold": 0 },
-        "successChange": { "target": "STRONGEST", "stamina": -10, "perception": 0, "gold": 400 },
-        "failChange": { "target": "PARTY", "stamina": -15, "perception": -5, "gold": 0 }
-      },
-      {
-        "text": "Sneak in",
-        "success": "You slip inside, finding a fair bit of loot, and not alerting any potential vagrants.",
-        "failure": "You trigger an alarm trap, RUN!.",
-        "check": { "target": "PARTY", "stamina": 20, "perception": 70, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 4, "gold": 50 },
-        "failChange": { "target": "PARTY", "stamina": -5, "perception": -8, "gold": 0 }
-      },
-      {
-        "text": "Scout the perimeter",
-        "success": "You find a hidden cache outside.",
-        "failure": "You waste time and gain nothing.",
-        "check": { "target": "PARTY", "stamina": 10, "perception": 50, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 60 },
-        "failChange": { "target": "PARTY", "stamina": -1, "perception": 0, "gold": 0 }
-      }
-    ]
-  },
-
-  {
-    "message": "A beautiful crystalline cave stands before you, these crystals glow with an energy you can't fathom",
-    "type": "CRYSTAL_CAVE",
-    "options": [
-      {
-        "text": "Touch the crystals",
-        "success": "Energy flows into *Random* as the crystals dim",
-        "failure": "A shock knocks the party back.",
-        "check": { "target": "PARTY", "stamina": 20, "perception": 80, "gold": 0 },
-        "successChange": { "target": "RANDOM", "stamina": 5, "perception": 10, "gold": 0 },
-        "failChange": { "target": "PARTY", "stamina": -6, "perception": -1, "gold": 0 }
-      },
-      {
-        "text": "Try mine the crystals off the wall",
-        "success": "You collect valuable shards, each magical in their own right.",
-        "failure": "The cave destabilizes, GET OUT!!!",
-        "check": { "target": "PARTY", "stamina": 50, "perception": 50, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": -3, "perception": 1, "gold": 220 },
-        "failChange": { "target": "PARTY", "stamina": -10, "perception": -3, "gold": 0 }
-      },
-      {
-        "text": "Mark the location, attempt to sell the whereabouts to the local cleric",
-        "success": "Woah, these gems you describe sound an awful lot like Dimwittium! Here!",
-        "failure": "Yeah no I got plenty of those already mate",
-        "check": { "target": "PARTY", "stamina": 10, "perception": 100, "gold": 0 },
-        "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": 200 },
-        "failChange": { "target": "PARTY", "stamina": 0, "perception": -5, "gold": 0 }
+        "message": "You hear rustling in the bushes nearby.",
+        "options": [
+          {
+            "text": "Investigate the noise",
+            "success": "A deer dashes away from a full-looking knapsack",
+            "failure": "A wild boar charges at *strongest*!",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 120 },
+            "failChange": { "target": "PARTY", "stamina": -5, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Stay on your toes, move on",
+            "success": "You safely move on.",
+            "failure": "Coward. You trip over roots and your supplies get covered in mud.",
+            "check": { "target": "PARTY", "stamina": 10, "perception": 30, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": -20 }
+          },
+          {
+            "text": "Set a trap",
+            "success": "We're having hare for dinner!",
+            "failure": "After all that time of setting up the trap, you catch nothing, it gets dark.",
+            "check": { "target": "PARTY", "stamina": 20, "perception": 60, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 1, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
+          }
+        ]
       }
     ]
   }
