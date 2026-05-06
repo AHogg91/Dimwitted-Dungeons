@@ -35,6 +35,14 @@ public class ExpeditionCheck {
             };
         }
 
+
+
+    }
+    public ExpeditionTarget getTarget(){
+        return this.target;
+    }
+    public Adventurer getChosenAdventurer(){
+        return this.chosenAdventurer;
     }
     /*
     //Check one member
@@ -47,6 +55,7 @@ public class ExpeditionCheck {
         this.chosenAdventurer=chosenAdventurer;
         this.gameState=gameState;
     }*/
+
     public boolean makeCheck(){
         Random rng = new Random();
         double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance

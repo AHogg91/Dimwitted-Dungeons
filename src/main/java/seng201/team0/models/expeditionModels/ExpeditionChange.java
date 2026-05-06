@@ -55,6 +55,12 @@ public class ExpeditionChange {
             chosenAdventurer.changePerception((int)(this.perceptionChange*difficulty));
         }
     }
+    public ExpeditionTarget getTarget(){
+        return this.target;
+    }
+    public Adventurer getChosenAdventurer(){
+        return this.chosenAdventurer;
+    }
     public String getChangeText(){
         String text = ""; //Bound to be some way to shorten this I reckon
         if (this.target == ExpeditionTarget.PARTY){

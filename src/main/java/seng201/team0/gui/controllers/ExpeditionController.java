@@ -174,7 +174,7 @@ public class ExpeditionController extends ScreenController{
                 nextExpedition();
                 gameState.completeExpedition();
                 PartyService partyService = new PartyService(gameState.getActiveParty());
-                gameState.spendGold(partyService.partyTotalPay());
+                gameState.spendGold(partyService.partyTotalPay()); //I don't think this works??
             }
         }
     }

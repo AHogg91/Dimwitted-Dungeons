@@ -1,9 +1,9 @@
 package seng201.team0.models.expeditionModels;
 
 public class ExpeditionOption {
-    private final String optionDescription;
-    private final String successMessage;
-    private final String failureMessage;
+    private String optionDescription;
+    private String successMessage;
+    private String failureMessage;
     private String completionMessage; //will append the actual changes to this message later
     private final ExpeditionCheck currentCheck;
     private final ExpeditionChange successChange;
@@ -19,6 +19,7 @@ public class ExpeditionOption {
         this.currentCheck = currentCheck;
         this.successChange = successChange;
         this.failureChange = failureChange;
+        iterateTargetText();
     }
     public void attemptOption() {
         if (currentCheck.makeCheck()){
@@ -43,5 +44,21 @@ public class ExpeditionOption {
     public boolean getPassedAttempt() {
         return this.passedAttempt;
     }
+
+    public void iterateTargetText(){
+
+        //String regex = "(?i)cat";
+        //System.out.println(myStr.replaceAll(regex, "dog"));
+        if (currentCheck.getTarget() != ExpeditionTarget.PARTY){
+            this.optionDescription= optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+        }
+        if (failureChange.getTarget() != ExpeditionTarget.PARTY){
+            this.failureMessage=failureMessage.replace("*"+failureChange.getTarget().name()+"*",failureChange.getChosenAdventurer().getName());
+        }
+        if (successChange.getTarget() != ExpeditionTarget.PARTY){
+            this.successMessage=successMessage.replace("*"+successChange.getTarget().name()+"*",successChange.getChosenAdventurer().getName());
+        }
+    }
+
 }
 
