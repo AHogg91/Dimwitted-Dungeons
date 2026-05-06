@@ -106,5 +106,227 @@
         ]
       }
     ]
+  },
+  {
+    "type": "FOREST",
+    "sequence": [
+      {
+        "message": "Deeper into the forest, you find a mossy clearing. A very serious-looking squirrel stands atop a stump, wearing what appears to be a leaf as a cape. It seems to be watching you… judging you.",
+        "options": [
+          {
+            "text": "Salute the squirrel respectfully",
+            "success": "The squirrel nods. 'At ease.' It tosses you a stash of nuts… and some gold?? Before leaving, it gestures vaguely down the path ahead.",
+            "failure": "The squirrel chitters angrily and pelts you with acorns. As it leaves, it makes a series of aggressive squeaks toward the forest ahead… probably nothing.",
+            "check": { "target": "PARTY", "stamina": 55, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 110 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Try to catch the squirrel",
+            "success": "You grab it! It immediately escapes, but drops something shiny. It chitters loudly before vanishing into the trees… almost like it's warning something.",
+            "failure": "It dodges effortlessly and you slam into a tree. The squirrel watches briefly, then loudly chatters toward the forest before disappearing.",
+            "check": { "target": "STRONGEST", "stamina": 30, "perception": 10, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 95 },
+            "failChange": { "target": "STRONGEST", "stamina": -3, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Offer it some food",
+            "success": "'A fair trade,' it squeaks, leading you briefly toward the path before darting off. You feel… slightly endorsed.",
+            "failure": "It sniffs, looks offended, and throws your offering back. It then aggressively squeaks toward the forest ahead before leaving.",
+            "check": { "target": "PARTY", "stamina": 70, "perception": 0, "gold": 25 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 100 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -25 }
+          }
+        ]
+      },
+      {
+        "message": "Following the same path, you soon reach a fallen log blocking the trail. As you approach, it creaks… and slowly shifts. The 'tree' seems aware. You could swear you hear faint chittering in the distance.",
+        "options": [
+          {
+            "text": "Apologize to the tree and ask to pass",
+            "success": "The tree groans and shifts aside. The forest seems calmer… like you've been vouched for.",
+            "failure": "The tree does not appreciate your tone and drops a branch on you. Somewhere in the distance: faint, smug chittering.",
+            "check": { "target": "PARTY", "stamina": 50, "perception": 60, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 3, "perception": 2, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Try climb over it quickly",
+            "success": "You scramble over before it reacts and find some supplies on the other side. The forest noises quiet as you move on.",
+            "failure": "Halfway over, it shakes violently. You fall. Hard. The chittering gets louder. This feels targeted.",
+            "check": { "target": "PARTY", "stamina": 55, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 120 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Have *Strongest* try push it over",
+            "success": "With a mighty shove, it topples. You find some nuts and gold underneath. The forest goes very quiet… maybe too quiet.",
+            "failure": "It pushes back. Harder. *Strongest* loses that exchange. The distant chittering sounds almost… amused.",
+            "check": { "target": "STRONGEST", "stamina": 40, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 105 },
+            "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -1, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "FOREST",
+    "sequence": [
+      {
+        "message": "You find a circle of mushrooms glowing faintly. A sign reads: 'DO NOT STEP INSIDE.'",
+        "options": [
+          {
+            "text": "Step inside anyway",
+            "success": "You feel invigorated! Also slightly sparkly.",
+            "failure": "You spin uncontrollably and fall over. Hard.",
+            "check": { "target": "PARTY", "stamina": 55, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 1, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Respect the sign and walk around",
+            "success": "Nothing bad happens. Suspicious.",
+            "failure": "You trip on a root anyway. The forest disapproves.",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Take a small sample of the mushrooms",
+            "success": "It pulses safely in your hand.",
+            "failure": "It reacts violently and shocks you.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 30 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
+          }
+        ]
+      },
+      {
+        "message": "Further on, glowing spores drift through the air. They look... familiar.",
+        "options": [
+          {
+            "text": "Walk through confidently",
+            "success": "You navigate easily, like you've done this before.",
+            "failure": "You inhale spores and start coughing violently.",
+            "check": { "target": "PARTY", "stamina": 50, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 50 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Hold your breath and sneak through",
+            "success": "You pass safely and find a small stash.",
+            "failure": "You panic halfway and gasp. Bad move.",
+            "check": { "target": "PARTY", "stamina": 55, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 90 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Light a torch and burn a path through the spores",
+            "success": "The heat clears a safe corridor forward.",
+            "failure": "The spores react violently and overwhelm you.",
+            "check": { "target": "PARTY", "stamina": 50, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 40 },
+            "failChange": { "target": "PARTY", "stamina": -5, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Use cloth to filter the air and move slowly",
+            "success": "You carefully avoid most spores and stay stable.",
+            "failure": "The cloth traps spores and you cough anyway.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 30 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Turn back and mark the area",
+            "success": "You safely avoid the hazard and note the location.",
+            "failure": "You get slightly disoriented while retreating.",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 20 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "FOREST",
+    "sequence": [
+      {
+        "message": "You find a calm pond with crystal clear water.",
+        "options": [
+          {
+            "text": "Drink from the pond",
+            "success": "Refreshing! You feel stronger.",
+            "failure": "That was... not water.",
+            "check": { "target": "PARTY", "stamina": 50, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Inspect the water carefully",
+            "success": "You notice coins at the bottom.",
+            "failure": "*RANDOM* slips and falls in. Lmao",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 100, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 20 },
+            "failChange": { "target": "RANDOM", "stamina": -3, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Throw a pebble into the water to test it",
+            "success": "Glimmers of gold headway to... FREE MONEY!!!",
+            "failure": "Nothing happens, the party waits... Nothing happens.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 30 },
+            "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
+          }
+        ]
+      },
+      {
+        "message": "As you leave, something moves beneath the surface.",
+        "options": [
+          {
+            "text": "Have *PERCEPTIVE* Investigate",
+            "success": "*PERCEPTIVE* casually finds a chest, smirking.",
+            "failure": "A fish slaps *PERCEPTIVE*",
+            "check": { "target": "PERCEPTIVE", "stamina": 2, "perception": 30, "gold": 0 },
+            "successChange": { "target": "PERCEPTIVE", "stamina": 1, "perception": 1, "gold": 90 },
+            "failChange": { "target": "PERCEPTIVE", "stamina": -2, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Leave immediately",
+            "success": "You avoid danger.",
+            "failure": "*RANDOM* trips while leaving. Classic.",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 90, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
+            "failChange": { "target": "RANDOM", "stamina": -2, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Probe the water with a stick before moving",
+            "success": "You detect something metallic below.",
+            "failure": "Something snaps the stick from your hand.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 60 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Circle the pond searching for tracks",
+            "success": "You find signs of buried loot.",
+            "failure": "You disturb something unpleasant in the mud.",
+            "check": { "target": "PARTY", "stamina": 50, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 80 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Call out to see if anything responds",
+            "success": "Only echoes, but you learn the terrain.",
+            "failure": "Something splashes nearby, startling you.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 20 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -11,6 +11,7 @@ import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
 import seng201.team0.models.expeditionModels.ExpeditionSequence;
 import seng201.team0.models.expeditionModels.ExpeditionType;
+import seng201.team0.services.PartyService;
 import seng201.team0.services.expeditionServices.ExpeditionService;
 
 
@@ -18,12 +19,14 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ExpeditionController extends ScreenController{
-    //private ExpeditionService expeditionService;
+    private ExpeditionService expeditionService;
 
     private ExpeditionSequence expeditionSequence;
     private int expeditionNo = 0;
+    private int completedInSequence = 0; //need to keep seperate since expeditionNo is an index we reset
     private Expedition currentExpedition;
     private List<ExpeditionOption> options;
+    ExpeditionType expeditionType;
 
     private ExpeditionOption chosenOption = null;
     private List <javafx.scene.control.Button> buttons;
@@ -32,7 +35,8 @@ public class ExpeditionController extends ScreenController{
 
     public ExpeditionController(ScreenNavigator navigator, GameState gameState, ExpeditionType expeditionType){
         super(navigator, gameState);
-        ExpeditionService expeditionService=new ExpeditionService(gameState);
+        this.expeditionService=new ExpeditionService(gameState);
+        this.expeditionType = expeditionType;
         this.expeditionSequence = expeditionService.getSequenceFromType(expeditionType);
         this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
         this.options = currentExpedition.getExpeditionOptions();
@@ -78,19 +82,21 @@ public class ExpeditionController extends ScreenController{
             buttons.get(i).setDisable(false);
             buttons.get(i).setText(options.get(i).getName());
         }
-    }
-
-    public void nextExpedition(){
-        this.expeditionNo++;
-        this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
-        this.options = currentExpedition.getExpeditionOptions();
-        expeditionUpdate();
-        this.chosenOption = null;
-        this.passedExpeditionOption = false;
-        this.confirmedOption = false;
         chosenOptionMessage.setText("Make your choice..");
         makeExpeditionChoice.setText("CHOOSE!");
         makeExpeditionChoice.setStyle("");
+        this.confirmedOption = false;
+        this.chosenOption = null;
+        this.passedExpeditionOption = false;
+    }
+
+    public void nextExpedition(){
+        this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
+        this.options = currentExpedition.getExpeditionOptions();
+        expeditionUpdate();
+
+
+
     }
 
     @FXML
@@ -134,6 +140,7 @@ public class ExpeditionController extends ScreenController{
         int chosenIndex = this.options.indexOf(this.chosenOption);
         this.buttons.get(chosenIndex).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: "+passColour);
     }
+
     @FXML
     public void onMakeExpeditionChoiceClicked(){
         if (!this.confirmedOption){
@@ -142,7 +149,7 @@ public class ExpeditionController extends ScreenController{
             } else {
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
-                gameState.completeExpedition();
+                //gameState.completeExpedition(); I think we'll leave this for now.
                 updatePage();
                 lockButtons();
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
@@ -150,12 +157,26 @@ public class ExpeditionController extends ScreenController{
                 makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
                 this.confirmedOption = true;
             }
-        } else { //if we're doing a few back to back expeditions, maybe have some static number, and it returns you to hall
-                //every 4-5 attempts (mod)
-            //navigator.launchScreen(new HallController(navigator,gameState));
-            nextExpedition();
+        } else {
+            this.expeditionNo++;
+            this.completedInSequence++;
+            if (this.expeditionNo>=expeditionSequence.getExpeditions().size()){
+                if (this.completedInSequence>=4){
+                    navigator.launchScreen(new HallController(navigator,gameState));
+                } else {
+                    this.expeditionNo = 0;
+                    this.expeditionSequence = this.expeditionService.getSequenceFromType(this.expeditionType);
+                    this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
+                    this.options = currentExpedition.getExpeditionOptions();
+                    expeditionUpdate();
+                }
+            } else {
+                nextExpedition();
+                gameState.completeExpedition();
+                PartyService partyService = new PartyService(gameState.getActiveParty());
+                gameState.spendGold(partyService.partyTotalPay());
+            }
         }
-
     }
 
     @Override
