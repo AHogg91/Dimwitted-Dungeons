@@ -2,6 +2,7 @@ package seng201.team0.services;
 
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
+import seng201.team0.models.items.Item;
 
 import java.util.List;
 
@@ -49,5 +50,32 @@ public class CharacterManagementService {
                 gameState.addToParty(source);
             }
         }
+    }
+
+    public void sellItem(Item item) {
+        gameState.addGold(item.getCost());
+        gameState.removeFromItemStorage(item);
+    }
+
+    public void equipItem(int adventurerIndex, int itemIndex, boolean isMainPartySelected) {
+        Item item = gameState.getItemStorage().get(itemIndex);
+        Adventurer adventurer;
+        if (isMainPartySelected) {
+            adventurer = gameState.getActiveParty().get(adventurerIndex);
+        } else {
+            adventurer = gameState.getReserveParty().get(adventurerIndex);
+        }
+        adventurer.changeStamina(item.getStamina());
+        adventurer.changePerception(item.getPerception());
+        adventurer.changePay(item.getPay());
+        gameState.removeFromItemStorage(item);
+    }
+
+    public boolean isActivePartyEmpty() {
+        return gameState.getActiveParty().isEmpty();
+    }
+
+    public boolean isActivePartyLessThanEqualOne() {
+        return gameState.getActiveParty().size() <= 1;
     }
 }

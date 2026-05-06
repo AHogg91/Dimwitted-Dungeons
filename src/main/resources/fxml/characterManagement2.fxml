@@ -231,7 +231,7 @@
                   </VBox>
                   <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="2">
                      <children>
-                        <Button fx:id="equipButton" disable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equip" HBox.hgrow="ALWAYS">
+                        <Button fx:id="equipButton" disable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEquipClicked" text="Equip" HBox.hgrow="ALWAYS">
                            <HBox.margin>
                               <Insets bottom="5.0" left="5.0" />
                            </HBox.margin>
@@ -361,5 +361,10 @@
             </GridPane>
          </children>
       </VBox>
+      <Label fx:id="status" alignment="TOP_RIGHT" contentDisplay="CENTER" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets top="5.0" />
+         </GridPane.margin>
+      </Label>
    </children>
 </GridPane>

@@ -12,6 +12,9 @@ import seng201.team0.services.CharacterManagementService;
 
 import java.util.List;
 
+import static javafx.scene.paint.Color.BLACK;
+import static javafx.scene.paint.Color.RED;
+
 public class CharacterManagementController extends ScreenController {
     public CharacterManagementController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState);
@@ -25,6 +28,8 @@ public class CharacterManagementController extends ScreenController {
     @FXML private Button item1, item2, item3, item4, item5;
 
     @FXML private Label goldAmount;
+
+    @FXML private Label status;
 
     //Current Adventurer Section:
     @FXML private Button currentAdventurerName;
@@ -44,6 +49,7 @@ public class CharacterManagementController extends ScreenController {
 
     private List<Button> adventurerMainNames, adventurerReserveNames, itemNames;
     private int adventurerIndex = -1;
+    private int itemIndex = -1;
     private boolean isMainPartySelected = false;
     private boolean swapMode = false;
 
@@ -111,8 +117,6 @@ public class CharacterManagementController extends ScreenController {
         }
     }
 
-
-
     private void displayMainAdventurer(int index) {
         adventurerIndex = index;
         isMainPartySelected = true;
@@ -138,11 +142,21 @@ public class CharacterManagementController extends ScreenController {
     }
 
     private void displayItem(int index) {
+        itemIndex = index;
         Item item = gameState.getItemStorage().get(index);
         chosenItemName.setText(item.getName());
         chosenItemValue.setText(item.getCost() + "");
         chosenItemEffect.setText(item.getDescription());
         sellItemButton.setDisable(false);
+        sellItemButton.setOnAction(event -> sellItem(item));
+    }
+
+    private void sellItem(Item item) {
+        characterManagementService.sellItem(item);
+        clearItemDisplay();
+        initialize();
+        status.setText("Item sold!");
+        status.setTextFill(BLACK);
     }
 
     private void performSwap(int targetIndex) {
@@ -152,6 +166,8 @@ public class CharacterManagementController extends ScreenController {
         isMainPartySelected = false;
         clearAdventurerDisplay();
         initialize();
+        status.setText("Adventurer swapped!");
+        status.setTextFill(BLACK);
     }
 
     private void clearAdventurerDisplay() {
@@ -161,6 +177,7 @@ public class CharacterManagementController extends ScreenController {
         currentAdventurerPay.setText("");
         retireAdventurerButton.setDisable(true);
         swapAdventurerButton.setDisable(true);
+        equipButton.setDisable(true);
     }
 
     private void clearItemDisplay() {
@@ -173,16 +190,27 @@ public class CharacterManagementController extends ScreenController {
 
     @FXML
     private void onBackButtonClicked(){
-        navigator.launchScreen(new HallController(navigator, gameState));
-        //will need to implement some 'unloading' of all given variables
+        if (!characterManagementService.isActivePartyEmpty()) {
+            navigator.launchScreen(new HallController(navigator, gameState));
+        } else {
+            status.setText("You must have an active party member!");
+            status.setTextFill(RED);
+        }
     }
 
     @FXML
     private void onRetireClicked() {
+        if (isMainPartySelected && characterManagementService.isActivePartyLessThanEqualOne()) {
+            status.setText("You must have one active party member!");
+            status.setTextFill(RED);
+            return;
+        }
         characterManagementService.retireAdventurer(adventurerIndex, isMainPartySelected);
         retireAdventurerButton.setDisable(true);
         clearAdventurerDisplay();
         initialize();
+        status.setText("Adventurer Retired!");
+        status.setTextFill(BLACK);
     }
 
     @FXML
@@ -194,6 +222,23 @@ public class CharacterManagementController extends ScreenController {
         } else {
             adventurerMainNames.forEach(button -> button.setDisable(false));
             adventurerReserveNames.forEach(button -> button.setDisable(true));
+        }
+    }
+
+    @FXML
+    private void onEquipClicked() {
+        if (itemIndex != -1) {
+            characterManagementService.equipItem(adventurerIndex, itemIndex, isMainPartySelected);
+            itemIndex = -1;
+            adventurerIndex = -1;
+            clearItemDisplay();
+            clearAdventurerDisplay();
+            initialize();
+            status.setText("Item equipped!");
+            status.setTextFill(BLACK);
+        } else {
+            status.setText("No item selected!");
+            status.setTextFill(RED);
         }
     }
 
