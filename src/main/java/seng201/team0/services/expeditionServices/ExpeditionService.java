@@ -16,8 +16,35 @@ public class ExpeditionService {
     public ExpeditionService(GameState gameState){
         this.gameState=gameState;
         this.allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
+    } //just copied legit every method we already had, and now it gets a Sequence (multiple expeditions)
+    public ExpeditionSequence getRandomSequence() {
+        if (allExpeditions == null || allExpeditions.isEmpty()) {
+            throw new IndexOutOfBoundsException("No sequences available to retrieve.");
+        }
+
+        Random rng = new Random();
+        return allExpeditions.get(rng.nextInt(allExpeditions.size()));
     }
-    public Expedition getFirstExpedition(){
+    public ExpeditionSequence getSequenceFromType(ExpeditionType type) {
+        List<ExpeditionSequence> filtered = new ArrayList<>();
+        for (ExpeditionSequence seq : allExpeditions) {
+            if (seq.getExpeditionType() == type) {
+                filtered.add(seq);
+            }
+        }
+        if (filtered.isEmpty()) {
+            throw new IllegalStateException("No sequences for type: " + type);
+        }
+        Random rng = new Random();
+        return filtered.get(rng.nextInt(filtered.size())); //just trying it without deletion (discussed in meeting)
+    }
+
+
+
+
+
+
+    /*public Expedition getFirstExpedition(){
         if (allExpeditions == null || allExpeditions.isEmpty()) {
             throw new IndexOutOfBoundsException("No expeditions available to retrieve.");
         }
@@ -50,6 +77,6 @@ public class ExpeditionService {
         Expedition tempExp = expeditionByType.get(expIndex);
         allExpeditions.remove(tempExp);
         return  tempExp; //bug was here, at the very very bottom >:(
-    }
+    }*/
 
 }

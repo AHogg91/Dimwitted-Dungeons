@@ -9,6 +9,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
+import seng201.team0.models.expeditionModels.ExpeditionSequence;
 import seng201.team0.models.expeditionModels.ExpeditionType;
 import seng201.team0.services.expeditionServices.ExpeditionService;
 
@@ -17,20 +18,27 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ExpeditionController extends ScreenController{
-    private ExpeditionService expeditionService;
-    private Expedition testExpedition; //in future will have expedition be randomly picked from list
+    //private ExpeditionService expeditionService;
+
+    private ExpeditionSequence expeditionSequence;
+    private int expeditionNo = 0;
+    private Expedition currentExpedition;
     private List<ExpeditionOption> options;
-    private ExpeditionOption chosenOption;
+
+    private ExpeditionOption chosenOption = null;
     private List <javafx.scene.control.Button> buttons;
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
+
     public ExpeditionController(ScreenNavigator navigator, GameState gameState, ExpeditionType expeditionType){
         super(navigator, gameState);
-        System.out.println(expeditionType);
-        this.expeditionService=new ExpeditionService(gameState);
-        this.chosenOption = null;
-        this.testExpedition=expeditionService.getExpeditionFromType(expeditionType); //pass expeditionType here
-        this.options = testExpedition.getExpeditionOptions();
+        ExpeditionService expeditionService=new ExpeditionService(gameState);
+        this.expeditionSequence = expeditionService.getSequenceFromType(expeditionType);
+        this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
+        this.options = currentExpedition.getExpeditionOptions();
+
+        //this.currentExpedition=expeditionService.getExpeditionFromType(expeditionType); //pass expeditionType here
+        //this.options = currentExpedition.getExpeditionOptions();
     }
 
     @FXML private Label expeditionsFinished;
@@ -46,12 +54,20 @@ public class ExpeditionController extends ScreenController{
     @FXML private Label chosenOptionMessage;
     @FXML private Button makeExpeditionChoice;
 
+    //gonna have to replace ALL of this D:
     public void initialize() {
         this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4,expeditionOption5);
-        expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
-        totalExpeditions.setText(gameState.getExpeditionsAmount()+"");
-        goldAmount.setText(gameState.getGold()+"");
-        expeditionDescription.setText(testExpedition.getExpeditionMessage());
+        updatePage();
+        expeditionUpdate();
+
+    }
+    public void updatePage(){
+        expeditionsFinished.setText(gameState.getCompletedExpeditions()+""); //might change these two with differing values
+        totalExpeditions.setText(gameState.getExpeditionsAmount()+"");  // I'm thinking 'progress' through sequence, but idk hwo to do thgis
+        goldAmount.setText("Gold: " + gameState.getGold());
+    }
+    public void expeditionUpdate(){
+        expeditionDescription.setText(currentExpedition.getExpeditionMessage());
         for (Button button:buttons){
             button.setDisable(true);
             button.setStyle("-fx-background-color: #9d9d97; -fx-border-color: #84847d");
@@ -62,6 +78,19 @@ public class ExpeditionController extends ScreenController{
             buttons.get(i).setDisable(false);
             buttons.get(i).setText(options.get(i).getName());
         }
+    }
+
+    public void nextExpedition(){
+        this.expeditionNo++;
+        this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
+        this.options = currentExpedition.getExpeditionOptions();
+        expeditionUpdate();
+        this.chosenOption = null;
+        this.passedExpeditionOption = false;
+        this.confirmedOption = false;
+        chosenOptionMessage.setText("Make your choice..");
+        makeExpeditionChoice.setText("CHOOSE!");
+        makeExpeditionChoice.setStyle("");
     }
 
     @FXML
@@ -114,8 +143,8 @@ public class ExpeditionController extends ScreenController{
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
                 gameState.completeExpedition();
+                updatePage();
                 lockButtons();
-
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
                 makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
@@ -123,7 +152,8 @@ public class ExpeditionController extends ScreenController{
             }
         } else { //if we're doing a few back to back expeditions, maybe have some static number, and it returns you to hall
                 //every 4-5 attempts (mod)
-            navigator.launchScreen(new HallController(navigator,gameState));
+            //navigator.launchScreen(new HallController(navigator,gameState));
+            nextExpedition();
         }
 
     }
