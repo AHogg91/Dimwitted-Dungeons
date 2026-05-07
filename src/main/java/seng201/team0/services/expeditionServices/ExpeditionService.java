@@ -12,6 +12,7 @@ import java.util.Random;
 public class ExpeditionService {
     private GameState gameState;
     private static ArrayList<ExpeditionSequence> allExpeditions;// = ExpeditionStorage.getAllExpeditions();
+    private ArrayList<ExpeditionSequence> filtered;
 
     public ExpeditionService(GameState gameState){
         this.gameState=gameState;
@@ -25,18 +26,24 @@ public class ExpeditionService {
         Random rng = new Random();
         return allExpeditions.get(rng.nextInt(allExpeditions.size()));
     }
+
+
     public ExpeditionSequence getSequenceFromType(ExpeditionType type) {
-        List<ExpeditionSequence> filtered = new ArrayList<>();
-        for (ExpeditionSequence seq : allExpeditions) {
-            if (seq.getExpeditionType() == type) {
-                filtered.add(seq);
+        if (filtered == null){
+            filtered = new ArrayList<>();
+            for (ExpeditionSequence seq : allExpeditions) {
+                if (seq.getExpeditionType() == type) {
+                    filtered.add(seq);
+                }
             }
         }
         if (filtered.isEmpty()) {
             throw new IllegalStateException("No sequences for type: " + type);
         }
         Random rng = new Random();
-        return filtered.get(rng.nextInt(filtered.size())); //just trying it without deletion (discussed in meeting)
+        ExpeditionSequence tempExp = filtered.get(rng.nextInt(filtered.size()));
+        filtered.remove(tempExp);
+        return tempExp;//tempExp; //Reintegrated no duplicates for SAME expedition
     }
 
 

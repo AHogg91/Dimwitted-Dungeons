@@ -31,8 +31,6 @@ public class ScreenNavigator {
     public ScreenNavigator(Stage stage) {
         this.stage = stage;
 
-        // Use a border pane as the root component to allow children to be resizable.
-        // If we DON'T want it to be resizeable, using an AnchorPane should kill it
         rootPane = new BorderPane();
         rootPane.setPrefHeight(400);
         rootPane.setPrefWidth(600);
@@ -45,14 +43,11 @@ public class ScreenNavigator {
      * {@link ScreenController}.
      *
      * @param controller The JavaFX screen controller for the screen to be launched
+     * Taken from Tutorial 2;
      */
     public void launchScreen(ScreenController controller) { //Has to be public to be accessed by Controllers
         try {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));
-            //System.out.println(controller.getFxmlFile());
-            // Set a controller factory that returns the given ScreenController.
-            // This allows us to have screen controllers that take argument(s) in their constructor.
-            // - Will need to discuss in further depth what this means, as having 'unknown' code is probably not great
 
             setupLoader.setControllerFactory(param -> controller);
             setupLoader.setController(controller);

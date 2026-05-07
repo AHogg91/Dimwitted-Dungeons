@@ -2,8 +2,7 @@ package seng201.team0.gui.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label; //Errors when I used the alternative versions for buttons/Labels
-import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.expeditionModels.Expedition;
@@ -14,25 +13,33 @@ import seng201.team0.models.expeditionModels.ExpeditionType;
 import seng201.team0.services.PartyService;
 import seng201.team0.services.expeditionServices.ExpeditionService;
 
-
 import java.util.Arrays;
 import java.util.List;
 
 public class ExpeditionController extends ScreenController{
-    private ExpeditionService expeditionService;
+    private final ExpeditionService expeditionService;
 
     private ExpeditionSequence expeditionSequence;
     private int expeditionNo = 0;
     private int completedInSequence = 0; //need to keep seperate since expeditionNo is an index we reset
     private Expedition currentExpedition;
     private List<ExpeditionOption> options;
-    ExpeditionType expeditionType;
+    private final ExpeditionType expeditionType;
 
     private ExpeditionOption chosenOption = null;
     private List <javafx.scene.control.Button> buttons;
     private Boolean confirmedOption = false;
     private Boolean passedExpeditionOption;
 
+    /**
+     * Creates an ExpeditionController (The controller for all functionality on the page)
+     * initialising the expedition service we use to get ExepditionSequences from JSON,
+     * @param expeditionType defines the type for which we get our Sequence from, and the controller
+     * iterates through each expedition in Sequence.
+     * @param navigator is the (one instance) screen navigator used to transition between pages
+     * @param gameState is the (one instance) current game state we get info required from every page
+     *
+     */
     public ExpeditionController(ScreenNavigator navigator, GameState gameState, ExpeditionType expeditionType){
         super(navigator, gameState);
         this.expeditionService=new ExpeditionService(gameState);
@@ -40,9 +47,6 @@ public class ExpeditionController extends ScreenController{
         this.expeditionSequence = expeditionService.getSequenceFromType(expeditionType);
         this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
         this.options = currentExpedition.getExpeditionOptions();
-
-        //this.currentExpedition=expeditionService.getExpeditionFromType(expeditionType); //pass expeditionType here
-        //this.options = currentExpedition.getExpeditionOptions();
     }
 
     @FXML private Label expeditionsFinished;
@@ -58,18 +62,33 @@ public class ExpeditionController extends ScreenController{
     @FXML private Label chosenOptionMessage;
     @FXML private Button makeExpeditionChoice;
 
-    //gonna have to replace ALL of this D:
+    /**
+     * Initial set up when screen loaded
+     * Set gold and selected labels
+     * Set expeditionOptions so we can consistently iterate over
+     */
     public void initialize() {
         this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4,expeditionOption5);
         updatePage();
         expeditionUpdate();
 
     }
+
+    /**
+     * This is the intermediary function that currently just updates the text-label for gold;
+     */
     public void updatePage(){
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+""); //might change these two with differing values
         totalExpeditions.setText(gameState.getExpeditionsAmount()+"");  // I'm thinking 'progress' through sequence, but idk hwo to do thgis
         goldAmount.setText("Gold: " + gameState.getGold());
     }
+
+    /**
+     * "Resets" the page to what it looks like before user-interaction, when used in conjunction with our
+     *  nextExpedition method, loads up the options and text for the next expedition in Sequence
+     *  The first for loop disables and blacks out all buttons, the second for loop enables all buttons
+     *  that we need to use, up to the amount of options we have.
+     */
     public void expeditionUpdate(){
         expeditionDescription.setText(currentExpedition.getExpeditionMessage());
         for (Button button:buttons){
@@ -90,15 +109,21 @@ public class ExpeditionController extends ScreenController{
         this.passedExpeditionOption = false;
     }
 
+    /**
+     * Just loads the next Expedition from the ExpeditionSequence to our class variables
+     * then updates the page buttons/labels to show this change.
+     */
     public void nextExpedition(){
         this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
         this.options = currentExpedition.getExpeditionOptions();
         expeditionUpdate();
-
-
-
     }
 
+    /**
+     * Each button is static, each method a tag for each button's onAction,
+     * NOTE, option4/option5 may not be used 100% of the time, are disabled in
+     * expeditionUpdate
+     */
     @FXML
     public void onOption1Clicked(){handleOptionClick(0);}
     @FXML
@@ -125,7 +150,7 @@ public class ExpeditionController extends ScreenController{
     }
 
     /**
-     * After we've selected and confirmed our option choice, locks and disables all buttons
+     * After we've selected and confirmed our option choice, locks and disables all buttons,
      * makes clear our choice by emboldening, color dependent on success/failure of option
      * for extra clarity.
      */
@@ -141,6 +166,19 @@ public class ExpeditionController extends ScreenController{
         this.buttons.get(chosenIndex).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: "+passColour);
     }
 
+
+
+
+    /**
+     * Handles the "choose" action button click.
+     * If the player has selected but not yet chosen an option, then on first click, the option is attempted,
+     * buttons are locked, optionText is displayed (depending on success) along with party changes
+     * and the button changes to "Move Forth!" On the second click, the sequence advances to the next expedition.
+     * If the current sequence is over and 4 or more expeditions have been completed, the party gets paid
+     * loses some stamina, expeditionCount increments, and loads back to hallScreen. If less than 4 expeditions
+     * have been finished, chooses another ExpeditionSequence of the same type, and iterates through similarly.
+     * Does nothing if no option has been selected yet.
+     */
     @FXML
     public void onMakeExpeditionChoiceClicked(){
         if (!this.confirmedOption){
@@ -163,6 +201,10 @@ public class ExpeditionController extends ScreenController{
             if (this.expeditionNo>=expeditionSequence.getExpeditions().size()){
                 if (this.completedInSequence>=4){
                     navigator.launchScreen(new HallController(navigator,gameState));
+                    gameState.completeExpedition();
+                    PartyService partyService = new PartyService(gameState.getActiveParty());
+                    gameState.spendGold(partyService.partyTotalPay());
+                    partyService.changePartyStamina(-5); //static stamina loss
                 } else {
                     this.expeditionNo = 0;
                     this.expeditionSequence = this.expeditionService.getSequenceFromType(this.expeditionType);
@@ -172,17 +214,20 @@ public class ExpeditionController extends ScreenController{
                 }
             } else {
                 nextExpedition();
-                gameState.completeExpedition();
-                PartyService partyService = new PartyService(gameState.getActiveParty());
-                gameState.spendGold(partyService.partyTotalPay()); //I don't think this works??
             }
         }
     }
 
+    /**
+     * @return the filePath that we associate with this controller, used by ScreenNavigator
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/expeditionScreen.fxml";
     }
+    /**
+     * @return the title that we display at the top of the screen
+     */
     @Override
     protected String getTitle() {
         return "Expedition-ing it!";

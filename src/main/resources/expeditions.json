@@ -32,7 +32,7 @@
           {
             "text": "Say hello to the troll and walk past",
             "success": "The troll is gobsmacked, and in shock, lets you pass",
-            "failure": "'WHAT?!' the troll lunges at RANDOM member",
+            "failure": "'WHAT?!' the troll lunges at random member",
             "check": { "target": "PARTY", "stamina": 80, "perception": 40, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 4, "perception": 0, "gold": 0 },
             "failChange": { "target": "PARTY", "stamina": -1, "perception": -10, "gold": -10 }
@@ -53,10 +53,10 @@
           {
             "text": "Call out to see if anyone is nearby",
             "success": "A friendly traveler emerges and tells you about the local area.",
-            "failure": "A knife is thrown at the party from the darkness, before you run away",
+            "failure": "A knife is thrown at *RANDOM* from the darkness, before you book it",
             "check": { "target": "PARTY", "stamina": 10, "perception": 50, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 7, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -7, "perception": -3, "gold": 0 }
+            "failChange": { "target": "RANDOM", "stamina": -7, "perception": -3, "gold": 0 }
           },
           {
             "text": "Steal everything you can and run",
@@ -319,11 +319,11 @@
           },
           {
             "text": "Call out to see if anything responds",
-            "success": "Only echoes, but you learn the terrain.",
+            "success": "Only echoes... a warm breeze lingers in the air, you feel a tad of an inexplicable feeling",
             "failure": "Something splashes nearby, startling you.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 20 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 20 },
+            "failChange": { "target": "PARTY", "stamina": 0, "perception": -1, "gold": 0 }
           }
         ]
       }
