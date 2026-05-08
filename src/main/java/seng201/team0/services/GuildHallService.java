@@ -33,7 +33,6 @@ public class GuildHallService {
      */
     public GuildHallService(GameState gameState) {
         this.gameState = gameState;
-        generateAdventurers();
         refresh();
     }
 
@@ -58,11 +57,15 @@ public class GuildHallService {
     }
 
     /**
-     * refresh item stock by clearing current items and generating more
+     * refresh item/adventurer stock by clearing current items/adventurers and generating more
      */
     public void refresh() {
         currentItems.clear();
+        purchasedItems.clear();
+        availableAdventurers.clear();
+        purchasedAdventurers.clear();
         generateItems();
+        generateAdventurers();
     }
 
     /**

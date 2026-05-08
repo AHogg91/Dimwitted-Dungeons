@@ -23,7 +23,7 @@ public class Adventurer {
         this.perception += perception;
     }
     public void changePay(int pay) {
-        if (pay > this.pay) {
+        if (pay >= this.pay) {
             this.pay = 1;
         } else {
             this.pay -= pay;
