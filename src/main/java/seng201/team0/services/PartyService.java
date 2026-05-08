@@ -2,6 +2,7 @@ package seng201.team0.services;
 
 import seng201.team0.models.Adventurer;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -66,6 +67,23 @@ public class PartyService {
     public void printParty(){
         for (Adventurer adventurer: this.activeParty){
             System.out.println(adventurer);}}
+
+    /*public boolean hasDeadMember(){
+        for (Adventurer adventurer: this.activeParty){
+            if (adventurer.getStamina()<=0){
+                return true;
+            }
+        } return false;
+    }*/
+
+    public ArrayList<Adventurer> getDeadMembers(){
+        ArrayList<Adventurer> deadMembers = new ArrayList<>();
+        for (Adventurer adventurer: this.activeParty){
+            if (adventurer.getStamina()<=0){
+                deadMembers.add(adventurer);
+            }
+        } return deadMembers;
+    }
 
     // I imagine if we're going the 'certain items allow different expeditionOptions' then we need to check if anyone has items
 

@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.Adventurer;
 import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionOption;
 import seng201.team0.models.GameState;
@@ -117,6 +118,13 @@ public class ExpeditionController extends ScreenController{
         this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
         this.options = currentExpedition.getExpeditionOptions();
         expeditionUpdate();
+
+    }
+    private void removeDeadAdventurers() {
+        PartyService partyService = new PartyService(gameState.getActiveParty());
+        for (Adventurer adventurer : partyService.getDeadMembers()) {
+            gameState.removeFromParty(adventurer);
+        }
     }
 
     /**
@@ -166,9 +174,6 @@ public class ExpeditionController extends ScreenController{
         this.buttons.get(chosenIndex).setStyle("-fx-background-color: #dfdfd5; -fx-border-color: "+passColour);
     }
 
-
-
-
     /**
      * Handles the "choose" action button click.
      * If the player has selected but not yet chosen an option, then on first click, the option is attempted,
@@ -181,41 +186,76 @@ public class ExpeditionController extends ScreenController{
      */
     @FXML
     public void onMakeExpeditionChoiceClicked(){
-        if (!this.confirmedOption){
-            if (this.chosenOption == null){
+        if (!this.confirmedOption){ //has option been run?
+            if (this.chosenOption == null){ // if nothing selected
                 return;
-            } else {
+            } else { //confirmed option, run
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
                 //gameState.completeExpedition(); I think we'll leave this for now.
                 updatePage();
                 lockButtons();
+                removeDeadAdventurers();
+                if (gameState.getActiveParty().isEmpty()){ //will move this to the 'intermediary' part
+                    System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+                    navigator.launchScreen(new FinishController(navigator,gameState,
+                            false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+                }
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
                 makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
                 this.confirmedOption = true;
             }
-        } else {
-            this.expeditionNo++;
-            this.completedInSequence++;
-            if (this.expeditionNo>=expeditionSequence.getExpeditions().size()){
-                if (this.completedInSequence>=4){
-                    navigator.launchScreen(new HallController(navigator,gameState));
-                    gameState.completeExpedition();
-                    PartyService partyService = new PartyService(gameState.getActiveParty());
-                    gameState.spendGold(partyService.partyTotalPay());
-                    partyService.changePartyStamina(-5); //static stamina loss
-                } else {
-                    this.expeditionNo = 0;
-                    this.expeditionSequence = this.expeditionService.getSequenceFromType(this.expeditionType);
-                    this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
-                    this.options = currentExpedition.getExpeditionOptions();
-                    expeditionUpdate();
-                }
-            } else {
-                nextExpedition();
-            }
+        } else { //this block attempts to change to the next expedition
+            advanceSequence(); //going to try and seperate this mega-function into a few smaller ones, so I can
+            //more feasibly make
         }
+    }
+
+    //==========================[Expedition Sequencing]==========================//
+    public void advanceSequence(){
+        this.expeditionNo++;
+        this.completedInSequence++;
+        if (this.expeditionNo>=expeditionSequence.getExpeditions().size()){ //if the current sequence is finished
+            if (this.completedInSequence>=4){ //if we've completed 4 events
+                finished();
+            } else { //if we havent completed 4 events, run a new sequence
+                this.expeditionNo = 0;
+                this.expeditionSequence = this.expeditionService.getSequenceFromType(this.expeditionType);
+                this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
+                this.options = currentExpedition.getExpeditionOptions();
+                expeditionUpdate();
+            }
+        } else {
+            nextExpedition();
+        }
+    }
+    public void finished(){
+        gameState.completeExpedition();
+        if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
+            System.out.println("YOU FINSIHDE! YES...!!!! IM FREEEEEEEEEE");
+            navigator.launchScreen(new FinishController(navigator,gameState,
+                    true,"YOU FINSIHDE! YES...!!!! IM FREEEEEEEEEE"));
+            return;
+        }
+        PartyService partyService = new PartyService(gameState.getActiveParty());
+        try {
+            gameState.spendGold(partyService.partyTotalPay());
+        } catch(Exception e){
+            System.out.println("YOU ARE BROKE! CANT PAY YO WAGES!");
+            navigator.launchScreen(new FinishController(navigator,gameState,
+                    false,"YOU ARE BROKE! CANT PAY YO WAGES!"));
+            return;
+        }
+        partyService.changePartyStamina(-5); //static stamina loss
+        removeDeadAdventurers();
+        if (gameState.getActiveParty().isEmpty()){ //will move this to the 'intermediary' part
+            System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+            navigator.launchScreen(new FinishController(navigator,gameState,
+                    false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+            return;
+        }
+        navigator.launchScreen(new HallController(navigator,gameState));
     }
 
     /**

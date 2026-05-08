@@ -22,12 +22,12 @@
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": 0 }
           },
           {
-            "text": "Throw the troll some Gold",
+            "text": "Throw the troll some Gold (50)",
             "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
-            "failure": "'Not a lot there bro, I'mma just have a quick check in your knapsack real quick...'",
-            "check": { "target": "PARTY", "stamina": 40, "perception": 0, "gold": 100 },
+            "failure": "'Not a lot there bro, He spits in everybody's face and walks off'",
+            "check": { "target": "PARTY", "stamina": 35, "perception": 30, "gold": 100 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": -50 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -100 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -50 }
           },
           {
             "text": "Say hello to the troll and walk past",
