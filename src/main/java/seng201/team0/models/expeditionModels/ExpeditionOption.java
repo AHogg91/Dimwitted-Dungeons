@@ -45,17 +45,15 @@ public class ExpeditionOption {
         return this.passedAttempt;
     }
 
-    public void iterateTargetText(){
 
-        //String regex = "(?i)cat";
-        //System.out.println(myStr.replaceAll(regex, "dog"));
-        if (currentCheck.getTarget() != ExpeditionTarget.PARTY){
-            this.optionDescription= optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+    public void iterateTargetText(){
+        if (currentCheck.getChosenAdventurer()!= null) {
+            this.optionDescription=optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
         }
-        if (failureChange.getTarget() != ExpeditionTarget.PARTY){
+        if (failureChange.getChosenAdventurer()!= null){
             this.failureMessage=failureMessage.replace("*"+failureChange.getTarget().name()+"*",failureChange.getChosenAdventurer().getName());
         }
-        if (successChange.getTarget() != ExpeditionTarget.PARTY){
+        if (successChange.getChosenAdventurer()!= null){
             this.successMessage=successMessage.replace("*"+successChange.getTarget().name()+"*",successChange.getChosenAdventurer().getName());
         }
     }

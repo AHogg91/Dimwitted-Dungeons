@@ -26,17 +26,12 @@ public class ExpeditionCheck {
 
         this.target = target;
         this.partyService=new PartyService(gameState.getActiveParty());
-        if (this.target!=ExpeditionTarget.PARTY){
-            this.chosenAdventurer = switch (this.target) {
-                case STRONGEST -> partyService.getStrongestAdventurer();
-                case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
-                case RANDOM -> partyService.getRandomAdventurer();
-                default -> null;
-            };
-        }
-
-
-
+        this.chosenAdventurer = switch (this.target) {
+            case STRONGEST -> partyService.getStrongestAdventurer();
+            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
+            case RANDOM -> partyService.getRandomAdventurer();
+            default -> null;
+        };
     }
     public ExpeditionTarget getTarget(){
         return this.target;
@@ -59,15 +54,16 @@ public class ExpeditionCheck {
     public boolean makeCheck(){
         Random rng = new Random();
         double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        double difficulty = gameState.getDifficulty();
+        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.05); //increasing 5% per expedition Completed
+        double difficulty = gameState.getDifficulty()*variance*expeditionScaling;
         if (this.target==ExpeditionTarget.PARTY) {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
                 && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
-                && gameState.getGold() >= goldThreshold; //could even make GoldCheck another type of check
+                && gameState.getGold() >= goldThreshold;
         } else {
-            //switch (this.target),
             return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance
-                && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance;
+                && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance
+                    && gameState.getGold() >= goldThreshold;
         }
     }
 

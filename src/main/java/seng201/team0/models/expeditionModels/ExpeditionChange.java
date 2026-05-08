@@ -26,28 +26,37 @@ public class ExpeditionChange {
         this.goldChange=goldChange;
 
         this.partyService=new PartyService(gameState.getActiveParty());
-        if (this.target!=ExpeditionTarget.PARTY){
-            this.chosenAdventurer = switch (this.target) {
-                case STRONGEST -> partyService.getStrongestAdventurer();
-                case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
-                case RANDOM -> partyService.getRandomAdventurer();
-                default -> null;
-            };
-        }
-
+        this.chosenAdventurer = switch (this.target) {
+            case STRONGEST -> partyService.getStrongestAdventurer();
+            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
+            case RANDOM -> partyService.getRandomAdventurer();
+            default -> null;
+        };
     }
 
+    /**
+     * We first off deciding the scaling factor for the changes we aim to intend,
+     * Being random variance, a small scaling factor per expedition completed, a division of party size by 3
+     * (Starting party 3 = normal check, party of size 6 twice as hard for balancing), and a wee benefit to individuals,
+     * as events typically give entire party stamina/perception.
+     * This is then multiplied by the game difficulty.
+     *
+     *
+     */
     public void makeChange(){
-        //Random rng = new Random();
-        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        double difficulty = gameState.getDifficulty();//*variance;
+        Random rng = new Random();
+        double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
+        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.01); //increasing 1% per expedition Completed
+        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,1.1); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
+        double difficulty = gameState.getDifficulty()*variance*expeditionScaling*partyScaling;
+
         if (this.target == ExpeditionTarget.PARTY){
             partyService.changePartyStamina((int)(this.staminaChange*difficulty));
             partyService.changePartyPerception((int)(this.perceptionChange*difficulty));
             if (this.goldChange >= 0){
                 gameState.addGold((int)(this.goldChange*difficulty));
             } else {
-                gameState.spendGold(abs((int)(this.goldChange*difficulty))); //there is no 'changeGold' method, spendGold takes pos number
+                gameState.spendGold(abs((int)(this.goldChange))); //keeping unchanged cause some events dictate specific gold amounts
             }
         } else {
 

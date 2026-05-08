@@ -328,5 +328,1851 @@
         ]
       }
     ]
+  },
+  {
+
+
+      "type": "FOREST",
+
+      "sequence": [
+        {
+          "message": "The forest thickens until the path becomes a tunnel of roots and low branches. Ahead, a ring of mushrooms glows faintly around a fallen statue, as if the woods are waiting for a polite response.",
+          "options": [
+            {
+              "text": "Approach quietly and inspect the mushrooms",
+              "success": "You notice a hidden cache beneath the stones and gather useful supplies. The forest seems to accept your caution.",
+              "failure": "You disturb the ring and a burst of spores leaves *PARTY* coughing and disoriented. The forest keeps its secrets.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 25,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 2,
+                "gold": 35
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* decode the markings on the statue",
+              "success": "*PERCEPTIVE* spots the old trail-marker pattern and guides the group around the worst terrain. A hidden path opens up ahead.",
+              "failure": "The markings are older than expected and *PERCEPTIVE* misreads them, leading the group in a slow circle. The woods feel amused.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 8,
+                "perception": 18,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": -1,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Force the fallen statue aside",
+              "success": "With a grunt, the statue shifts and reveals a dry stash of gold beneath it. The trees rustle, but do not intervene.",
+              "failure": "The stone barely moves and *STRONGEST* strains a shoulder for nothing. Somewhere nearby, branches crack like laughter.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 32,
+                "perception": 5,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 55
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "Farther along, the trail narrows beside a stream. A large deer stands in the water and refuses to move, staring at you with unsettling patience.",
+          "options": [
+            {
+              "text": "Offer the deer some food",
+              "success": "The deer accepts the gesture and steps aside. It leaves you with a calm feeling and a clearer route onward.",
+              "failure": "The deer sniffs the offering, then dismisses you with a sharp snort. The path behind it seems to close in with undergrowth.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 20,
+                "perception": 20,
+                "gold": 15
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 1,
+                "gold": 10
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": -10
+              }
+            },
+            {
+              "text": "Have *STRONGEST* wade through the stream first",
+              "success": "*STRONGEST* pushes through the current and finds the safest stones. The party crosses with minimal trouble.",
+              "failure": "The current wins the argument and *STRONGEST* slips hard. The deer remains perfectly still, judging the entire performance.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 22,
+                "perception": 6,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Study the deer and its movements carefully",
+              "success": "You realize it is standing over a concealed stepping-stone route. A clean path through the stream is revealed.",
+              "failure": "You stare too long and the deer simply walks off, leaving you with wet boots and no clue.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 15,
+                "perception": 30,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FOREST",
+
+      "sequence": [
+        {
+          "message": "The canopy thickens until the light turns green and dim. A massive root arches over the trail like a gate, and you hear the faint scratching of something small inside the wood.",
+          "options": [
+            {
+              "text": "Climb over the root quickly",
+              "success": "You scramble over and find a pocket of berries on the far side. The forest seems less hostile now.",
+              "failure": "The root shifts under your weight and dumps *PARTY* into a muddy hollow. The scratching gets louder.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 35,
+                "perception": 20,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 0,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -3,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* listen to the wood",
+              "success": "*PERCEPTIVE* hears the scratching pattern and finds a hidden latch in the bark. The root opens like a door.",
+              "failure": "*PERCEPTIVE* hears only insects and misses the mechanism entirely. The forest keeps the route hidden.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 6,
+                "perception": 22,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Prise the root apart with brute force",
+              "success": "The bark cracks and reveals an old druid cache, plus a little gold tucked in waxed cloth.",
+              "failure": "The root flexes back and *STRONGEST* gets nowhere fast. The scratching stops, as if something is quietly enjoying this.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 28,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 40
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CAVE",
+
+      "sequence": [
+        {
+          "message": "The cave mouth exhales cold air. Inside, the walls twist with old mineral veins, and every footstep returns a dozen times over. Something deep within answers your presence with a low rumble.",
+          "options": [
+            {
+              "text": "Proceed carefully and mark the walls",
+              "success": "Your marks keep the party oriented and you uncover a side chamber with dry supplies.",
+              "failure": "The markings smear in the damp stone and the cave seems to rearrange itself around you.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 30,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 2,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* map the echoes",
+              "success": "*PERCEPTIVE* notices the echo delay changes and identifies the safe passage before the cave shifts again.",
+              "failure": "*PERCEPTIVE* maps the wrong corridor and the group wastes time looping back to where you started.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 5,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Kick loose the unstable stone wall",
+              "success": "The collapse reveals a buried alcove packed with old coins and a few intact supplies.",
+              "failure": "The wall sheds debris onto *STRONGEST* and the cave groans ominously. The opening remains stubborn.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 34,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 60
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "A narrow fissure splits the tunnel ahead. The floor drops away into a slick ledge, and below you can hear dripping water and the clink of something metal.",
+          "options": [
+            {
+              "text": "Climb down the ledge and search below",
+              "success": "You secure a careful descent and recover a small stash of gold from the basin below.",
+              "failure": "The stone gives way and *PARTY* scrambles back up with bruised pride and worse footing.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 45,
+                "perception": 20,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 0,
+                "gold": 35
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -3,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* leap the fissure first",
+              "success": "*STRONGEST* lands cleanly and anchors a rope across. The rest of the group follows safely.",
+              "failure": "The leap is short and *STRONGEST* skids against the edge. The cave answers with a long, mocking echo.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 25,
+                "perception": 4,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Listen for the metal and move toward it",
+              "success": "You locate a hidden chest wedged beneath the ledge. It yields a useful amount of gold and tools.",
+              "failure": "The dripping water masks the sound and you end up studying empty rock for too long.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 15,
+                "perception": 40,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 50
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CAVE",
+      "sequence": [
+        {
+          "message": "Deeper in the cave, the walls glitter with strange mineral dust. A low, wet growl echoes ahead, and the tunnel splits around a flooded chamber.",
+          "options": [
+            {
+              "text": "Wade through the water cautiously",
+              "success": "You avoid the worst of the currents and find a dry shelf with supplies tucked into a crack.",
+              "failure": "The water drags at your legs and *PARTY* loses time and balance in the dark.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 32,
+                "perception": 28,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 1,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* read the mineral patterns",
+              "success": "*PERCEPTIVE* notices the pattern of the crystals and identifies the hidden safe ledge along the chamber wall.",
+              "failure": "*PERCEPTIVE* misreads the shimmer and the party walks straight into the slickest part of the chamber.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 4,
+                "perception": 20,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Smash through the mineral crust",
+              "success": "The crust fractures to reveal a vein of valuable crystal and a little gold in the sediment.",
+              "failure": "The crust resists and *STRONGEST* comes away with sore knuckles and no prize.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 30,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 45
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CASTLE",
+
+      "sequence": [
+        {
+          "message": "The castle rises above you, black banners snapping in the wind. The outer gate is shut, but one of the old siege paths still clings to the wall like a dare.",
+          "options": [
+            {
+              "text": "Climb the siege path",
+              "success": "You scale the wall and find a supply nook stocked with preserved rations and a few coins.",
+              "failure": "The stones crumble under your grip and *PARTY* slides back down in an undignified heap.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 40,
+                "perception": 20,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 0,
+                "gold": 30
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -3,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* force open the side gate",
+              "success": "*STRONGEST* breaks the mechanism and the gate opens just enough for the group to slip through.",
+              "failure": "The gate holds fast and *STRONGEST* is left glaring at iron while the castle remains unimpressed.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 28,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Bribe the gate attendant (50 gold)",
+              "success": "The attendant pockets the gold and directs you to a quieter entrance. Efficient, if morally thin.",
+              "failure": "The attendant takes the gold and still calls for a second opinion. That was a bad deal.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 15,
+                "gold": 50
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 1,
+                "gold": -25
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": -50
+              }
+            }
+          ]
+        },
+        {
+          "message": "Beyond the walls, the castle courtyard is silent except for armor clinking somewhere above. A broken fountain sits in the middle, sealed with a rusted cap.",
+          "options": [
+            {
+              "text": "Inspect the fountain mechanism",
+              "success": "You discover an old passage beneath the basin and recover a small hidden cache.",
+              "failure": "The rusted cap refuses to budge and only leaves you with wet sleeves and wasted time.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 30,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 35
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* read the old heraldry",
+              "success": "*PERCEPTIVE* deciphers which corridor was reserved for servants, revealing a less-guarded route.",
+              "failure": "*PERCEPTIVE* mistakes one family crest for another and the party heads toward a dead-end gallery.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 6,
+                "perception": 22,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Kick the fountain cap off",
+              "success": "The cap tears free and reveals a stash of coins forgotten beneath the stonework.",
+              "failure": "The cap does not move, and *STRONGEST* gets a loud ring from the ankle instead.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 24,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 45
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CASTLE",
+
+      "sequence": [
+        {
+          "message": "The keep corridors are lined with cracked portraits and old banners. A pair of armored knights stand motionless at the far end, though the way their helmets tilt suggests they are very much aware of you.",
+          "options": [
+            {
+              "text": "Walk forward with confidence",
+              "success": "The knights let you pass, apparently more interested in posture than weaponry. You gain a small advantage in the next chamber.",
+              "failure": "Your approach is not confident enough and the knights start toward you. The hallway feels much smaller now.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 45,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 1,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* challenge the knights",
+              "success": "*STRONGEST* draws their attention long enough for the others to slip past. The old armor seems almost amused.",
+              "failure": "The challenge goes nowhere and *STRONGEST* ends up blocking the hallway for all the wrong reasons.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 35,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 10
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Study the knights for a weak point",
+              "success": "You notice their stance is ceremonial rather than defensive and slip through before they fully react.",
+              "failure": "You hesitate too long and the knights turn as one, ending the advantage.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 20,
+                "perception": 40,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CRYSTAL_CAVE",
+
+      "sequence": [
+        {
+          "message": "The cave walls split into a glittering cathedral of crystal. Every sound refracts strangely, and the light bends into shapes that almost look like paths.",
+          "options": [
+            {
+              "text": "Move carefully through the crystal field",
+              "success": "You avoid the sharpest shards and discover a luminous vein worth collecting.",
+              "failure": "A hidden shard slices your boot and the crystal field rings with alarmingly loud echoes.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 35,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 2,
+                "gold": 40
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* read the reflected light",
+              "success": "*PERCEPTIVE* decodes the reflections and reveals a hidden route through the crystal maze.",
+              "failure": "*PERCEPTIVE* follows the wrong reflection and the group circles back into the same chamber.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 5,
+                "perception": 30,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 3,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Break a crystal pillar open",
+              "success": "Inside the pillar you find a preserved relic and a handful of gold dust.",
+              "failure": "The pillar shatters unpredictably and *STRONGEST* is showered with glittering fragments.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 30,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 50
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "The tunnel opens into a mirror pool, its surface perfectly still. Shapes beneath the water move when you do not.",
+          "options": [
+            {
+              "text": "Cross the pool by the edges",
+              "success": "You find stable footing and avoid the submerged cracks beneath the water.",
+              "failure": "The edge crumbles and *PARTY* loses balance, splashing into the cold pool.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 40,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -3,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* test the pool with force",
+              "success": "*STRONGEST* drives through the unstable shelf and exposes a dry passage beneath the mirrored water.",
+              "failure": "The shelf gives way too soon and *STRONGEST* ends up proving the pool is, in fact, wet.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 26,
+                "perception": 4,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Trace the symbols under the water",
+              "success": "The symbols reveal a hidden vault sealed by light itself. A few coins spill out as the mechanism opens.",
+              "failure": "The symbols blur and the pool offers nothing but a cold reflection of your mistake.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 15,
+                "perception": 45,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 40
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "CRYSTAL_CAVE",
+
+      "sequence": [
+        {
+          "message": "Crystal pillars hum faintly as a windless vibration moves through the chamber. The sound feels like a warning and a map at once.",
+          "options": [
+            {
+              "text": "Follow the hum toward the source",
+              "success": "You locate the source chamber and claim a small, intact crystal bundle with market value.",
+              "failure": "The hum leads you in circles and the chamber becomes a maze of your own missteps.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 30,
+                "perception": 40,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 2,
+                "gold": 30
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* identify the pitch changes",
+              "success": "*PERCEPTIVE* notices the pitch shifts and finds the safe path before the floor collapses.",
+              "failure": "*PERCEPTIVE* hears only noise and misses the subtle warning built into the song of the cave.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 4,
+                "perception": 28,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Strike the central pillar hard",
+              "success": "The pillar splits to reveal a crystal heart and a pocket of gold trapped in the seams.",
+              "failure": "The pillar repels the blow and *STRONGEST* gets a painful jolt for the effort.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 34,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 55
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TEMPLE",
+
+      "sequence": [
+        {
+          "message": "The temple entrance is buried under vines and old stone offerings. Incense still lingers in the air, though nobody living should be here.",
+          "options": [
+            {
+              "text": "Enter respectfully and observe the altar",
+              "success": "The altar responds to your caution and reveals a hidden side passage with modest treasure.",
+              "failure": "Your step disturbs a sealed tile and the temple answers with a harsh, echoing chime.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 25,
+                "perception": 40,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 35
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* interpret the inscriptions",
+              "success": "*PERCEPTIVE* pieces together the ritual text and uncovers the correct order to unlock the doors.",
+              "failure": "*PERCEPTIVE* misreads a line of warning as instruction, and the temple dislikes that very much.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 5,
+                "perception": 24,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 3,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Force the sealed door open",
+              "success": "The seal breaks and a small chamber of offerings opens before you, loaded with gold and relics.",
+              "failure": "The seal holds and *STRONGEST* comes away with sore shoulders and no prize.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 30,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 60
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "Past the altar, a hall of mirrors and statues stretches onward. The floor is covered in dust, except for one spotless lane through the middle.",
+          "options": [
+            {
+              "text": "Follow the spotless lane",
+              "success": "The lane avoids the trap tiles and leads you to a preserved shrine cache.",
+              "failure": "The lane is a decoy, and the shrine reacts with a grinding burst of stone.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 35,
+                "perception": 30,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 1,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* sprint through the hall",
+              "success": "*STRONGEST* crosses before the statues react and reaches the far end intact.",
+              "failure": "The statues move faster than expected and *STRONGEST* gets clipped by a sweeping arm.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 28,
+                "perception": 2,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Study the mirrors for hidden symbols",
+              "success": "You spot the true path by reading the reflected temple icons. The next chamber opens cleanly.",
+              "failure": "The reflections are intentionally misleading and the hall steals your confidence instead of your time.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 15,
+                "perception": 45,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 30
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TEMPLE",
+
+      "sequence": [
+        {
+          "message": "The inner shrine is cooler, quieter, and far more dangerous than it looks. A stone basin sits in the center, filled with ash and a faint golden gleam beneath it.",
+          "options": [
+            {
+              "text": "Carefully sift the ash",
+              "success": "You uncover ceremonial coins and a subtle blessing of clarity that helps the group.",
+              "failure": "The ash swirls up and coats everyone in grime while the gold stays buried.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 20,
+                "perception": 45,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 40
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* solve the basin's pattern",
+              "success": "*PERCEPTIVE* deciphers the basin's alignment and reveals a hidden compartment beneath the shrine.",
+              "failure": "*PERCEPTIVE* misses the timing of the mechanism and the temple seals itself a little tighter.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 4,
+                "perception": 30,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 3,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Lift the basin lid by force",
+              "success": "The lid breaks free and exposes a cache of gold set aside for the faithful.",
+              "failure": "The basin barely shifts and *STRONGEST* earns a bruised forearm for the trouble.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 33,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 55
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "LIBRARY",
+
+      "sequence": [
+        {
+          "message": "Rows of towering shelves stretch into the dark. The library is silent in the way that means it is absolutely not empty.",
+          "options": [
+            {
+              "text": "Search the aisles for a hidden catalog",
+              "success": "You find a reference ledger that points to a rare side archive and some tucked-away coin.",
+              "failure": "The aisles loop back on themselves and the library feels pleased with your confusion.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 20,
+                "perception": 45,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -1,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* decode the shelf labels",
+              "success": "*PERCEPTIVE* notices the labels are arranged by subject and date, revealing the correct route through the stacks.",
+              "failure": "*PERCEPTIVE* gets lost in the metadata and the shelves refuse to cooperate.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 4,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 3,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Run at the shelf as hard as possible",
+              "success": "The shelf topples just enough to expose a forgotten compartment filled with useful materials.",
+              "failure": "The shelf wins the argument and *STRONGEST* bounces off the wood in a very unacademic way.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 24,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "A spiral staircase winds up into a dusty upper gallery. Halfway up, the steps are covered in loose books, like someone tried to barricade knowledge itself.",
+          "options": [
+            {
+              "text": "Climb over the book barricade",
+              "success": "You cross without damaging the books and find a hidden reading desk with a small gold reward.",
+              "failure": "The books slip and *PARTY* takes a noisy tumble back down the stairs.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 35,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 1,
+                "gold": 30
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -2,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* charge through the books",
+              "success": "*STRONGEST* smashes a route open and uncovers a surprisingly intact archive room.",
+              "failure": "The books absorb the impact better than expected and *STRONGEST* just looks silly.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 28,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 35
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -4,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Map the staircase from the ground floor",
+              "success": "You trace the staircase pattern and identify where the upper gallery connects to a secret exit.",
+              "failure": "The upper shelves conceal the structure too well and your map ends up useless.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 10,
+                "perception": 40,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 20
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "LIBRARY",
+
+      "sequence": [
+        {
+          "message": "Dust hangs in the air like old thoughts. Somewhere in the stacks, a reading lamp is still lit, as though the room is expecting a question.",
+          "options": [
+            {
+              "text": "Ask for directions at the desk",
+              "success": "A hidden attendant points you toward the archive wing and accepts a reasonable fee.",
+              "failure": "No one answers, and the lamp flickers once in what feels suspiciously like mockery.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 15,
+                "perception": 35,
+                "gold": 30
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 1,
+                "gold": -15
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": -20
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* reconstruct the floor plan",
+              "success": "*PERCEPTIVE* pieces together the layout from shelf numbering and dust trails. The route becomes obvious.",
+              "failure": "*PERCEPTIVE* overthinks the arrangement and the whole library seems to reclassify itself in protest.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 5,
+                "perception": 32,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 3,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Force open the locked archive door",
+              "success": "The lock gives way and a rare stack of notes falls out alongside a little gold.",
+              "failure": "The door holds and *STRONGEST* just irritates the hinges.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 26,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 40
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -3,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VOLCANO",
+      "sequence": [
+        {
+          "message": "The volcano path is black glass and loose ash. Heat ripples through the air, and the mountain mutters below your feet like a sleeping giant with bad intentions.",
+          "options": [
+            {
+              "text": "Push upward through the ash",
+              "success": "You keep your footing and find a sheltered ledge with supplies left by previous climbers.",
+              "failure": "The ash gives way and *PARTY* sinks ankle-deep into exhaustion and panic.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 55,
+                "perception": 20,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 0,
+                "gold": 30
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -4,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *STRONGEST* test the unstable slope",
+              "success": "*STRONGEST* anchors the group by kicking a stable foothold into the volcanic rock.",
+              "failure": "The slope collapses and *STRONGEST* slides a miserable distance before regaining balance.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 38,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 0,
+                "gold": 0
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -5,
+                "perception": 0,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Take the long route around the lava vent",
+              "success": "You avoid the worst heat and locate a mineral seam worth a tidy amount of gold.",
+              "failure": "The long route is longer than expected, and the mountain makes you pay in sweat.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 40,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 1,
+                "perception": 1,
+                "gold": 45
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -3,
+                "perception": -1,
+                "gold": 0
+              }
+            }
+          ]
+        },
+        {
+          "message": "Higher up, a lava stream cuts across the route. A narrow bridge of cooled basalt looks just stable enough to insult you.",
+          "options": [
+            {
+              "text": "Cross the basalt bridge",
+              "success": "You time the crossing well and gain access to a sheltered cavern with a view of the crater.",
+              "failure": "The bridge cracks and *PARTY* is forced to retreat before the heat can chew through your gear.",
+              "check": {
+                "target": "PARTY",
+                "stamina": 60,
+                "perception": 25,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 2,
+                "perception": 1,
+                "gold": 25
+              },
+              "failChange": {
+                "target": "PARTY",
+                "stamina": -4,
+                "perception": -1,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Have *PERCEPTIVE* judge the cooling pattern",
+              "success": "*PERCEPTIVE* reads the heat shimmer and identifies the exact moments the bridge is safest to cross.",
+              "failure": "*PERCEPTIVE* misjudges the cooling crust and the bridge turns out less stable than hoped.",
+              "check": {
+                "target": "PERCEPTIVE",
+                "stamina": 5,
+                "perception": 35,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 2,
+                "gold": 15
+              },
+              "failChange": {
+                "target": "PERCEPTIVE",
+                "stamina": 0,
+                "perception": -2,
+                "gold": 0
+              }
+            },
+            {
+              "text": "Break open the volcanic rock for treasure",
+              "success": "The rock splits and exposes a pocket of old treasure hardened into the basalt.",
+              "failure": "The stone resists, and *STRONGEST* gets nothing but heat and frustration.",
+              "check": {
+                "target": "STRONGEST",
+                "stamina": 40,
+                "perception": 0,
+                "gold": 0
+              },
+              "successChange": {
+                "target": "PARTY",
+                "stamina": 0,
+                "perception": 0,
+                "gold": 60
+              },
+              "failChange": {
+                "target": "STRONGEST",
+                "stamina": -5,
+                "perception": 0,
+                "gold": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+  {
+    "type": "VOLCANO",
+    "sequence": [
+      {
+        "message": "You reach the crater rim. Below, molten light pulses through the stone like a heartbeat, and the air tastes of iron and old ash.",
+        "options": [
+          {
+            "text": "Inspect the rim for safe footing",
+            "success": "You identify the stable stones and gain a secure path along the crater edge.",
+            "failure": "The rim shifts and *PARTY* loses precious time pulling back from the drop.",
+            "check": {
+              "target": "PARTY",
+              "stamina": 50,
+              "perception": 35,
+              "gold": 0
+            },
+            "successChange": {
+              "target": "PARTY",
+              "stamina": 1,
+              "perception": 1,
+              "gold": 20
+            },
+            "failChange": {
+              "target": "PARTY",
+              "stamina": -3,
+              "perception": -1,
+              "gold": 0
+            }
+          },
+          {
+            "text": "Have *PERCEPTIVE* read the heat vents",
+            "success": "*PERCEPTIVE* predicts the vent bursts and keeps the party clear of the worst hazards.",
+            "failure": "*PERCEPTIVE* misses a pressure surge and the crater answers with a sharp blast of hot air.",
+            "check": {
+              "target": "PERCEPTIVE",
+              "stamina": 4,
+              "perception": 38,
+              "gold": 0
+            },
+            "successChange": {
+              "target": "PARTY",
+              "stamina": 0,
+              "perception": 3,
+              "gold": 0
+            },
+            "failChange": {
+              "target": "PERCEPTIVE",
+              "stamina": 0,
+              "perception": -2,
+              "gold": 0
+            }
+          },
+          {
+            "text": "Force open the obsidian cache",
+            "success": "The cache cracks and spills out rare valuables preserved in the heat.",
+            "failure": "The cache is fused shut and *STRONGEST* wastes effort on unyielding stone.",
+            "check": {
+              "target": "STRONGEST",
+              "stamina": 42,
+              "perception": 0,
+              "gold": 0
+            },
+            "successChange": {
+              "target": "PARTY",
+              "stamina": 0,
+              "perception": 0,
+              "gold": 70
+            },
+            "failChange": {
+              "target": "STRONGEST",
+              "stamina": -5,
+              "perception": 0,
+              "gold": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "CAVE",
+    "sequence": [
+      {
+        "message": "Deep within the cave, glowing fungi illuminate a sleeping stone troll curled around a pile of supplies. It snores loud enough to shake pebbles from the ceiling.",
+        "options": [
+          {
+            "text": "Sneak past quietly with *PERCEPTIVE* leading",
+            "success": "You avoid every loose stone and slip past unnoticed. The troll continues snoring while you recover useful supplies.",
+            "failure": "A loose rock tumbles into the troll's face. It wakes furious and swings wildly through the tunnel.",
+            "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 25, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 90 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Challenge the troll to an arm wrestle with *STRONGEST*",
+            "success": "Against all reason, *STRONGEST* wins. The troll respects strength and hands over part of its hoard.",
+            "failure": "The troll slams *STRONGEST* into the stone floor hard enough to leave a crater.",
+            "check": { "target": "STRONGEST", "stamina": 28, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 140 },
+            "failChange": { "target": "STRONGEST", "stamina": -6, "perception": 0, "gold": 0 }
+          },
+          {
+            "text": "Offer the troll cave mushrooms",
+            "success": "The troll happily accepts and points you toward a hidden tunnel filled with old treasure.",
+            "failure": "'These things smell like shite mate, wag off' he punches *RANDOM*",
+            "check": { "target": "PARTY", "stamina": 20, "perception": 20, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 70 },
+            "failChange": { "target": "RANDOM", "stamina": -5, "perception": -1, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "CASTLE",
+    "sequence": [
+      {
+        "message": "Inside the ruined castle courtyard, spectral knights endlessly duel in silence. Their blades pass through stone like water.",
+        "options": [
+          {
+            "text": "Have *RANDOM* attempt to copy their movements",
+            "success": "You notice a hidden rhythm in their movements, they slow, bow to the party, and allow you to move forth",
+            "failure": "The spirits notice your staring and drag icy blades across your minds.",
+            "check": { "target": "RANDOM", "stamina": 5, "perception": 20, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": 0 },
+            "failChange": { "target": "PERCEPTIVE", "stamina": -2, "perception": -4, "gold": 0 }
+          },
+          {
+            "text": "Have *STRONGEST* challenge a spectral knight",
+            "success": "The knight salutes *STRONGEST* and vanishes, leaving behind enchanted coins.",
+            "failure": "The duel becomes very real very quickly.",
+            "check": { "target": "STRONGEST", "stamina": 35, "perception": 0, "gold": 0 },
+            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 1, "gold": 180 },
+            "failChange": { "target": "STRONGEST", "stamina": -7, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Attempt to mimic the ghosts",
+            "success": "The spirits briefly accept you as fellow knights and allow you safe passage.",
+            "failure": "Your terrible swordsmanship offends them deeply, they stab *RANDOM*.",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 90 },
+            "failChange": { "target": "RANDOM", "stamina": -3, "perception": -2, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "CRYSTAL_CAVE",
+    "sequence": [
+      {
+        "message": "The crystal cave hums with unstable magical energy. Massive crystal golems slowly emerge from the walls, their bodies refracting strange visions.",
+        "options": [
+          {
+            "text": "Meditate with *PERCEPTIVE* to understand the crystals",
+            "success": "The crystals resonate peacefully. You glimpse forgotten magical knowledge.",
+            "failure": "The visions overwhelm *PERCEPTIVE*, causing painful magical backlash.",
+            "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 38, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 100 },
+            "failChange": { "target": "PERCEPTIVE", "stamina": -3, "perception": -5, "gold": 0 }
+          },
+          {
+            "text": "Smash through with *STRONGEST*",
+            "success": "Crystals explode everywhere, revealing rare gems beneath.",
+            "failure": "The cave retaliates. Razor-sharp shards erupt from the floor, stabbing *STRONGEST* every-which way.",
+            "check": { "target": "STRONGEST", "stamina": 40, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": -1, "perception": 0, "gold": 220 },
+            "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Harvest crystals carefully",
+            "success": "You avoid triggering the cave's defenses and collect valuable fragments.",
+            "failure": "The cave starts screaming. Somehow.",
+            "check": { "target": "PARTY", "stamina": 55, "perception": 70, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 3, "gold": 170 },
+            "failChange": { "target": "PARTY", "stamina": -5, "perception": -3, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "TEMPLE",
+    "sequence": [
+      {
+        "message": "A massive golden idol watches over the temple chamber. As you step closer, ancient stone guardians begin awakening one by one.",
+        "options": [
+          {
+            "text": "Attempt to solve the guardian puzzle with *PERCEPTIVE*",
+            "success": "The guardians return to dormancy and hidden treasure compartments open.",
+            "failure": "You accidentally activate every guardian at once.",
+            "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 35, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 4, "gold": 180 },
+            "failChange": { "target": "PARTY", "stamina": -6, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Have *STRONGEST* attempt to open the idol",
+            "success": "The idol cracks open, revealing ancient relics and treasure.",
+            "failure": "*STRONGEST* takes their sweet time... and a guardian absolutely shreds *STRONGEST*.",
+            "check": { "target": "STRONGEST", "stamina": 32, "perception": 5, "gold": 0 },
+            "successChange": { "target": "STRONGEST", "stamina": -1, "perception": 0, "gold": 260 },
+            "failChange": { "target": "STRONGEST", "stamina": -9, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Offer tribute to the temple (120 gold)",
+            "success": "The temple spirits deem you worthy and bless the party, they don't even take all the gold!",
+            "failure": "The temple spirits deem your offering pathetic.",
+            "check": { "target": "PARTY", "stamina": 35, "perception": 40, "gold": 120 },
+            "successChange": { "target": "PARTY", "stamina": 4, "perception": 4, "gold": -60 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": -120 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "LIBRARY",
+    "sequence": [
+      {
+        "message": "The deeper sections of the library twist unnaturally. Floating books whisper forbidden thoughts while mind-flayers drift silently between shelves.",
+        "options": [
+          {
+            "text": "Let *PERCEPTIVE* resist the psychic whispers",
+            "success": "You uncover hidden knowledge without losing yourselves to madness.",
+            "failure": "The whispers invade *PERCEPTIVE*'s mind with horrifying clarity.",
+            "check": { "target": "PERCEPTIVE", "stamina": 10, "perception": 40, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 6, "gold": 140 },
+            "failChange": { "target": "PERCEPTIVE", "stamina": -4, "perception": -6, "gold": 0 }
+          },
+          {
+            "text": "Have *STRONGEST* throw a bookshelf at the mind-flayers",
+            "success": "It works significantly better than expected.",
+            "failure": "The mind-flayers stop the shelf midair and throw it back harder.",
+            "check": { "target": "STRONGEST", "stamina": 38, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 200 },
+            "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Attempt to map the impossible corridors",
+            "success": "You identify repeating patterns in the architecture and locate a hidden archive.",
+            "failure": "The map becomes physically incorrect as the library shifts around you.",
+            "check": { "target": "PARTY", "stamina": 40, "perception": 85, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 190 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -5, "gold": 0 }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "VOLCANO",
+    "sequence": [
+      {
+        "message": "At the volcano's heart, magma creatures crawl from the lava while a colossal fire serpent coils around an obsidian bridge.",
+        "options": [
+          {
+            "text": "Sprint across before the bridge collapses",
+            "success": "You barely make it across while collecting molten gemstones embedded in the rock.",
+            "failure": "The bridge partially collapses beneath you in a shower of magma.",
+            "check": { "target": "PARTY", "stamina": 90, "perception": 45, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": -2, "perception": 1, "gold": 260 },
+            "failChange": { "target": "PARTY", "stamina": -9, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Have *PERCEPTIVE* study the serpent's movement",
+            "success": "You predict its patrol pattern perfectly and sneak through safely.",
+            "failure": "The serpent notices your staring, and sweeps the party away.",
+            "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 42, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 150 },
+            "failChange": { "target": "PARTY", "stamina": -7, "perception": -4, "gold": 0 }
+          },
+          {
+            "text": "Fight the magma creatures head-on with *STRONGEST*",
+            "success": "The creatures shatter apart into valuable volcanic cores.",
+            "failure": "*STRONGEST* gets punched directly into cooling lava.",
+            "check": { "target": "STRONGEST", "stamina": 42, "perception": 0, "gold": 0 },
+            "successChange": { "target": "STRONGEST", "stamina": -2, "perception": 0, "gold": 320 },
+            "failChange": { "target": "STRONGEST", "stamina": -12, "perception": -2, "gold": 0 }
+          }
+        ]
+      }
+    ]
   }
 ]
