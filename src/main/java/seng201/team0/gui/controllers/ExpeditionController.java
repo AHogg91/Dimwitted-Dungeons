@@ -16,6 +16,7 @@ import seng201.team0.services.expeditionServices.ExpeditionService;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Controller for the expedition screen, manages expedition flow from expedition sequences.
@@ -255,6 +256,11 @@ public class ExpeditionController extends ScreenController{
     }
 
     //==========================[Expedition Sequencing]==========================//
+
+    /**
+     * Advances the sequence of expedition events.
+     * If its >=4 we finished the events, otherwise run a new sequence
+     */
     public void advanceSequence(){
         this.expeditionNo++;
         this.completedInSequence++;
@@ -272,6 +278,14 @@ public class ExpeditionController extends ScreenController{
             nextExpedition();
         }
     }
+
+    /**
+     * Determines what to do when expedition is finished.
+     * If the completed expeditions is the same as expedition amount the user wins
+     * If the user can not pay their adventurers they lose.
+     * If every adventurer has no stamina they lose
+     * Else, random 50% chance for a random event or go straight to hall menu.
+     */
     public void finished(){
         gameState.completeExpedition();
         if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
@@ -297,7 +311,12 @@ public class ExpeditionController extends ScreenController{
                     false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
             return;
         }
-        navigator.launchScreen(new HallController(navigator,gameState));
+
+        if (Math.random() <= 1.0 / 2) {
+            navigator.launchScreen(new RandomEventController(navigator, gameState));
+        } else {
+            navigator.launchScreen(new HallController(navigator, gameState));
+        }
     }
 
     /**
