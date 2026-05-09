@@ -56,7 +56,44 @@
          <children>
             <Button fx:id="makeExpeditionChoice" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" prefHeight="26.0" prefWidth="400.0" text="Choose" />
          </children></VBox>
-      <Label layoutX="14.0" layoutY="187.0" prefHeight="72.0" prefWidth="134.0" text="probably good to have adventurers here, to keep track of what's going on" wrapText="true" />
-      <Label layoutX="14.0" layoutY="75.0" prefHeight="66.0" prefWidth="111.0" text="might just have this be a static &quot;take damage and run away&quot;" wrapText="true" />
+      <VBox layoutX="18.0" layoutY="108.0" prefHeight="278.0" prefWidth="144.0">
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="advName0" text="Label" />
+                  <Label fx:id="advStam0" text="Label" />
+                  <Label fx:id="advPerc0" text="Label" />
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="advName1" text="Label" />
+                  <Label fx:id="advStam1" text="Label" />
+                  <Label fx:id="advPerc1" text="Label" />
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="advName2" text="Label" />
+                  <Label fx:id="advStam2" text="Label" />
+                  <Label fx:id="advPerc2" text="Label" />
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="advName3" text="Label" />
+                  <Label fx:id="advStam3" text="Label" />
+                  <Label fx:id="advPerc3" text="Label" />
+               </children>
+            </VBox>
+            <VBox prefHeight="72.0" prefWidth="144.0">
+               <children>
+                  <Label fx:id="advName4" text="Label" />
+                  <Label fx:id="advStam4" text="Label" />
+                  <Label fx:id="advPerc4" text="Label" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

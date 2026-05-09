@@ -17,20 +17,37 @@ import seng201.team0.services.expeditionServices.ExpeditionService;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Controller for the expedition screen, manages expedition flow from expedition sequences.
+ * Handles all UI elements such as user selecting expedition options and displaying adventurers.
+ * Refreshes UI to handle updates to your active party and to the next expedition sequence.
+ */
 public class ExpeditionController extends ScreenController{
+    /** The service class for the controller */
     private final ExpeditionService expeditionService;
-
+    /** The current sequence of expeditions being iterated through */
     private ExpeditionSequence expeditionSequence;
+    /** Integer index of the current expedition event within the sequence */
     private int expeditionNo = 0;
+    /** Total amount of expedition events completed within the current expedition */
     private int completedInSequence = 0; //need to keep seperate since expeditionNo is an index we reset
+    /** The expedition currently in play */
     private Expedition currentExpedition;
+    /** List of available options the user can choose from  */
     private List<ExpeditionOption> options;
+    /** The type of expedition */
     private final ExpeditionType expeditionType;
 
+    /** Option the player has highlighted but not yet confirmed. null if not selected any */
     private ExpeditionOption chosenOption = null;
+    /** Option buttons */
     private List <javafx.scene.control.Button> buttons;
+    /** Whether the user has confirmed their chosen option in the expedition */
     private Boolean confirmedOption = false;
+    /** Whether the users chosen option passes its check */
     private Boolean passedExpeditionOption;
+    /** List of labels to display adventurers */
+    private List<Label> nameLabels, stamLabels, percLabels;
 
     /**
      * Creates an ExpeditionController (The controller for all functionality on the page)
@@ -63,12 +80,19 @@ public class ExpeditionController extends ScreenController{
     @FXML private Label chosenOptionMessage;
     @FXML private Button makeExpeditionChoice;
 
+    @FXML private Label advName0, advName1, advName2, advName3, advName4;
+    @FXML private Label advStam0, advStam1, advStam2, advStam3, advStam4;
+    @FXML private Label advPerc0, advPerc1, advPerc2, advPerc3, advPerc4;
+
     /**
      * Initial set up when screen loaded
      * Set gold and selected labels
      * Set expeditionOptions so we can consistently iterate over
      */
     public void initialize() {
+        nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);
+        stamLabels = List.of(advStam0, advStam1, advStam2, advStam3, advStam4);
+        percLabels = List.of(advPerc0, advPerc1, advPerc2, advPerc3, advPerc4);
         this.buttons = Arrays.asList(expeditionOption1,expeditionOption2,expeditionOption3,expeditionOption4,expeditionOption5);
         updatePage();
         expeditionUpdate();
@@ -76,12 +100,30 @@ public class ExpeditionController extends ScreenController{
     }
 
     /**
-     * This is the intermediary function that currently just updates the text-label for gold;
+     * This is the intermediary function that currently just updates the text-label for gold and adventurers
      */
     public void updatePage(){
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+""); //might change these two with differing values
         totalExpeditions.setText(gameState.getExpeditionsAmount()+"");  // I'm thinking 'progress' through sequence, but idk hwo to do thgis
         goldAmount.setText("Gold: " + gameState.getGold());
+        displayAdventurers();
+    }
+
+    /**
+     * Displays your active party on the expedition screen that refreshes after each event.
+     */
+    public void displayAdventurers() {
+        for (int i = 0; i < nameLabels.size(); i++) {
+            nameLabels.get(i).setText("");
+            stamLabels.get(i).setText("");
+            percLabels.get(i).setText("");
+        }
+        for (int i = 0; i < gameState.getActiveParty().size(); i++) {
+            Adventurer adventurer = gameState.getActiveParty().get(i);
+            nameLabels.get(i).setText(adventurer.getName());
+            stamLabels.get(i).setText("Stamina: " + adventurer.getStamina());
+            percLabels.get(i).setText("Perception: " + adventurer.getPerception());
+        }
     }
 
     /**
