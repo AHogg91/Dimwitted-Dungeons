@@ -63,11 +63,14 @@ public class ExpeditionChange {
      * This is then multiplied by the game difficulty.
      * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
      */
+    //Want to add change so easy isn't overwhelmingly easy
+    //Only thing making game extremely difficult is paying off adventurers
     public double getDifficulty(){
         Random rng = new Random();
         //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance //Removed as it completely ruins everything
-        double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.01); //decreasing 1% per expedition Completed
-        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,0.9); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
+        double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.05); //decreasing 5% per expedition Completed
+        double partyScaling = 1 - (gameState.getActiveParty().size()-3)*0.2; //way less convoluted, less balancing tho
+        //double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,0.9); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
         return gameState.getDifficulty()*expeditionScaling*partyScaling;
     }
 
@@ -81,14 +84,14 @@ public class ExpeditionChange {
     public void makeChange(){
         double difficulty = getDifficulty();
         if (this.target == ExpeditionTarget.PARTY){
-            partyService.changePartyStamina((int)(this.staminaChange*difficulty));
-            partyService.changePartyPerception((int)(this.perceptionChange*difficulty));
+            partyService.changePartyStamina((int)(Math.ceil(this.staminaChange*difficulty)));
+            partyService.changePartyPerception((int)(Math.ceil(this.perceptionChange*difficulty)));
         } else {
-            chosenAdventurer.changeStamina((int)(this.staminaChange*difficulty));
-            chosenAdventurer.changePerception((int)(this.perceptionChange*difficulty));
+            chosenAdventurer.changeStamina((int)(Math.ceil(this.staminaChange*difficulty)));
+            chosenAdventurer.changePerception((int)(Math.ceil(this.perceptionChange*difficulty)));
         }
         if (this.goldChange >= 0){
-            gameState.addGold((int)(this.goldChange*difficulty));
+            gameState.addGold((int)(Math.ceil(this.goldChange*difficulty)));
         } else {
             gameState.spendGold(abs((int)(this.goldChange)));}
     }       //keeping unchanged cause some events dictate spending specific gold amounts
@@ -122,14 +125,17 @@ public class ExpeditionChange {
     public String changeTextCreator(int change, boolean goldCheck){
         String targetTitle;
         String text = "";
+        double newChange;
         if (this.target == ExpeditionTarget.PARTY || goldCheck){targetTitle = "The Party";}  //don't want to say "Character" gained gold, but rather party
         else {targetTitle = this.chosenAdventurer.getName();}
         if (!goldCheck){
             double difficulty = getDifficulty();
-            change = (int)(change*difficulty); //okay I think error here
+            newChange = (change*difficulty);
+        } else {
+            newChange = change;
         }
-        if (change > 0) { text += targetTitle + " gained " +change; }
-        else if (change < 0) { text += targetTitle+" lost " + abs(change);}
+        if (change > 0) { text += targetTitle + " gained " +Math.ceil(newChange); }
+        else if (change < 0) { text += targetTitle+" lost " + abs(Math.floor(newChange));}
         return text;
     }
 }

@@ -88,7 +88,7 @@ public class ExpeditionController extends ScreenController{
     /**
      * Initial set up when screen loaded
      * Set gold and selected labels
-     * Set expeditionOptions so we can consistently iterate over
+     * Set expeditionOptions as buttons so we can consistently iterate over
      */
     public void initialize() {
         nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);

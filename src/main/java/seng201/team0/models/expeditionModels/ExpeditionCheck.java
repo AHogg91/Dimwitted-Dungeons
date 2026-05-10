@@ -59,16 +59,16 @@ public class ExpeditionCheck {
 
     /**
      * @return double 'difficulty',
-     * Being a small scaling factor per expedition completed, a division of party size by 3 -
-     * (Starting party 3 = normal check, party of size 6 twice as hard for balancing, and a wee benefit to individuals),
-     * as events typically give entire party stamina/perception,
+     * Being a small scaling factor per expedition completed, a scaling per party member, only applies to partyChecks,
+     * otherwise, individual checks become impossible - Also as events typically give entire party stamina/perception.
      * This is then multiplied by the game difficulty.
      * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
      */
     public double getDifficulty(){
-        Random rng = new Random();
-        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.01); //decreasing 1% per expedition Completed
-        double partyScaling = Math.pow((double) ((6-gameState.getActiveParty().size())/3),0.9); //balances the weight per party, gives a SLIGHT disadvantadge to smaller parties
+        double partyScaling =1;
+        double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.05); //decreasing 5% per expedition Completed
+        if (this.target==ExpeditionTarget.PARTY) {
+            partyScaling = 1 - (gameState.getActiveParty().size() - 3) * 0.2;} //way less convoluted, less balancing tho makes individual checks really hard
         return gameState.getDifficulty()*expeditionScaling*partyScaling;
     }
 
@@ -81,13 +81,17 @@ public class ExpeditionCheck {
      */
     public boolean makeCheck(){
         double difficulty = getDifficulty();
-        Random rng = new Random();
-        double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
+        //Random rng = new Random();
+        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
+        int variance = 1; //just doing this so I can actually test
         if (this.target==ExpeditionTarget.PARTY) {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
                 && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
                 && gameState.getGold() >= goldThreshold;
         } else {
+            //System.out.println("Hey individual check of type: "+this.target);
+            //System.out.println(perceptionThreshold+" "+staminaThreshold);
+            //System.out.println((perceptionThreshold/difficulty)*variance+" "+(staminaThreshold/difficulty)*variance);
             return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance
                 && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance
                     && gameState.getGold() >= goldThreshold;

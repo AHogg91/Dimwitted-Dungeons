@@ -49,4 +49,16 @@ public class Adventurer {
     public String toString() {
         return "(" + name + ", " + stamina + ")";
     }
+
+
+    public boolean isEqual(Adventurer a){
+        if (this == a){
+            return true;
+        }
+        return this.stamina == a.getStamina() &&
+                this.pay == a.getPay() &&
+                this.perception == a.getPerception() &&
+                this.hireCost == a.getHireCost();
+
+    }
 }

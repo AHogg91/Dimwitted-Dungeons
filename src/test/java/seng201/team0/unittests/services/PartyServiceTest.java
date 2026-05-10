@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class PartyServiceTest {
     private PartyService partyServiceTester;
     private GameState gameStateTester;
-    private ArrayList<Adventurer> adventurerList;
+    private ArrayList<Adventurer> adventurerList = new ArrayList<>();
     @BeforeEach
     public void setupTest() {
         gameStateTester = new GameState();
@@ -39,7 +39,7 @@ public class PartyServiceTest {
     void testTotalPerception() {
         int totalPerception=0;
         for (Adventurer a : adventurerList){
-            totalPerception+=a.getStamina();
+            totalPerception+=a.getPerception();
         }
         assertEquals(totalPerception, partyServiceTester.partyTotalPerception());}
 
@@ -63,18 +63,19 @@ public class PartyServiceTest {
     }
     @Test
     void testChangeTotalPay(){
-        partyServiceTester.changePartyPay(-5);
+        assertEquals(43,partyServiceTester.partyTotalPay());
+        partyServiceTester.changePartyPay(-5); //-5 from each
         assertEquals(33,partyServiceTester.partyTotalPay());
     }
 
     @Test //If multiple characters have equal highest stat, use first instance
     void testHighestTotalStamina(){
         Adventurer JonoAdventurer = new Adventurer("Jono",20,21,22,23);
-        assertEquals(JonoAdventurer,partyServiceTester.getStrongestAdventurer());}
+        assertTrue(JonoAdventurer.isEqual(partyServiceTester.getStrongestAdventurer()));}
     @Test
     void testHighestTotalPerception(){
         Adventurer JonoAdventurer = new Adventurer("Jono",20,21,22,23);
-        assertEquals(JonoAdventurer,partyServiceTester.getPerceptiveAdventurer());}
+        assertTrue(JonoAdventurer.isEqual(partyServiceTester.getPerceptiveAdventurer()));}
     @Test
     void getRandomAdventurer(){
         assertTrue(partyServiceTester.getActiveParty().contains(partyServiceTester.getRandomAdventurer()));}

@@ -29,7 +29,6 @@ public class CheckTest {
         testPartyService = new PartyService(gameStateTester.getActiveParty());
         testPartyExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PARTY,
                 50,50,1000);
-
     }
 
     @Test
@@ -51,23 +50,72 @@ public class CheckTest {
     }
 
     /**
-     * Adding a new adventurer (3 => 4) introduces a 50% increase in difficulty, with our additional scaling,
-     * this works out to be 44%
+     * Adding a new adventurer (3 => 4) increases difficulty by 1/(4/5) or 25%
+     * so our new character with 30 stamina shouldn't cut it
      */
-    //Math.pow((double) ((6-gameState.getActiveParty().size())/3),0.9)
+    //Math.pow((double) ((6-gameState.getActiveParty().size())/3),0.9) #OLD WAS SO BAD, really tried to scale, didn't work allat well
+    //double partyScaling = 1 - (gameState.getActiveParty().size()-3)*0.2; #new is linear, still not a fan though
     @Test
-    void passPartyCheckViaNewAdventurer(){
-        Adventurer theSaviour = new Adventurer("Deus Ex Machina",30,30,0,0);
+    void failPartyCheckViaNewAdventurer(){
+        Adventurer theSaviour = new Adventurer("Deus Ex Machina",30,30,20,20);
+        gameStateTester.addToParty(theSaviour);
+        assertFalse(testPartyExpeditionCheck.makeCheck());
+    }
+
+    @Test
+    void passPartyCheckViaNewAdventurer(){ //50*1.25 = 62.5, so 43 should work
+        Adventurer theSaviour = new Adventurer("Deus Ex Machina",43,43,20,20);
         gameStateTester.addToParty(theSaviour);
         assertTrue(testPartyExpeditionCheck.makeCheck());
     }
+
     @Test
     void highExpeditionDifficultyContributionFail(){
-        testPartyService.changePartyStamina(30);
-        testPartyService.changePartyPerception(30);
-        for (int i = 0; i<10; i++){
+        testPartyService.changePartyStamina(10);
+        testPartyService.changePartyPerception(10);
+        for (int i = 0; i<15; i++){ //max it can be
             gameStateTester.completeExpedition();
         }
         assertFalse(testPartyExpeditionCheck.makeCheck());
     }
+
+    @Test
+    void difficultyScalesWithExpeditions(){
+        double tempId = testPartyExpeditionCheck.getDifficulty();
+        for (int i = 0; i<15; i++){ //max it can be
+            gameStateTester.completeExpedition();
+        }
+        assertTrue(testPartyExpeditionCheck.getDifficulty()<tempId); //recall difficulty scales down >:(
+    }
+    @Test
+    void difficultyScalesWithAdventurers(){
+        double tempId = testPartyExpeditionCheck.getDifficulty();
+        for (int i = 0; i<2; i++){ //max it can be
+            gameStateTester.addToParty(new Adventurer("Clone "+i,20,20,20,20));
+        }
+        assertTrue(testPartyExpeditionCheck.getDifficulty()<tempId); //recall difficulty scales down >:(
+    }
+    @Test
+    void difficultyScalesWithGameState(){
+        double tempId = testPartyExpeditionCheck.getDifficulty();
+        gameStateTester.setDifficulty(0.000001); //RECALL DIFFICULTY SCALES DOWN >:((((((((((((((((((((
+        assertTrue(testPartyExpeditionCheck.getDifficulty()<tempId); //recall difficulty scales down >:(
+    }
+    //Idk how to implement tests with variance
+
+    //================================[Individual Tests]================================//
+    @Test
+    void testPassStrongestCheck(){
+        ExpeditionCheck testIndividualExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.STRONGEST,25,25,1000);
+        testPartyService.changePartyStamina(15);
+        assertTrue(testIndividualExpeditionCheck.makeCheck());
+    }
+    @Test
+    void testPassNotAllStrongestCheck(){
+        ExpeditionCheck testIndividualExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.STRONGEST,25,25,1000);
+        testPartyService.changePartyStamina(15);
+        gameStateTester.getActiveParty().get(0).changeStamina(-20);
+        assertTrue(testIndividualExpeditionCheck.makeCheck()); //should still pass with no2
+    }
+
 }
