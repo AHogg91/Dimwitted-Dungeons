@@ -162,7 +162,7 @@
             "text": "Have *STRONGEST* try push it over",
             "success": "With a mighty shove, it topples. You find some nuts and gold underneath. The forest goes very quiet… maybe too quiet.",
             "failure": "It pushes back. Harder. *STRONGEST* loses that exchange. The distant chittering sounds almost… amused.",
-            "check": { "target": "STRONGEST", "stamina": 40, "perception": 0, "gold": 0 },
+            "check": { "target": "STRONGEST", "stamina": 30, "perception": 0, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 105 },
             "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -1, "gold": 0 }
           }

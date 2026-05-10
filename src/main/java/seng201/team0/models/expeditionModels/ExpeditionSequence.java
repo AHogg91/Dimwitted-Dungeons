@@ -2,9 +2,14 @@ package seng201.team0.models.expeditionModels;
 
 import java.util.List;
 
+/**
+ * The ExpeditionSequence is a layer of abstraction above the Expedition, it is merely a container which holds multiple.
+ * The ExpeditionSequence is what is iterated through in our {@link seng201.team0.gui.controllers.ExpeditionController},
+ * with one Expedition in the sequence being displayed at a time.
+ */
 public class ExpeditionSequence {
-    private ExpeditionType expeditionType;
-    private List<Expedition> expeditions;
+    private ExpeditionType expeditionType; /** Clarifies which expeditionType this sequence belongs to */
+    private List<Expedition> expeditions; /** A list of expeditions, garnered from the JSON file, so they aren't random*/
     public ExpeditionSequence(ExpeditionType type, List<Expedition> expeditions){
         this.expeditionType=type;
         this.expeditions=expeditions;

@@ -22,9 +22,9 @@ public class ImageLoader {
      */
     public void loadAllExpeditionTypeBackgrounds(){
         for (ExpeditionType type : ExpeditionType.values()){
-            try (InputStream stream = getClass().getResourceAsStream("/images/" +type.getPath())) {
+            try (InputStream stream = getClass().getResourceAsStream("/images/" +type.getFileName())) {
                 if (stream == null){
-                    throw new RuntimeException("No image found at "+type.getPath());
+                    throw new RuntimeException("No image found at "+type.getFileName());
                 }
                 Image img = new Image(stream);
                 BackgroundImage bImg = new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, new BackgroundSize(100,100,true,true,true,true));

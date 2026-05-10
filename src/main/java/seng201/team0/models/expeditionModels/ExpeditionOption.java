@@ -1,15 +1,27 @@
 package seng201.team0.models.expeditionModels;
 
+/**
+ * The ExpeditionOption is fundamental to having the game work, as each expedition is completely modular.
+ * It takes and delegates work to have functionality for every case, Checks and Changes respectively have their own
+ * target and set of parameters that allow this ExpeditionOption to have a whole lot of outcomes.
+ */
 public class ExpeditionOption {
-    private String optionDescription;
+    private String optionDescription; /** The label displayed, the "CHOICE" being made */
     private String successMessage;
     private String failureMessage;
-    private String completionMessage; //will append the actual changes to this message later
+    private String completionMessage; /** The text that appears after check */
     private final ExpeditionCheck currentCheck;
     private final ExpeditionChange successChange;
     private final ExpeditionChange failureChange;
     private boolean passedAttempt;
-
+    /**
+     * @param optionDescription, what's displayed on the optionButtons in the controller
+     * @param successMessage, what to display if the check is Passed
+     * @param failureMessage, what to display if the check is Failed
+     * @param currentCheck, the ExpeditionCheck, which has it's own set of parameters to determine bar of check
+     * @param successChange, the ExpeditionChange, with parameters defined to change if the check is passed
+     * @param failureChange, the ExpeditionChange, with parameters defined to change if the check is failed
+     */
     public ExpeditionOption(String optionDescription, String successMessage, String failureMessage,
                             ExpeditionCheck currentCheck, ExpeditionChange successChange, ExpeditionChange failureChange){
         this.optionDescription = optionDescription;
@@ -21,6 +33,15 @@ public class ExpeditionOption {
         this.failureChange = failureChange;
         iterateTargetText();
     }
+
+    /**
+     * Checks whether or not the party passes the ExpeditionCheck,
+     * In the case of success, applies the successChange,
+     * sets the completitionMessage, which is a combination of the success message and the changes applied to party
+     * and sets the boolean passedAttempt to true.
+     * In case of failure: applies failureChange, sets completionMessage, sets passedAttempt to false.
+     * NOTE, most understanding of methods is better seen in their respective classes.
+     */
     public void attemptOption() {
         if (currentCheck.makeCheck()){
             successChange.makeChange();
@@ -32,23 +53,32 @@ public class ExpeditionOption {
             this.passedAttempt=false;
         }
     }
+
     public String getName() {
-        return
-                this.optionDescription;
-    }
-    public String getSuccessMessage() {return
-            this.successMessage;} //not used anymore, consider removing
+        return this.optionDescription;}
+
     public String getCompletionMessage(){
-        return this.completionMessage;
-    }
+        return this.completionMessage;}
+
+    /**
+     * @returns the boolean of whether or not this expeditionOption was successful, dictated by the ExpeditionCheck.
+     */
     public boolean getPassedAttempt() {
-        return this.passedAttempt;
-    }
+        return this.passedAttempt;}
 
-
+    /**
+     *This is just another graphical method, in our expeditionsJson, when referring to a character we must use:
+     * *EXPEDITION_TARGET*, as JSON lacks the capability to store functions/methods.
+     * This method is just about iterating through and replacing any instance with the correct Adventurer (if at all).
+     * EG: *STRONGEST* will be replaced with the Adventurer with highestStamina.
+     * NOTE, currentCheck is the check we use, and while it may be an individual check, the changes applied may affect the entire party.
+     * So in this case we need to apply the correct text, even if failureChange/successChange aren't of that target type.
+     */
     public void iterateTargetText(){
         if (currentCheck.getChosenAdventurer()!= null) {
             this.optionDescription=optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+            this.failureMessage=failureMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+            this.successMessage=successMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
         }
         if (failureChange.getChosenAdventurer()!= null){
             this.failureMessage=failureMessage.replace("*"+failureChange.getTarget().name()+"*",failureChange.getChosenAdventurer().getName());
