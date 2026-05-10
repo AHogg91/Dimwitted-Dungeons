@@ -12,6 +12,10 @@ public class PartyService {
         this.activeParty=activeParty;
     }
 
+    public ArrayList<Adventurer> getActiveParty(){
+        return (ArrayList<Adventurer>) this.activeParty;
+    }
+
     public int partyTotalStamina(){
         int totalStamina = 0;
         for (Adventurer adventurer: this.activeParty){
@@ -53,7 +57,7 @@ public class PartyService {
     public Adventurer getPerceptiveAdventurer(){
         Adventurer most_perceptive = this.activeParty.get(0);
         for (Adventurer adventurer : this.activeParty) {
-            if (adventurer.getStamina() > most_perceptive.getStamina()) {
+            if (adventurer.getPerception() > most_perceptive.getPerception()) {
                 most_perceptive = adventurer;}}
         return most_perceptive;
     }

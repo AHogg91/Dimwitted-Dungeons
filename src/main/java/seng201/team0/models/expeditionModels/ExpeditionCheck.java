@@ -68,7 +68,7 @@ public class ExpeditionCheck {
     public double getDifficulty(){
         Random rng = new Random();
         double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.01); //decreasing 1% per expedition Completed
-        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,1.1); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
+        double partyScaling = Math.pow((double) ((6-gameState.getActiveParty().size())/3),0.9); //balances the weight per party, gives a SLIGHT disadvantadge to smaller parties
         return gameState.getDifficulty()*expeditionScaling*partyScaling;
     }
 

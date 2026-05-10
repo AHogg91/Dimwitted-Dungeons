@@ -7,32 +7,85 @@ import seng201.team0.models.GameState;
 import seng201.team0.services.CounterService;
 import seng201.team0.services.PartyService;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PartyServiceTest {
     private PartyService partyServiceTester;
     private GameState gameStateTester;
+    private ArrayList<Adventurer> adventurerList;
     @BeforeEach
     public void setupTest() {
-        // Use CounterService directly
         gameStateTester = new GameState();
-        gameStateTester.addToParty(new Adventurer("Jono",20,21,22,23));
-        gameStateTester.addToParty(new Adventurer("Aidan",20,20,20,20));
+        Adventurer JonoAdventurer = new Adventurer("Jono",20,21,22,23);
+        Adventurer AidanAdventurer = new Adventurer("Aidan",20,20,20,20);
+        gameStateTester.addToParty(JonoAdventurer);
+        gameStateTester.addToParty(AidanAdventurer);
+        adventurerList.add(JonoAdventurer);
+        adventurerList.add(AidanAdventurer);
         partyServiceTester = new PartyService(gameStateTester.getActiveParty());
     }
     @Test
-    void testTotalStamina() {
-        assertEquals(40, partyServiceTester.partyTotalStamina());
-    }
+    void testTotalStamina() { //I don't know if iterating through this list defeats the point or what
+        int totalStamina=0;
+        for (Adventurer a : adventurerList){
+            totalStamina+=a.getStamina();
+        }
+        assertEquals(totalStamina, partyServiceTester.partyTotalStamina());}
 
     @Test
     void testTotalPerception() {
-        assertEquals(41, partyServiceTester.partyTotalPerception());
-    }
+        int totalPerception=0;
+        for (Adventurer a : adventurerList){
+            totalPerception+=a.getStamina();
+        }
+        assertEquals(totalPerception, partyServiceTester.partyTotalPerception());}
 
     @Test
     void testTotalPay() {
-        assertEquals(43, partyServiceTester.partyTotalPay());
+        int totalPay = 0;
+        for (Adventurer a : adventurerList){
+            totalPay+=a.getPay();
+        }
+        assertEquals(totalPay, partyServiceTester.partyTotalPay());}
+
+    @Test
+    void testChangeTotalStamina(){
+        partyServiceTester.changePartyStamina(-5);
+        assertEquals(30,partyServiceTester.partyTotalStamina());
+    }
+    @Test
+    void testChangeTotalPerception(){
+        partyServiceTester.changePartyPerception(-5);
+        assertEquals(31,partyServiceTester.partyTotalPerception());
+    }
+    @Test
+    void testChangeTotalPay(){
+        partyServiceTester.changePartyPay(-5);
+        assertEquals(33,partyServiceTester.partyTotalPay());
     }
 
+    @Test //If multiple characters have equal highest stat, use first instance
+    void testHighestTotalStamina(){
+        Adventurer JonoAdventurer = new Adventurer("Jono",20,21,22,23);
+        assertEquals(JonoAdventurer,partyServiceTester.getStrongestAdventurer());}
+    @Test
+    void testHighestTotalPerception(){
+        Adventurer JonoAdventurer = new Adventurer("Jono",20,21,22,23);
+        assertEquals(JonoAdventurer,partyServiceTester.getPerceptiveAdventurer());}
+    @Test
+    void getRandomAdventurer(){
+        assertTrue(partyServiceTester.getActiveParty().contains(partyServiceTester.getRandomAdventurer()));}
+
+    @Test
+    void getNoDeadMembers(){
+        assertEquals(new ArrayList<Adventurer>(),partyServiceTester.getDeadMembers());}
+
+    @Test
+    void getAllDeadMembers(){
+        partyServiceTester.changePartyStamina(-5000);
+        assertEquals(partyServiceTester.getActiveParty(),partyServiceTester.getDeadMembers());
+    }
 }
