@@ -3,6 +3,7 @@ package seng201.team0.models.expeditionModels;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
 import seng201.team0.services.PartyService;
+import seng201.team0.services.SetUpService;
 
 import java.util.Random;
 
@@ -17,7 +18,14 @@ public class ExpeditionChange {
     private final ExpeditionTarget target;
     private final PartyService partyService;
 
-    //Previously had two constructors, one for party, one for individual, JSON doesn't really work like that, so making changes
+    /**
+     * @param gameState, passed to most classes, holds static information that needs to be accessed from many points.
+     * @param target, an ExpeditionTarget, defines whom the changes should apply to
+     * @param perceptionChange, an integer that clarifies roundabout how much perception should change
+     * @param staminaChange, an integer that clarifies roundabout how much stamina should change
+     * @param goldChange, an integer that clarifies how much gold should change
+     * communicates with {@link PartyService} to both get targets, and apply changes.
+     */
     public ExpeditionChange(GameState gameState, ExpeditionTarget target, int perceptionChange, int staminaChange, int goldChange){
         this.gameState=gameState;
         this.target = target;
@@ -33,103 +41,95 @@ public class ExpeditionChange {
             default -> null;
         };
     }
-
     /**
-     * We first off deciding the scaling factor for the changes we aim to intend,
-     * Being random variance, a small scaling factor per expedition completed, a division of party size by 3
-     * (Starting party 3 = normal check, party of size 6 twice as hard for balancing), and a wee benefit to individuals,
-     * as events typically give entire party stamina/perception.
-     * This is then multiplied by the game difficulty.
-     *
-     *
+     * @return the expeditionTarget for whom we intend to apply changes to.
      */
-    public void makeChange(){
-        Random rng = new Random();
-        double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.01); //increasing 1% per expedition Completed
-        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,1.1); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
-        double difficulty = gameState.getDifficulty()*variance*expeditionScaling*partyScaling;
-
-        if (this.target == ExpeditionTarget.PARTY){
-            partyService.changePartyStamina((int)(this.staminaChange*difficulty));
-            partyService.changePartyPerception((int)(this.perceptionChange*difficulty));
-            if (this.goldChange >= 0){
-                gameState.addGold((int)(this.goldChange*difficulty));
-            } else {
-                gameState.spendGold(abs((int)(this.goldChange))); //keeping unchanged cause some events dictate specific gold amounts
-            }
-        } else {
-
-            chosenAdventurer.changeStamina((int)(this.staminaChange*difficulty));
-            chosenAdventurer.changePerception((int)(this.perceptionChange*difficulty));
-        }
-    }
     public ExpeditionTarget getTarget(){
         return this.target;
     }
+
+    /**
+     * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
+     */
     public Adventurer getChosenAdventurer(){
         return this.chosenAdventurer;
     }
-    public String getChangeText(){
-        String text = ""; //Bound to be some way to shorten this I reckon
-        if (this.target == ExpeditionTarget.PARTY){
-            if (perceptionChange > 0) {
-                text += "The Party gained " + perceptionChange + " perception";
-            } else if (perceptionChange < 0) {
-                text += "The Party lost " + abs(perceptionChange) + " perception";
-            }
-            if (staminaChange > 0) {
-                if (!text.isEmpty()) text += "\n"; //if I do this outside it creates a newline ALWAYS
-                text += "The Party gained " + staminaChange + " stamina";
-            } else if (staminaChange < 0) {
-                if (!text.isEmpty()) text += "\n";
-                text += "The Party lost " + abs(staminaChange) + " stamina";
-            }
-        } else {
-            if (perceptionChange > 0) {
-                text += this.chosenAdventurer.getName() + " gained " + perceptionChange + " perception";
-            } else if (perceptionChange < 0) {
-                text += this.chosenAdventurer.getName() +" lost " + abs(perceptionChange) + " perception";
-            }
 
-            if (staminaChange > 0) {
-                if (!text.isEmpty()) text += "\n";
-                text += this.chosenAdventurer.getName() +" gained " + staminaChange + " stamina";
-            } else if (staminaChange < 0) {
-                if (!text.isEmpty()) text += "\n";
-                text += this.chosenAdventurer.getName() +" lost " + abs(staminaChange) + " stamina";
-            }
+    /**
+     * @return double 'difficulty',
+     * A small scaling factor per expedition completed, a division of party size by 3 -
+     * (Starting party 3 = normal check, party of size 6 twice as hard for balancing, and a wee benefit to individuals),
+     * as events typically give entire party stamina/perception,
+     * This is then multiplied by the game difficulty.
+     * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
+     */
+    public double getDifficulty(){
+        Random rng = new Random();
+        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance //Removed as it completely ruins everything
+        double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.01); //decreasing 1% per expedition Completed
+        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,0.9); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
+        return gameState.getDifficulty()*expeditionScaling*partyScaling;
+    }
+
+    /**
+     * This is the functionality that actually applies the changes to either our party, or chosenAdventurer
+     * the specific chosenAdventurer is defined in the constructor
+     * Note, that a gold change can happen in either case, and is kept a degree seperate to both stamina/perception
+     * throughout the code, notice that when we lose gold, we don't change it by difficulty.
+     * EG: Spend 1000 Gold, you shouldn't be charged 1014.
+     */
+    public void makeChange(){
+        double difficulty = getDifficulty();
+        if (this.target == ExpeditionTarget.PARTY){
+            partyService.changePartyStamina((int)(this.staminaChange*difficulty));
+            partyService.changePartyPerception((int)(this.perceptionChange*difficulty));
+        } else {
+            chosenAdventurer.changeStamina((int)(this.staminaChange*difficulty));
+            chosenAdventurer.changePerception((int)(this.perceptionChange*difficulty));
         }
-        if (!text.isEmpty()) text += "\n";
-        if (goldChange > 0) {
-            text += "The Party gained " + goldChange + " gold";
-        } else if (goldChange < 0) {
-            text += "The Party lost " + abs(goldChange) + " gold";
-        }
+        if (this.goldChange >= 0){
+            gameState.addGold((int)(this.goldChange*difficulty));
+        } else {
+            gameState.spendGold(abs((int)(this.goldChange)));}
+    }       //keeping unchanged cause some events dictate spending specific gold amounts
+
+    /**
+     * @return a string of text, being the culmination of all changes made,
+     * {@code changeTextCreator} is called if a change IS made to any stat,
+     * if no changes at all occur, returns "You walk away feeling unchanged..."
+     */
+    public String getChangeText(){
+        String text = "";
+        if (perceptionChange != 0) {
+            text += changeTextCreator(perceptionChange,false)+" perception";}
+        if (staminaChange != 0) {
+            if (!text.isEmpty()) text += "\n"; //Complete inside, so it doesn't ALWAYS make a new line
+            text += changeTextCreator(staminaChange,false)+" stamina";}
+        if (goldChange != 0) {
+            if (!text.isEmpty()) text += "\n";
+            text += changeTextCreator(goldChange, true)+" Gold";}
         if (text.isEmpty()) {
             text = "You walk away feeling unchanged...";
         }
         return text;
     }
+
+    /**
+     * @param change being the integer number we intend to change by,
+     * @param goldCheck, gold should stay static when changing, if we make a deal for (1000 gold), you shouldn't be charged (1023)
+     * @return The String of text, which clarifies who lost/gained a specific amount of some statistic (added in getChangeText()).
+     */
+    public String changeTextCreator(int change, boolean goldCheck){
+        String targetTitle;
+        String text = "";
+        if (this.target == ExpeditionTarget.PARTY || goldCheck){targetTitle = "The Party";}  //don't want to say "Character" gained gold, but rather party
+        else {targetTitle = this.chosenAdventurer.getName();}
+        if (!goldCheck){
+            double difficulty = getDifficulty();
+            change = (int)(change*difficulty); //okay I think error here
+        }
+        if (change > 0) { text += targetTitle + " gained " +change; }
+        else if (change < 0) { text += targetTitle+" lost " + abs(change);}
+        return text;
+    }
 }
-
-/*
-    //Check all members
-    public ExpeditionChange(GameState gameState, int perceptionChange, int staminaChange, int goldChange){
-        this.perceptionChange=perceptionChange;
-        this.staminaChange=staminaChange;
-        this.goldChange=goldChange; //gold should be done as a party check as characters don't have their own wallets
-        this.isParty = true;
-        this.gameState=gameState;
-        this.partyService=new PartyService(gameState.getActiveParty());
-
-    }
-    //Check one member
-    public ExpeditionChange(GameState gameState, int perceptionChange, int staminaChange, Adventurer chosenAdventurer){
-        this.perceptionChange=perceptionChange;
-        this.staminaChange=staminaChange;
-        this.isParty = false;
-        this.chosenAdventurer=chosenAdventurer;
-        this.gameState=gameState;
-    }
-    */

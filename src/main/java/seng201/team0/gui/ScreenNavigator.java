@@ -13,7 +13,7 @@ import java.io.IOException;
  * uses a {@link BorderPane} layout for the root pane. A launched screen is placed in the
  * center area of the border pane, replacing the previous screen if any.
  *
- * initial @author seng201 teaching team
+ * initial @author seng201 teaching team, danita sun
  * Work continued on 13/04/26 by jonat and ahq
  */
 public class ScreenNavigator {

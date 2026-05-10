@@ -35,7 +35,6 @@ public class HallController extends ScreenController {
     @FXML private Button toShopButton;
     @FXML private Button toCharacterManagement;
     @FXML private Button toNextExpedition;
-    @FXML private Button backButton;
 
     @FXML private Label expeditionsFinished;
     @FXML private Label totalExpeditions;
@@ -44,7 +43,6 @@ public class HallController extends ScreenController {
     /**
      * Loads all nescessary values to start the page anew,
      * sets functionality and design for expedition options
-     * <a href="https://stackoverflow.com/questions/2269803/how-to-get-all-enum-values-in-java">...</a>
      * we use collections.shuffle() as a method to avoid generating multiple random numbers, when that could give duplicates
      * */
     public void initialize() {
@@ -96,10 +94,6 @@ public class HallController extends ScreenController {
     @FXML
     private void onToShopButtonClicked(){
         navigator.launchScreen(new GuildHallController(navigator, gameState));
-    }
-    @FXML
-    private void onBackButtonClicked(){
-        navigator.launchScreen(new SetupController(navigator, gameState));
     }
 
     @Override

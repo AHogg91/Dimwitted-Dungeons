@@ -6,20 +6,29 @@ import seng201.team0.services.PartyService;
 
 import java.util.Random;
 
+/**
+ * The ExpeditionCheck class is used to determine whether or not an ExpeditionOption has been passed,
+ * for this, we need some requirements to bound. This class dictates and works in
+ */
 public class ExpeditionCheck {
     private final GameState gameState;
     private final int perceptionThreshold;
-    private int staminaThreshold;
-    private int goldThreshold;
-    //private final boolean isParty;
-    private Adventurer chosenAdventurer;
-    private PartyService partyService;
-    private ExpeditionTarget target;
+    private final int staminaThreshold;
+    private final int goldThreshold;
 
-    //Check all members
+    private final Adventurer chosenAdventurer;
+    private final PartyService partyService;
+    private final ExpeditionTarget target;
+
+    /**
+     * @param gameState, passed to most classes, holds static information that needs to be accessed from many points.
+     * @param target, an ExpeditionTarget, defines whom the changes should apply to
+     * @param perceptionThreshold, an integer that clarifies roundabout how high the bar for the perception check should be.
+     * @param staminaThreshold, an integer that clarifies roundabout how high the bar for the stamina check should be.
+     * @param goldThreshold, an integer that clarifies how high the bar for the gold check should be.
+     */
     public ExpeditionCheck(GameState gameState, ExpeditionTarget target, int perceptionThreshold, int staminaThreshold, int goldThreshold){
         this.gameState=gameState;
-        double difficulty = gameState.getDifficulty();
         this.perceptionThreshold=perceptionThreshold;
         this.staminaThreshold=staminaThreshold;
         this.goldThreshold=goldThreshold;
@@ -33,29 +42,47 @@ public class ExpeditionCheck {
             default -> null;
         };
     }
+
+    /**
+     * @return the expeditionTarget for whom we intend to apply changes to.
+     */
     public ExpeditionTarget getTarget(){
         return this.target;
     }
+
+    /**
+     * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
+     */
     public Adventurer getChosenAdventurer(){
         return this.chosenAdventurer;
     }
-    /*
-    //Check one member
-    public ExpeditionCheck(GameState gameState, int perceptionThreshold, int staminaThreshold, Adventurer chosenAdventurer){
-        this.perceptionThreshold=perceptionThreshold;
-        this.staminaThreshold=staminaThreshold;
-        this.isParty = false; //gold should be done as a party check as characters don't have their own wallets
-        this.isParty = true;              // HOWEVER, counter-argument is if we have a character 'bartering', we spend money
-                                            // and depending if we pass or fail, may get a discount...
-        this.chosenAdventurer=chosenAdventurer;
-        this.gameState=gameState;
-    }*/
 
+    /**
+     * @return double 'difficulty',
+     * Being a small scaling factor per expedition completed, a division of party size by 3 -
+     * (Starting party 3 = normal check, party of size 6 twice as hard for balancing, and a wee benefit to individuals),
+     * as events typically give entire party stamina/perception,
+     * This is then multiplied by the game difficulty.
+     * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
+     */
+    public double getDifficulty(){
+        Random rng = new Random();
+        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.01); //decreasing 1% per expedition Completed
+        double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,1.1); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
+        return gameState.getDifficulty()*expeditionScaling*partyScaling;
+    }
+
+    /**
+     * @returns whether the general check has been passed.
+     * This is determined by ensuring all stat checks have been passed.
+     * The checks here are defined by the constructor, and some difficulty defined above.
+     * Note, that random variance is omitted from difficulty above, and applied after the fact here.
+     * To prevent errors with pre-defined test-code (ask partner), we must DIVIDE by our difficulty, to scale correctly.
+     */
     public boolean makeCheck(){
+        double difficulty = getDifficulty();
         Random rng = new Random();
         double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        double expeditionScaling = 1 + (gameState.getCompletedExpeditions()*0.05); //increasing 5% per expedition Completed
-        double difficulty = gameState.getDifficulty()*variance*expeditionScaling;
         if (this.target==ExpeditionTarget.PARTY) {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
                 && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance

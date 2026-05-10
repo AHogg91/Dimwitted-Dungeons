@@ -23,11 +23,3 @@ public class App {
  * - interior java
  * Mainwindow start method
  */
-
-/*Need to implement
-* Multiple expeditions back to back (mod)
-* Retirement/Loss of characters
-* Some expedition storage
-* Give up
-* Display character name in individual options
-* */

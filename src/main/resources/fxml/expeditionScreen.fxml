@@ -45,8 +45,7 @@
             <Button fx:id="expeditionOption5" mnemonicParsing="false" onAction="#onOption5Clicked" prefHeight="26.0" prefWidth="523.0" text="Button" />
          </children>
       </VBox>
-      <Button layoutX="14.0" layoutY="17.0" mnemonicParsing="false" text="Give Up" />
-      <Label fx:id="goldAmount" layoutX="468.0" layoutY="21.0" text="Gold?" />
+      <Label fx:id="goldAmount" layoutX="467.0" layoutY="17.0" text="Gold?" />
       <HBox layoutX="182.0" layoutY="259.0" prefHeight="95.0" prefWidth="403.0">
          <children>
             <Label fx:id="chosenOptionMessage" alignment="CENTER" prefHeight="106.0" prefWidth="403.0" text="Make your choice..." textAlignment="CENTER" wrapText="true" />
@@ -56,7 +55,7 @@
          <children>
             <Button fx:id="makeExpeditionChoice" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" prefHeight="26.0" prefWidth="400.0" text="Choose" />
          </children></VBox>
-      <VBox layoutX="18.0" layoutY="108.0" prefHeight="278.0" prefWidth="144.0">
+      <VBox layoutX="14.0" layoutY="69.0" prefHeight="278.0" prefWidth="144.0">
          <children>
             <VBox prefHeight="200.0" prefWidth="100.0">
                <children>

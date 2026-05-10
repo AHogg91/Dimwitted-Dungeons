@@ -104,8 +104,6 @@ public class ExpeditionController extends ScreenController{
      * This is the intermediary function that currently just updates the text-label for gold and adventurers
      */
     public void updatePage(){
-        expeditionsFinished.setText(gameState.getCompletedExpeditions()+""); //might change these two with differing values
-        totalExpeditions.setText(gameState.getExpeditionsAmount()+"");  // I'm thinking 'progress' through sequence, but idk hwo to do thgis
         goldAmount.setText("Gold: " + gameState.getGold());
         displayAdventurers();
     }
@@ -163,6 +161,12 @@ public class ExpeditionController extends ScreenController{
         expeditionUpdate();
 
     }
+
+    /**
+     * Uses {@link PartyService} to iterate through all dead (stamina <= 0) members in active party,
+     * and remove them. Defined here as PartyService is merely a bunch of getter/setter methods,
+     * does not have access to GameState.
+     */
     private void removeDeadAdventurers() {
         PartyService partyService = new PartyService(gameState.getActiveParty());
         for (Adventurer adventurer : partyService.getDeadMembers()) {
@@ -189,7 +193,8 @@ public class ExpeditionController extends ScreenController{
     /**
      * Defines our chosenOption;
      * Sets the style of each of our buttons to none,
-     * then takes the chosenOption (via param index) and emboldens to make
+     * @param index is the index of the expeditionOption
+     * we intend to make chosenOption, and emboldens to make
      * clear which button is to be selected;
      * */
     private void handleOptionClick(int index) {
@@ -222,10 +227,6 @@ public class ExpeditionController extends ScreenController{
      * If the player has selected but not yet chosen an option, then on first click, the option is attempted,
      * buttons are locked, optionText is displayed (depending on success) along with party changes
      * and the button changes to "Move Forth!" On the second click, the sequence advances to the next expedition.
-     * If the current sequence is over and 4 or more expeditions have been completed, the party gets paid
-     * loses some stamina, expeditionCount increments, and loads back to hallScreen. If less than 4 expeditions
-     * have been finished, chooses another ExpeditionSequence of the same type, and iterates through similarly.
-     * Does nothing if no option has been selected yet.
      */
     @FXML
     public void onMakeExpeditionChoiceClicked(){
@@ -240,7 +241,7 @@ public class ExpeditionController extends ScreenController{
                 lockButtons();
                 removeDeadAdventurers();
                 if (gameState.getActiveParty().isEmpty()){ //will move this to the 'intermediary' part
-                    System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+                    //System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
                     navigator.launchScreen(new FinishController(navigator,gameState,
                             false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
                 }
@@ -250,8 +251,7 @@ public class ExpeditionController extends ScreenController{
                 this.confirmedOption = true;
             }
         } else { //this block attempts to change to the next expedition
-            advanceSequence(); //going to try and seperate this mega-function into a few smaller ones, so I can
-            //more feasibly make
+            advanceSequence();
         }
     }
 
@@ -275,14 +275,14 @@ public class ExpeditionController extends ScreenController{
                 expeditionUpdate();
             }
         } else {
-            nextExpedition();
+            nextExpedition(); //run next expedition in sequence
         }
     }
 
     /**
-     * Determines what to do when expedition is finished.
+     * Determines what to do when expeditionSequence is finished, and we've completed the mandatory no of events.
      * If the completed expeditions is the same as expedition amount the user wins
-     * If the user can not pay their adventurers they lose.
+     * If the user cannot pay their adventurers they lose.
      * If every adventurer has no stamina they lose
      * Else, random 50% chance for a random event or go straight to hall menu.
      */
@@ -297,7 +297,7 @@ public class ExpeditionController extends ScreenController{
         PartyService partyService = new PartyService(gameState.getActiveParty());
         try {
             gameState.spendGold(partyService.partyTotalPay());
-        } catch(Exception e){
+        } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
             System.out.println("YOU ARE BROKE! CANT PAY YO WAGES!");
             navigator.launchScreen(new FinishController(navigator,gameState,
                     false,"YOU ARE BROKE! CANT PAY YO WAGES!"));
@@ -305,13 +305,12 @@ public class ExpeditionController extends ScreenController{
         }
         partyService.changePartyStamina(-5); //static stamina loss
         removeDeadAdventurers();
-        if (gameState.getActiveParty().isEmpty()){ //will move this to the 'intermediary' part
+        if (gameState.getActiveParty().isEmpty()){
             System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
             navigator.launchScreen(new FinishController(navigator,gameState,
                     false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
             return;
         }
-
         if (Math.random() <= 1.0 / 2) {
             navigator.launchScreen(new RandomEventController(navigator, gameState));
         } else {

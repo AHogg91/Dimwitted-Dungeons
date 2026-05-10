@@ -68,14 +68,6 @@ public class PartyService {
         for (Adventurer adventurer: this.activeParty){
             System.out.println(adventurer);}}
 
-    /*public boolean hasDeadMember(){
-        for (Adventurer adventurer: this.activeParty){
-            if (adventurer.getStamina()<=0){
-                return true;
-            }
-        } return false;
-    }*/
-
     public ArrayList<Adventurer> getDeadMembers(){
         ArrayList<Adventurer> deadMembers = new ArrayList<>();
         for (Adventurer adventurer: this.activeParty){
