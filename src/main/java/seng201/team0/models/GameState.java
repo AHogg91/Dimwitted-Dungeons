@@ -218,6 +218,7 @@ public class GameState {
     /**
      * Getter for guild hall service
      * Checks if there is no current guild hall service and creates a new one
+     * Uses lazy initialisation, i.e. only generates a new one when needed (open shop for first time)
      * @return current guild hall service
      */
 
@@ -230,7 +231,7 @@ public class GameState {
     }
 
     /**
-     * Resets current guild all to generate a new shop
+     * Resets current guild hall to generate a new shop
      */
     public void resetGuildHall() {
         guildHallService = new GuildHallService(this);

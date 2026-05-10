@@ -23,7 +23,10 @@ public class AdventurerServiceTest {
     public void setUpTest() {
         gameStateTester = new GameState();
         namePoolTester = new NamePool();
-        rng = new Random(67);
+        rng = new Random(67);   // Use same seed for create new adventurer and to create expected stat results.
+        // Thus they will always generate same numbers i.e. can test easily.
+        // Just need to follow order as in the adventurer service class so nextDouble is not out of order.
+        // i.e. to test perception I will need to roll next int first because it rolls for stamina before it.
         adventurerServiceTester = new AdventurerService(gameStateTester, new Random(67));
     }
 
@@ -38,26 +41,32 @@ public class AdventurerServiceTest {
     @Test
     void testPerceptionNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
-        Adventurer adventurer = adventurerServiceTester.generateAdventurer();
+        rng.nextInt(STAT_RANGE);
         int expectedPerception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * gameStateTester.getDifficulty()), STAT_MIN_CAP, STAT_MAX_CAP);
+        Adventurer adventurer = adventurerServiceTester.generateAdventurer();
         assertEquals(expectedPerception, adventurer.getPerception());
     }
 
     @Test
     void testHireCostNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
+        int stamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        int perception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        double quality = (stamina + perception) / 2.0;
+        int expectedHireCost = (int) Math.min(MAX_HIRE_COST, quality * (rng.nextDouble() + HIRE_BASE_WEIGHT));
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        double quality = (adventurer.getStamina() + adventurer.getPerception()) / 2.0;
-        int expectedHireCost = (int) Math.min(MAX_HIRE_COST, quality * (rng.nextDouble() + HIRE_BASE_WEIGHT) / gameStateTester.getDifficulty());
         assertEquals(expectedHireCost, adventurer.getHireCost());
     }
 
     @Test
     void testPayNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
-        Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        double quality = (adventurer.getStamina() + adventurer.getPerception()) / 2.0;
+        int stamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        int perception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        double quality = (stamina + perception) / 2.0;
+        rng.nextDouble();
         int expectedPay = (int) (quality * (rng.nextDouble() + PAY_BASE_WEIGHT) / gameStateTester.getDifficulty());
+        Adventurer adventurer = adventurerServiceTester.generateAdventurer();
         assertEquals(expectedPay, adventurer.getPay());
     }
 
