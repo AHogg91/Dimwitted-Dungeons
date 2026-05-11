@@ -12,8 +12,8 @@ public class NamePool {
     /** Array list for possible adventurer names */
     private final ArrayList<String> names = new ArrayList<>();
 
-    /** Constructs names by combining first and last name lists
-     * shuffles list for uniqueness
+    /** Constructs names by combining first and last name lists/
+     * Shuffles list for uniqueness every game
      */
     public NamePool() {
         List<String> firstNames = List.of("Gael", "Roderika", "Rodrigo", "Sinn", "Theoden", "Gough", "Boggart", "Heimdall", "Sarene", "Jareth", "Albert", "Ledo", "Yoel", "Maeve", "Vin");

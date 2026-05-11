@@ -27,7 +27,7 @@
          <children>
             <Label text="CURRENT TEAM:">
                <font>
-                  <Font name="Papyrus" size="19.0" />
+                  <Font name="Papyrus" size="16.0" />
                </font>
             </Label>
             <GridPane prefHeight="103.0" prefWidth="440.0" style="-fx-border-color: black;">
@@ -363,7 +363,7 @@
       </VBox>
       <Label fx:id="status" alignment="TOP_RIGHT" contentDisplay="CENTER" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
          <GridPane.margin>
-            <Insets top="5.0" />
+            <Insets top="13.0" />
          </GridPane.margin>
       </Label>
    </children>

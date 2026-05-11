@@ -5,14 +5,21 @@ package seng201.team0.models.items;
  */
 public class ItemBuilderImpl implements ItemBuilder{
 
-    /** Fields for item stats. */
+    /** Item name */
     private String name;
+    /** Description of what the item does */
     private String description;
+    /** How much gold the item costs */
     private int cost;
+    /** Increases adventurer stamina */
     private int stamina;
+    /** Increases adventurer perception */
     private int perception;
+    /** Increases adventurer pay */
     private int pay;
+    /** If the item applies to the whole party */
     private boolean applyWholeParty;
+    /** If the item applies to a single adventurer */
     private boolean applyToAdventurer;
 
     /** Constructs item with a name */
@@ -71,7 +78,9 @@ public class ItemBuilderImpl implements ItemBuilder{
         return this;
     }
 
-    /** Builds the item by returning a new item */
+    /** Builds the item by returning a new item
+     * @return A new item
+     */
     @Override
     public Item build() {
         return new Item(name, description, cost, stamina, perception, pay, applyWholeParty, applyToAdventurer);

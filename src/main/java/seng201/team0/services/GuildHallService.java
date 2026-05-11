@@ -22,8 +22,9 @@ public class GuildHallService {
     private final ItemCreator itemCreator = new ItemCreator();
     /** Array list which contains available items */
     private List<Item> currentItems = new ArrayList<>();
-    /** HashSets that contains adventurers and items. Used HashSet for contains method as O(1) lookup */
+    /** HashSet that contains adventurers purchased. Used HashSet for contains method as O(1) lookup */
     private final Set<Integer> purchasedAdventurers = new HashSet<>();
+    /** HashSet that contains items purchased. Used HashSet for contains method as O(1) lookup */
     private final Set<Integer> purchasedItems = new HashSet<>();
 
     /**

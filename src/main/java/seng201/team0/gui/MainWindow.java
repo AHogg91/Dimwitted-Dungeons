@@ -8,13 +8,14 @@ import seng201.team0.models.GameState;
 import java.io.IOException;
 
 /**
- * Class starts the javaFX application window
+ * Class starts the javaFX application window and gameState/Screen navigator
  * @author seng201 teaching team
  */
 public class MainWindow extends Application {
 
     /**
      * Opens the gui with the fxml content specified in resources/fxml/main.fxml
+     * Also creates new gameState and Screen navigator for use across the whole application.
      * @param primaryStage The current fxml stage, handled by javaFX Application class
      * @throws IOException if there is an issue loading fxml file
      */

@@ -28,7 +28,7 @@ public class SetUpService {
 
     /**
      * Checks if the user inputted guildName is
-     * Valid if between 5 and 15 characters
+     * valid if between 5 and 15 characters
      * @param name String of user inputted name
      */
     public boolean isValidGuildName(String name) {

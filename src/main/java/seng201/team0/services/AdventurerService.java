@@ -34,6 +34,7 @@ public class AdventurerService {
     /**
      * Constructor for AdventurerService
      * @param gameState gameState to be used for difficulty
+     * @param rng rng to be used for randomness in adventurers
      * Creates new NamePool to be used for adventurer names
      */
     public AdventurerService(GameState gameState, Random rng) {
