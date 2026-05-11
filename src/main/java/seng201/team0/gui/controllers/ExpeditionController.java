@@ -236,12 +236,10 @@ public class ExpeditionController extends ScreenController{
             } else { //confirmed option, run
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
-                //gameState.completeExpedition(); I think we'll leave this for now.
                 updatePage();
                 lockButtons();
                 removeDeadAdventurers();
-                if (gameState.getActiveParty().isEmpty()){ //will move this to the 'intermediary' part
-                    //System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+                if (gameState.getActiveParty().isEmpty()){
                     navigator.launchScreen(new FinishController(navigator,gameState,
                             false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
                 }

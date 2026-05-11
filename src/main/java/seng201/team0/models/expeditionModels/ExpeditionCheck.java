@@ -6,6 +6,8 @@ import seng201.team0.services.PartyService;
 
 import java.util.Random;
 
+import static seng201.team0.models.expeditionModels.ExpeditionTarget.*;
+
 /**
  * The ExpeditionCheck class is used to determine whether or not an ExpeditionOption has been passed,
  * for this, we need some requirements to bound. This class dictates and works in
@@ -16,7 +18,7 @@ public class ExpeditionCheck {
     private final int staminaThreshold;
     private final int goldThreshold;
 
-    private final Adventurer chosenAdventurer;
+    private Adventurer chosenAdventurer;
     private final PartyService partyService;
     private final ExpeditionTarget target;
 
@@ -35,12 +37,8 @@ public class ExpeditionCheck {
 
         this.target = target;
         this.partyService=new PartyService(gameState.getActiveParty());
-        this.chosenAdventurer = switch (this.target) {
-            case STRONGEST -> partyService.getStrongestAdventurer();
-            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
-            case RANDOM -> partyService.getRandomAdventurer();
-            default -> null;
-        };
+        assertChosenAdventurer();
+
     }
 
     /**
@@ -50,6 +48,17 @@ public class ExpeditionCheck {
         return this.target;
     }
 
+    /**
+     * Doing this here, more so for testings sake, as this means I can add new members to party after check has been initialized
+     */
+    private void assertChosenAdventurer() {
+        this.chosenAdventurer = switch (this.target) {
+            case STRONGEST -> partyService.getStrongestAdventurer();
+            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
+            case RANDOM -> partyService.getRandomAdventurer();
+            default -> null;
+        };
+    }
     /**
      * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
      */
@@ -80,6 +89,7 @@ public class ExpeditionCheck {
      * To prevent errors with pre-defined test-code (ask partner), we must DIVIDE by our difficulty, to scale correctly.
      */
     public boolean makeCheck(){
+        assertChosenAdventurer();
         double difficulty = getDifficulty();
         //Random rng = new Random();
         //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance

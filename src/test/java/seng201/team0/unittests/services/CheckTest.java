@@ -17,18 +17,24 @@ public class CheckTest {
     private GameState gameStateTester;
     private PartyService testPartyService;
     private ExpeditionCheck testPartyExpeditionCheck;
+    private ExpeditionCheck testStrongestIndividualCheck;
+    private ExpeditionCheck testPerceptiveIndividualCheck;
+    private ExpeditionCheck testRandomIndividualCheck;
 
     @BeforeEach
     public void setupTest() {
-        gameStateTester = new GameState();
+        this.gameStateTester = new GameState();
         List<Adventurer> adventurerList = List.of(new Adventurer("Jono",10,10,10,10),
                 new Adventurer("Aidan",10,10,10,10),
                 new Adventurer("Blank",0,0,0,0)); //Added blank, cause scaling is set that party of 3 implies no change
         for (Adventurer a : adventurerList){
             gameStateTester.addToParty(a);}
         testPartyService = new PartyService(gameStateTester.getActiveParty());
-        testPartyExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PARTY,
-                50,50,1000);
+
+        testPartyExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PARTY, 50,50,1000);
+        testPerceptiveIndividualCheck = new ExpeditionCheck(this.gameStateTester, ExpeditionTarget.PERCEPTIVE,25,0,10);
+        testStrongestIndividualCheck= new ExpeditionCheck(this.gameStateTester, ExpeditionTarget.STRONGEST,0,25,10);
+        testRandomIndividualCheck= new ExpeditionCheck(this.gameStateTester, ExpeditionTarget.RANDOM,15,15,10);
     }
 
     @Test
@@ -104,18 +110,71 @@ public class CheckTest {
     //Idk how to implement tests with variance
 
     //================================[Individual Tests]================================//
+    /*@BeforeEach
+    public void indidivudalTests(){
+
+    }*/
+    @Test
+    void testFailStrongestCheck(){
+        assertFalse(testStrongestIndividualCheck.makeCheck());
+    }
     @Test
     void testPassStrongestCheck(){
-        ExpeditionCheck testIndividualExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.STRONGEST,25,25,1000);
         testPartyService.changePartyStamina(15);
-        assertTrue(testIndividualExpeditionCheck.makeCheck());
+        assertTrue(testStrongestIndividualCheck.makeCheck());
     }
     @Test
     void testPassNotAllStrongestCheck(){
-        ExpeditionCheck testIndividualExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.STRONGEST,25,25,1000);
-        testPartyService.changePartyStamina(15);
-        gameStateTester.getActiveParty().get(0).changeStamina(-20);
-        assertTrue(testIndividualExpeditionCheck.makeCheck()); //should still pass with no2
+        testPartyService.changePartyStamina(30);
+        gameStateTester.getActiveParty().getFirst().changeStamina(-30);
+        assertTrue(testStrongestIndividualCheck.makeCheck()); //should still pass with no2
     }
+    @Test
+    void testFailPerceptiveCheck(){
+        assertFalse(testPerceptiveIndividualCheck.makeCheck());
+    }
+    @Test
+    void testPassPerceptiveCheck(){
+        testPartyService.changePartyPerception(15);
+        assertTrue(testPerceptiveIndividualCheck.makeCheck());
+    }
+    @Test
+    void testPassNotAllPerceptiveCheck(){
+        testPartyService.changePartyPerception(30);
+        gameStateTester.getActiveParty().getFirst().changePerception(-30);
+        assertTrue(testPerceptiveIndividualCheck.makeCheck()); //should still pass with no2
+    }
+    /**
+     * NOTE, individual checks do not scale with party size
+     */
+    @Test
+    void testPassBothCheckTestsViaNewAdventurer(){
+        Adventurer saviour =new Adventurer("Deus Ex Machina",25,25,0,0);
+        gameStateTester.addToParty(saviour);
+        assertTrue(testStrongestIndividualCheck.makeCheck());
+        assertTrue(testPerceptiveIndividualCheck.makeCheck());
+    }
+    @Test
+    void testFailRandomCheck(){ //No members meet criteria
+        assertFalse(testRandomIndividualCheck.makeCheck());
+    }
+    @Test
+    void testPassRandomCheck(){ //All members meet criteria
+        testPartyService.changePartyStamina(15);
+        testPartyService.changePartyPerception(15); //allows blank to meet criteria too
+        assertTrue(testRandomIndividualCheck.makeCheck());
+    } //Not sure how to test 'SOME' checks working while some don't.
+
+    void correctStrongestPartyCharacter(){
+        assertNull(testPartyExpeditionCheck.getChosenAdventurer());}
+
+    @Test
+    void correctStrongestIndividualCharacter(){
+        assertEquals(testStrongestIndividualCheck.getChosenAdventurer(),testPartyService.getStrongestAdventurer());}
+
+    @Test
+    void correctPerceptiveIndividualCharacter(){
+        assertEquals(testPerceptiveIndividualCheck.getChosenAdventurer(),testPartyService.getPerceptiveAdventurer());}
+
 
 }

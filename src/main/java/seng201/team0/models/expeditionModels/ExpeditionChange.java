@@ -134,8 +134,8 @@ public class ExpeditionChange {
         } else {
             newChange = change;
         }
-        if (change > 0) { text += targetTitle + " gained " +Math.ceil(newChange); }
-        else if (change < 0) { text += targetTitle+" lost " + abs(Math.floor(newChange));}
+        if (change > 0) { text += targetTitle + " gained " +(int)Math.ceil(newChange); }
+        else if (change < 0) { text += targetTitle+" lost " + abs((int)Math.floor(newChange));}
         return text;
     }
 }

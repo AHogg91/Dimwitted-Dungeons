@@ -54,6 +54,12 @@ public class ExpeditionOption {
         }
     }
 
+    public String getSuccessMessage(){
+        return successMessage;}
+
+    public String getFailureMessage(){
+        return failureMessage;}
+
     public String getName() {
         return this.optionDescription;}
 

@@ -12,6 +12,9 @@ public class Expedition {
     private List<ExpeditionOption> expeditionOptions;
     public Expedition(String expeditionMessage, List<ExpeditionOption> expeditionOptions){
         this.expeditionMessage =expeditionMessage;
+        if (expeditionOptions.size()<3 || expeditionOptions.size()>5){
+            throw new IllegalStateException("Only allow expeditionOptions 3<=opt<=5, currently "+expeditionOptions.size());
+        }
         this.expeditionOptions=expeditionOptions;
     }
     public String getExpeditionMessage() {
