@@ -91,6 +91,8 @@ public class ExpeditionController extends ScreenController{
      * Set expeditionOptions as buttons so we can consistently iterate over
      */
     public void initialize() {
+        expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
+        totalExpeditions.setText(gameState.getExpeditionsAmount()+"");
         nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);
         stamLabels = List.of(advStam0, advStam1, advStam2, advStam3, advStam4);
         percLabels = List.of(advPerc0, advPerc1, advPerc2, advPerc3, advPerc4);
@@ -283,20 +285,21 @@ public class ExpeditionController extends ScreenController{
      * If the user cannot pay their adventurers they lose.
      * If every adventurer has no stamina they lose
      * Else, random 50% chance for a random event or go straight to hall menu.
+     * Note that at the end of every expedition, each party member loses 5 stamina, and the party gains 50 gold (gold is to help balancing and is supposedly in the project dictation)
      */
     public void finished(){
         gameState.completeExpedition();
         if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
-            System.out.println("YOU FINSIHDE! YES...!!!! IM FREEEEEEEEEE");
+
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    true,"YOU FINSIHDE! YES...!!!! IM FREEEEEEEEEE"));
+                    true,"YOU WON! YES...!!!! IM FREEEEEEEEEE"));
             return;
         }
+        gameState.addGold(50); //Dunno if adding this is a good idea, but got told to.
         PartyService partyService = new PartyService(gameState.getActiveParty());
         try {
             gameState.spendGold(partyService.partyTotalPay());
         } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
-            System.out.println("YOU ARE BROKE! CANT PAY YO WAGES!");
             navigator.launchScreen(new FinishController(navigator,gameState,
                     false,"YOU ARE BROKE! CANT PAY YO WAGES!"));
             return;

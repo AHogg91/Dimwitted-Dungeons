@@ -9,8 +9,7 @@ import seng201.team0.services.PartyService;
 
 import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PartyServiceTest {
     private PartyService partyServiceTester;
@@ -64,7 +63,7 @@ public class PartyServiceTest {
     @Test
     void testChangeTotalPay(){
         assertEquals(43,partyServiceTester.partyTotalPay());
-        partyServiceTester.changePartyPay(-5); //-5 from each
+        partyServiceTester.changePartyPay(5); //-5 from each
         assertEquals(33,partyServiceTester.partyTotalPay());
     }
 
@@ -83,6 +82,11 @@ public class PartyServiceTest {
     @Test
     void getNoDeadMembers(){
         assertEquals(new ArrayList<Adventurer>(),partyServiceTester.getDeadMembers());}
+
+    @Test
+    void getAtLeastOneDeadMember(){
+        partyServiceTester.getActiveParty().getFirst().changeStamina(-1000);
+        assertNotEquals(new ArrayList<Adventurer>(),partyServiceTester.getDeadMembers());}
 
     @Test
     void getAllDeadMembers(){

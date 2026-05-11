@@ -5,7 +5,7 @@ package seng201.team0.models.expeditionModels;
  * Represents the various expedition locations available in the game.
  */
 public enum ExpeditionType {
-    FOREST("Forest","forest.jpg", "An intro to adventuring"),
+    FOREST("Forest","forest.jpg", "An intro to adventuring"), //Might disable label
     CAVE("Cave","cave.jpg", "A deep descent, scary..."),
     CASTLE("Castle","castle.jpg", "A strong fortress stands before you, can you stand up before it?"),
     CRYSTAL_CAVE("Crystal Cave","crystal_cave.jpg", "A strong grasp of the essence of magic required here"),

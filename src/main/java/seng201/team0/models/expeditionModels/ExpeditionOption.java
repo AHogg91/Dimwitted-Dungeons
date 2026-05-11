@@ -4,6 +4,7 @@ package seng201.team0.models.expeditionModels;
  * The ExpeditionOption is fundamental to having the game work, as each expedition is completely modular.
  * It takes and delegates work to have functionality for every case, Checks and Changes respectively have their own
  * target and set of parameters that allow this ExpeditionOption to have a whole lot of outcomes.
+ * It itself has functionality to show whether or not this option's check has been passed.
  */
 public class ExpeditionOption {
     private String optionDescription; /** The label displayed, the "CHOICE" being made */

@@ -10,16 +10,30 @@ import java.util.List;
 public class Expedition {
     private String expeditionMessage;
     private List<ExpeditionOption> expeditionOptions;
+
+    /**
+     * @param expeditionMessage, the narrative text that explains the situation you're in
+     * @param expeditionOptions, the list of options you have in this scenario
+     */
     public Expedition(String expeditionMessage, List<ExpeditionOption> expeditionOptions){
         this.expeditionMessage =expeditionMessage;
+
+        /**Realistically, these checks will never be called when loading from JSON, as it does its own check there.*/
         if (expeditionOptions.size()<3 || expeditionOptions.size()>5){
             throw new IllegalStateException("Only allow expeditionOptions 3<=opt<=5, currently "+expeditionOptions.size());
         }
         this.expeditionOptions=expeditionOptions;
     }
+
+    /**
+     * @return the expeditionMessage, the description
+     */
     public String getExpeditionMessage() {
         return expeditionMessage;
     }
+    /**
+     * @return the List of expeditionOptions
+     */
     public List<ExpeditionOption> getExpeditionOptions() {
         return expeditionOptions;
     }

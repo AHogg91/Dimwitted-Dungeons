@@ -14,56 +14,68 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-//Our json file will be storing more than one expedition, so the first "item" is a list of all the expeditions
+/**
+ * The ExpeditionCreator is the one solely in charge of loading each ExpeditionSequence from the JSON file,
+ * should only ever be called once from {@link ExpeditionStorage}.
+ * Our JSON file will be storing more than one expedition, so the first "item" is a list of all the expeditions in that Sequence
+ * Like ExpeditionStorage, does not depend on constructor, as it's merely a means to garner the sequences.
+ */
 public class ExpeditionCreator {
-    private JSONArray allJsonExpeditions;
-    public void loadExpeditions() {
+    /**
+     * This method is what litterally loads each iterable item from the JSON file using inputStream,
+     * which is a godsend, and allows us to load all our resources from a jar file, garnered from: <a href="https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/">...</a>
+     * what actually iterates through the gathered information is the InputStreamReader, which extends reader,
+     * and allows us to parse through the JSON information. What it returns is the ENTIRE JSON file, which
+     * we typeCast to a JSONArray, to index through.
+     * @returns the JSONArray that holds every ExpeditionSequeunce in the JSON.
+     */
+    public JSONArray loadExpeditions() {
         JSONParser ourParser = new JSONParser();
         //Reader reader = new FileReader("src/main/resources/expeditions.json")
-        //got this line from https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/
         try (InputStream inputStream = ExpeditionCreator.class.getResourceAsStream("/expeditions.json")) {
-            //parse takes a reader, I see that theres a inputStreamReader
             if (inputStream == null){ //only doing this cause I feel asserting it's not null is dangerous and it was freaking out
                 throw new IllegalStateException("Input stream is null");
             }
             Object jsonObj = ourParser.parse((Reader) new InputStreamReader(inputStream, StandardCharsets.UTF_8 ));
-            this.allJsonExpeditions = (JSONArray) jsonObj;
-            //doing all this error stuff here so I don't have to pass "throws" all the way up
+            return (JSONArray) jsonObj;
         } catch (FileNotFoundException e) {
             throw new RuntimeException("cannot find expeditions.json", e);
         } catch (ParseException e) {
             throw new RuntimeException("parsing failed", e);
         } catch (IOException e) {
-            throw new RuntimeException("IO error", e);
+            throw new RuntimeException("IO error", e); //I don't even know what IO error means lol
         }
     }
 
-    public ExpeditionCreator(){
-    }
-
+    /**
+     * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
+     * This method primarily just indexes through each item in the total array (Expedition Sequence) then
+     * each item in that (Expedition), each item in that (ExpeditionOption) and creates each item in that
+     * (ExpeditionCheck, ExpeditionChange), then passing each item back up to properly construct each Expedition,
+     * then Sequence.
+     * @returns this list of ExpeditionSequences.
+     */
     public ArrayList<ExpeditionSequence> createExpeditions(GameState gameState) {
-        loadExpeditions();
+        JSONArray allJsonExpeditions = loadExpeditions();
         ArrayList<ExpeditionSequence> allExpeditionSequences = new ArrayList<>();
-        for (Object term : this.allJsonExpeditions) { //goes through each expedition )( now SEQUENCE
+        for (Object term : allJsonExpeditions) { //goes through each expeditionSequence
             JSONObject jsonSequence = (JSONObject) term;
             ExpeditionType expeditionType = iterateTypeEnum((String) jsonSequence.get("type"));
-
-            JSONArray expeditionsJson = (JSONArray) jsonSequence.get("sequence"); //still has stuff inside
+            JSONArray expeditionsJson = (JSONArray) jsonSequence.get("sequence");
             List<Expedition> expeditions = new ArrayList<>();
-
-            for (Object expTerm : expeditionsJson){
+            for (Object expTerm : expeditionsJson){ // through each expedition
                 JSONObject jsonExpedition = (JSONObject) expTerm;
                 String expeditionTitle = (String) jsonExpedition.get("message");
-                JSONArray optionsJson = (JSONArray) jsonExpedition.get("options"); //still has stuff inside
+                JSONArray optionsJson = (JSONArray) jsonExpedition.get("options");
                 List<ExpeditionOption> options = new ArrayList<>();
-                for (Object optTerm : optionsJson) { //goes through each expeditionOption (3-5 likely)
-
+                for (Object optTerm : optionsJson) { //goes through each expeditionOption
                     JSONObject optionJson = (JSONObject) optTerm;
 
                     String optionTitle = (String) optionJson.get("text");
                     String successMessage = (String) optionJson.get("success");
                     String failureMessage = (String) optionJson.get("failure");
-
+                    //I tried indexing through and type casting to int, threw error and said it was long,
+                    //Everything is of type int so just typecast a second time
                     JSONObject checkJson = (JSONObject) optionJson.get("check");
                     ExpeditionCheck check = new ExpeditionCheck(
                             gameState,
@@ -89,25 +101,33 @@ public class ExpeditionCreator {
                             ((Long) failureJson.get("gold")).intValue()
                     );
                     options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
-                }
+                }   //creates options first
                 if (options.size()<3){
-                    throw new IllegalStateException("Not enough expedition options"); //Could probably test these
+                    throw new IllegalStateException("Not enough expedition options"); //Could probably test these, not sure how tho
                 }
                 if (options.size()>5){
                     throw new IllegalStateException("Too many expedition options");
                 }
-                expeditions.add(new Expedition(expeditionTitle, options));
-            } allExpeditionSequences.add(new ExpeditionSequence(expeditionType,expeditions));
+                expeditions.add(new Expedition(expeditionTitle, options)); //then creates expeditions
+            } allExpeditionSequences.add(new ExpeditionSequence(expeditionType,expeditions)); //finally sequences
         }
         return allExpeditionSequences;
     }
 
+    /**
+     * @param jsonEnum, is the target enum we wish to get, in string form
+     * @returns the correct type (ExpeditionTarget) from said string.
+     */
     public ExpeditionTarget iterateTargetEnum(String jsonEnum){
-        String targetStr = jsonEnum.trim().toUpperCase();
+        String targetStr = jsonEnum.trim().toUpperCase(); //I've been putting them in uppercase, this is just hedging bets
         return ExpeditionTarget.valueOf(targetStr);
     }
+    /**
+     * @param jsonEnum, is the type enum we wish to get, in string form
+     * @returns the correct type (ExpeditionType) from said string.
+     */
     public ExpeditionType iterateTypeEnum(String jsonEnum){
-        String targetStr = jsonEnum.trim().toUpperCase(); //I've been putting them in uppercase, this is just hedging bets
+        String targetStr = jsonEnum.trim().toUpperCase();
         return ExpeditionType.valueOf(targetStr);
     }
 }

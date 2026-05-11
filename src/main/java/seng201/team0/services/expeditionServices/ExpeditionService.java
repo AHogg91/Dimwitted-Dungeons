@@ -9,81 +9,62 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * ExpeditionService is the general selector for {@link ExpeditionSequence}s, it handles
+ * consistent selection of expeditionSequences via their type, and consistent static storage for those loaded.
+ * The initial loading and storage is handled by ExpeditionCreator, and Expedition Storage.
+ */
 public class ExpeditionService {
-    private GameState gameState;
-    private static ArrayList<ExpeditionSequence> allExpeditions;// = ExpeditionStorage.getAllExpeditions();
-    private ArrayList<ExpeditionSequence> filtered;
-
+    private static ArrayList<ExpeditionSequence> allExpeditions; /**Static list of every expeditionSequence*/
+    private ArrayList<ExpeditionSequence> filtered; /**The list of ExpeditionSequences with the given TYPE we want */
+    /**
+     * @param gameState is needed here, to convolutedly pass to storage, and in the case the
+     * Sequences haven't been loaded, creates them from the JSON, which requires the same instance of
+     * GameState we run on to load to our expeditionChecks/Changes.
+     */
     public ExpeditionService(GameState gameState){
-        this.gameState=gameState;
-        this.allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
-    } //just copied legit every method we already had, and now it gets a Sequence (multiple expeditions)
-    public ExpeditionSequence getRandomSequence() {
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            throw new IndexOutOfBoundsException("No sequences available to retrieve.");
-        }
-
-        Random rng = new Random();
-        return allExpeditions.get(rng.nextInt(allExpeditions.size()));
+        allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
     }
 
+    /**@returns allExpeditions, for testing.*/
+    public static ArrayList<ExpeditionSequence> getAllExpeditions() {
+        return allExpeditions;}
 
+    /**@returns filtered arraylist, for testing.*/
+    public ArrayList<ExpeditionSequence> getFiltered() {
+        return filtered;}
+
+    /**
+     * @return a single ExpeditionSequence from our totality,
+     * handles case if there are No Sequences available in the JSON file
+     */
+    public ExpeditionSequence getRandomSequence() {
+        if (allExpeditions == null || allExpeditions.isEmpty()) {
+            throw new IndexOutOfBoundsException("No sequences available to retrieve.");}
+        Random rng = new Random();
+        return allExpeditions.get(rng.nextInt(allExpeditions.size()));}
+
+    /**
+     * @param type, the ExpeditionType we wish for a Sequence of
+     * @return, said Sequence, should be of ExpeditionType type.
+     * Checks if we've already filtered our list for our type, if not, does. If has, checks it's not empty,
+     * and returns/pops a sequence of that type. ExpeditionService is instantiated once per Controller cycle,
+     * this means multiple Sequences can happen, so this is intended to prevent duplicates.
+     * Notice it does not delete from the permanent static expeditions Storage, rather the locally defined 'filtered'.
+     */
     public ExpeditionSequence getSequenceFromType(ExpeditionType type) {
         if (filtered == null){
             filtered = new ArrayList<>();
             for (ExpeditionSequence seq : allExpeditions) {
                 if (seq.getExpeditionType() == type) {
-                    filtered.add(seq);
-                }
-            }
-        }
+                    filtered.add(seq);}}}
+
         if (filtered.isEmpty()) {
-            throw new IllegalStateException("No sequences for type: " + type);
-        }
+            throw new IllegalStateException("No sequences for type: " + type);}
+
         Random rng = new Random();
         ExpeditionSequence tempExp = filtered.get(rng.nextInt(filtered.size()));
         filtered.remove(tempExp);
-        return tempExp;//tempExp; //Reintegrated no duplicates for SAME expedition
+        return tempExp;//tempExp; //Reintegrated no duplicates for SAME mission
     }
-
-
-
-
-
-
-    /*public Expedition getFirstExpedition(){
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            throw new IndexOutOfBoundsException("No expeditions available to retrieve.");
-        }
-        return allExpeditions.getFirst();
-    }
-    public Expedition getRandomExpedition(){
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            throw new IndexOutOfBoundsException("No expeditions available to retrieve.");
-        }
-        Random rng = new Random();
-        int expIndex = rng.nextInt(allExpeditions.size());
-        return  allExpeditions.remove(expIndex); //like pop, returns
-    }
-    public Expedition getExpeditionFromType(ExpeditionType type){
-        System.out.println(type); //correct
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            throw new IndexOutOfBoundsException("No expeditions available to retrieve.");
-        }
-        ArrayList<Expedition> expeditionByType = new ArrayList<>();
-        for (Expedition e : allExpeditions){
-            if (e.getExpeditionType() == type){
-                expeditionByType.add(e);
-            }
-        }
-        if (expeditionByType.isEmpty()) {
-            throw new IllegalStateException("No expeditions found for type: " + type);
-        }
-        Random rng = new Random();
-        int expIndex = rng.nextInt(expeditionByType.size());
-        Expedition tempExp = expeditionByType.get(expIndex);
-        allExpeditions.remove(tempExp);
-        return  tempExp; //bug was here, at the very very bottom >:(
-    }*/
-
 }

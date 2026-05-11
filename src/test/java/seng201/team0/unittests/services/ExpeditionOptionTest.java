@@ -103,6 +103,24 @@ public class ExpeditionOptionTest {
         assertEquals(1000,gameStateTester.getGold());
         assertEquals(0,testPartyService.getPerceptiveAdventurer().getPerception());
     }
+    @Test
+    void notPartyTextTest() {
+        ExpeditionCheck notPartyCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PERCEPTIVE, 10, 10, 10);
+        expeditionOptionTest = new ExpeditionOption("Have *PERCEPTIVE* try figure a way out!",
+                "The party tests their way out", "The tests drive *PERCEPTIVE* insane!",
+                notPartyCheck, successChange, failureChange);
+        assertEquals("Have Jono try figure a way out!",expeditionOptionTest.getName());
+    }
+    /*@Test //Doesn't work to formatting, forcing random characters to be same defeats purpose anyway.
+    void allRandomsSame(){
+        ExpeditionCheck randomCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.RANDOM, 0, 0, 0);
+        ExpeditionChange randomChange = new ExpeditionChange(gameStateTester,ExpeditionTarget.RANDOM,0,0,0);
+        expeditionOptionTest = new ExpeditionOption("Have *RANDOM* try figure a way out!",
+                "The party tests their way out", "The tests drive *RANDOM* insane!",
+                randomCheck, randomChange, failureChange);
+        assertEquals(randomCheck.getChosenAdventurer(),randomChange.getChosenAdventurer());
+    }*/
+
 
 
 }

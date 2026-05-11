@@ -2174,5 +2174,84 @@
         ]
       }
     ]
+  },
+  {
+    "type": "LIBRARY",
+    "sequence": [
+      {
+        "message": "The library grows darker the deeper you travel. Floating candles drift between shelves while several mind-flayers quietly reorganize books with disturbing precision.",
+        "options": [
+          {
+            "text": "Debate philosophy with the mind-flayers using *PERCEPTIVE*",
+            "success": "The mind-flayers become fascinated by your argument about whether the ocean counts as a soup, bisque, or broth. They allow you access to a hidden archive.",
+            "failure": "*RANDOM* accidentally asks if the mind-flayers lay eggs. The room becomes very hostile very quickly.",
+            "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 38, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 160 },
+            "failChange": { "target": "RANDOM", "stamina": -5, "perception": -4, "gold": 0 }
+          },
+          {
+            "text": "Have *STRONGEST* throw a bookshelf at them",
+            "success": "The bookshelf lands perfectly. One mind-flayer actually applauds before fleeing.",
+            "failure": "The bookshelf stops midair and launches directly back into *RANDOM*.",
+            "check": { "target": "STRONGEST", "stamina": 36, "perception": 0, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 190 },
+            "failChange": { "target": "RANDOM", "stamina": -8, "perception": -2, "gold": 0 }
+          },
+          {
+            "text": "Offer to pay the overdue library fees (100 gold)",
+            "success": "The tentacled librarian is so shocked someone actually paid that he refunds part of it and gives you a map.",
+            "failure": "The fees included 600 years of interest, the librarian doesn't look too happy you're about to rescind your offer...",
+            "check": { "target": "PARTY", "stamina": 25, "perception": 45, "gold": 100 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 3, "gold": -40 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -3, "gold": -100 }
+          },
+          {
+            "text": "Ask the flayers to teach *PERCEPTIVE* a high level spell",
+            "success": "Being creatures of wisdom, they agree to teach *PERCEPTIVE* how to transmute gold, from their own blood.",
+            "failure": "*RANDOM* accidentally learns a spell that turns water into mayonnaise.",
+            "check": { "target": "PERCEPTIVE", "stamina": 11, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": -10, "perception": 6, "gold": 500 },
+            "failChange": { "target": "RANDOM", "stamina": -3, "perception": -6, "gold": 0 }
+          }
+        ]
+      },
+      {
+        "message": "Further inside, the bookshelves begin shifting around you. A giant tentacled bird watches silently from above.",
+        "options": [
+          {
+            "text": "Ask the raven for directions",
+            "success": "The raven guides you toward hidden treasure, spits a wad of slush at *RANDOM*'s feet."
+            "failure": "The raven insults *RANDOM* personally and with remarkable creativity.",
+            "check": { "target": "PARTY", "stamina": 20, "perception": 55, "gold": 0 },
+            "successChange": { "target": "RANDOM", "stamina": -1, "perception": 2, "gold": 120 },
+            "failChange": { "target": "RANDOM", "stamina": -1, "perception": -4, "gold": 0 }
+          },
+          {
+            "text": "Have *PERCEPTIVE* map the shifting shelves",
+            "success": "You uncover a hidden reading chamber full of ancient valuables.",
+            "failure": "The shelves rearrange themselves specifically to confuse *RANDOM*, the bird guffaws.",
+            "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 20, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 170 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -3, "gold": 0 }
+          },
+          {
+            "text": "Kick down the shelves with *STRONGEST*",
+            "success": "*STRONGEST* discovers the library had a secret shortcut the entire time, the bird goes silent.",
+            "failure": "Several shelves collapse directly onto *STRONGEST*, the bird loses it's mind, guffawing with glee.",
+            "check": { "target": "STRONGEST", "stamina": 34, "perception": 0, "gold": 0 },
+            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 0, "gold": 180 },
+            "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -1, "gold": 0 }
+          },
+          {
+            "text": "Bribe the raven with shiny coins (70 gold)",
+            "success": "The raven takes fewer coins than expected because it groans it 'likes your mouth flaps'.",
+            "failure": "The raven steals the money then immediately flies into a wall, you notice it doesn't have eyes.",
+            "check": { "target": "PARTY", "stamina": 20, "perception": 35, "gold": 70 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": -30 },
+            "failChange": { "target": "PARTY", "stamina": -1, "perception": -2, "gold": -70 }
+          }
+        ]
+      }
+    ]
   }
 ]

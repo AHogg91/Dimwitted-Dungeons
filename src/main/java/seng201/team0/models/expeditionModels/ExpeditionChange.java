@@ -9,6 +9,14 @@ import java.util.Random;
 
 import static java.lang.Math.abs;
 
+/**
+ * An ExpeditionChange is essentially a storage for information, it indicates the changes that should be made
+ * to our given party, it also stores the information that those changes entail.
+ * It's main piece of functionality is to 'apply' the change, which it does to our gameState's given activeParty.
+ * Below, in getChangeText and changeTextCreator, it expresses the changes made in a string format.
+ * Note that the ExpeditionChange is only really meant to be used in one single instance, so there's a distinct lack
+ * of cacheing or gross exorbitant efficiency maxing.
+ */
 public class ExpeditionChange {
     private final GameState gameState;
     private int perceptionChange;
@@ -100,6 +108,7 @@ public class ExpeditionChange {
      * @return a string of text, being the culmination of all changes made,
      * {@code changeTextCreator} is called if a change IS made to any stat,
      * if no changes at all occur, returns "You walk away feeling unchanged..."
+     * This is passed and taken by our ExpeditionOption this change is a child of.
      */
     public String getChangeText(){
         String text = "";
