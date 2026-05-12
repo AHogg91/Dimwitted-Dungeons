@@ -149,13 +149,13 @@ public class GuildHallController extends ScreenController {
         BuyResult result = guildHallService.isItemBuySuccess(availableItems.get(index));
 
         switch (result) {
-            case SUCCESS_ITEM_APPLIED:
+            case SUCCESSITEMAPPLIED:
                 itemBuyButtons.get(index).setText("Sold");
                 itemBuyButtons.get(index).setDisable(true);
                 refresh();
                 setStatus("Item successfully used!", BLACK);
                 break;
-            case SUCCESS_ITEM_STORAGE:
+            case SUCCESSITEMSTORAGE:
                 setSold(itemBuyButtons.get(index));
                 refresh();
                 setStatus("Item send to storage!", BLACK);
@@ -163,7 +163,7 @@ public class GuildHallController extends ScreenController {
             case FULL:
                 setStatus("Item storage full!", RED);
                 break;
-            case NO_GOLD:
+            case NOGOLD:
                 setStatus("Not Enough Gold!", RED);
                 break;
         }
@@ -179,12 +179,12 @@ public class GuildHallController extends ScreenController {
         BuyResult result = guildHallService.isBuySuccess(availableAdventurers.get(index));
 
         switch (result) {
-            case SUCCESS_PARTY:
+            case SUCCESSPARTY:
                 setSold(buyButtons.get(index));
                 refresh();
                 setStatus("Adventurer added to party!", BLACK);
                 break;
-            case SUCCESS_RESERVE:
+            case SUCCESSRESERVE:
                 setSold(buyButtons.get(index));
                 refresh();
                 setStatus("Adventurer added to reserve party!", BLACK);
@@ -192,7 +192,7 @@ public class GuildHallController extends ScreenController {
             case FULL:
                 setStatus("Both parties are full!", RED);
                 break;
-            case NO_GOLD:
+            case NOGOLD:
                 setStatus("Not Enough Gold!", RED);
                 break;
         }
@@ -234,7 +234,7 @@ public class GuildHallController extends ScreenController {
     }
     @Override
     protected String getFxmlFile() {
-        return "/fxml/guild_hall.fxml";
+        return "/fxml/guildHall.fxml";
     }
 
     @Override

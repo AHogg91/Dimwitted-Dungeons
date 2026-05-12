@@ -1,8 +1,6 @@
 package seng201.team0.gui.controllers;
 
 
-import javafx.scene.image.Image;
-import javafx.scene.layout.*;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 
@@ -98,7 +96,7 @@ public class HallController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/hallmenu.fxml";
+        return "/fxml/hallMenu.fxml";
     }
 
     @Override

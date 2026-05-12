@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "type": "CRYSTAL_CAVE",
+      "type": "CRYSTALCAVE",
 
       "sequence": [
         {
@@ -1187,7 +1187,7 @@
       ]
     },
     {
-      "type": "CRYSTAL_CAVE",
+      "type": "CRYSTALCAVE",
 
       "sequence": [
         {
@@ -2037,7 +2037,7 @@
   },
 
   {
-    "type": "CRYSTAL_CAVE",
+    "type": "CRYSTALCAVE",
     "sequence": [
       {
         "message": "The crystal cave hums with unstable magical energy. Massive crystal golems slowly emerge from the walls, their bodies refracting strange visions.",

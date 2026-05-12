@@ -77,19 +77,19 @@ public class GuildHallService {
      */
     public BuyResult isBuySuccess(Adventurer adventurer) {
         if (adventurer.getHireCost() > gameState.getGold()) { //not enough gold
-            return BuyResult.NO_GOLD;
+            return BuyResult.NOGOLD;
         }
         if (gameState.getActiveParty().size() < 5) { //bought and added to main party
             gameState.spendGold(adventurer.getHireCost());
             gameState.addToParty(adventurer);
             purchasedAdventurers.add(availableAdventurers.indexOf(adventurer));
-            return BuyResult.SUCCESS_PARTY;
+            return BuyResult.SUCCESSPARTY;
         }
         if (gameState.getReserveParty().size() < 5) { //bought and added to reserve party
             gameState.spendGold(adventurer.getHireCost());
             gameState.addToReserves(adventurer);
             purchasedAdventurers.add(availableAdventurers.indexOf(adventurer));
-            return BuyResult.SUCCESS_RESERVE;
+            return BuyResult.SUCCESSRESERVE;
         }
         return BuyResult.FULL; //active and reserve party full
     }
@@ -102,13 +102,13 @@ public class GuildHallService {
      */
     public BuyResult isItemBuySuccess(Item item) {
         if (item.getCost() > gameState.getGold()) { //not enough gold
-            return BuyResult.NO_GOLD;
+            return BuyResult.NOGOLD;
         }
         if (item.getApplyToAdventurer() && gameState.getItemStorage().size() < 5) {//successfully buy item and add to storage
             gameState.spendGold(item.getCost());
             gameState.addToItemStorage(item);
             purchasedItems.add(currentItems.indexOf(item));
-            return BuyResult.SUCCESS_ITEM_STORAGE;
+            return BuyResult.SUCCESSITEMSTORAGE;
         }
         if (item.getApplyWholeParty()) { //successfully buy item and applied
             PartyService partyService = new PartyService(gameState.getActiveParty());
@@ -117,7 +117,7 @@ public class GuildHallService {
             partyService.changePartyPerception(item.getPerception());
             partyService.changePartyPay(item.getPay());
             purchasedItems.add(currentItems.indexOf(item));
-            return BuyResult.SUCCESS_ITEM_APPLIED;
+            return BuyResult.SUCCESSITEMAPPLIED;
         }
         return BuyResult.FULL; //item storage full
     }

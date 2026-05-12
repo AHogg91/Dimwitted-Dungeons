@@ -23,13 +23,13 @@ public class AdventurerService {
     private final Random rng;
 
     /** Constants to be used for random adventurers, made them constants for readability and easier testing */
-    public static final int MAX_HIRE_COST = 300;
-    public static final int STAT_INITIAL_MIN = 10;
-    public static final int STAT_RANGE = 40;
-    public static final int STAT_MIN_CAP = 1;
-    public static final int STAT_MAX_CAP = 50;
-    public static final int HIRE_BASE_WEIGHT = 8;
-    public static final int PAY_BASE_WEIGHT = 1;
+    public static final int MAXHIRECOST = 300;
+    public static final int STATINITIALMIN = 10;
+    public static final int STATRANGE = 40;
+    public static final int STATMINCAP = 1;
+    public static final int STATMAXCAP = 50;
+    public static final int HIREBASEWEIGHT = 8;
+    public static final int PAYBASEWEIGHT = 1;
 
     /**
      * Constructor for AdventurerService
@@ -55,15 +55,15 @@ public class AdventurerService {
         double difficulty = gameState.getDifficulty();
 
         String name = namePool.nextName();
-        int stamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * difficulty), STAT_MIN_CAP, STAT_MAX_CAP);
-        int perception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * difficulty), STAT_MIN_CAP, STAT_MAX_CAP);
+        int stamina = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * difficulty), STATMINCAP, STATMAXCAP);
+        int perception = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * difficulty), STATMINCAP, STATMAXCAP);
 
         double quality = (stamina + perception) / 2.0;
 
-        int hireCost = (int) Math.min(MAX_HIRE_COST, quality * (rng.nextDouble() + HIRE_BASE_WEIGHT) / difficulty);
+        int hireCost = (int) Math.min(MAXHIRECOST, quality * (rng.nextDouble() + HIREBASEWEIGHT) / difficulty);
         hireCost = Math.max(1, hireCost); //ensure no 0 values
 
-        int pay = (int) (quality * (rng.nextDouble() + PAY_BASE_WEIGHT) / difficulty);
+        int pay = (int) (quality * (rng.nextDouble() + PAYBASEWEIGHT) / difficulty);
         pay = Math.max(1, pay); //ensure no 0 values
 
         return new Adventurer(name, stamina, perception, hireCost, pay);

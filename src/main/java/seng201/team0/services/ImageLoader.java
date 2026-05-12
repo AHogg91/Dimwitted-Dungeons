@@ -37,9 +37,7 @@ public class ImageLoader {
             BackgroundImage bImg = new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, new BackgroundSize(100, 100, true, true, true, true));
             Background bg = new Background(bImg);
             expeditionTypeBackgrounds.put(type, bg);
-
         }
-
     }
     public Background getExpediitonTypeBackground(ExpeditionType type){
         return expeditionTypeBackgrounds.get(type);

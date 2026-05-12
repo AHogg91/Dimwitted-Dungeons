@@ -50,13 +50,13 @@ public class GuildHallServiceTest {
     @Test
     void isBuySuccessNOGOLD() {
         Adventurer adventurer = new Adventurer("a", 1, 1, 2000,  1); //gameState gives initial 1000 gold so need to be more than that
-        assertEquals(BuyResult.NO_GOLD, guildHallServiceTester.isBuySuccess(adventurer));
+        assertEquals(BuyResult.NOGOLD, guildHallServiceTester.isBuySuccess(adventurer));
     }
 
     @Test
     void isBuySuccessSUCCESSPARTY() {
         Adventurer adventurer = new Adventurer("a", 1, 1, 100,  1);
-        assertEquals(BuyResult.SUCCESS_PARTY, guildHallServiceTester.isBuySuccess(adventurer));
+        assertEquals(BuyResult.SUCCESSPARTY, guildHallServiceTester.isBuySuccess(adventurer));
     }
 
     @Test
@@ -76,14 +76,14 @@ public class GuildHallServiceTest {
     @Test
     void isBuySuccessSUCCESSPARTYExactGold() {
         Adventurer adventurer = new Adventurer("a", 1, 1, 1000,  1);
-        assertEquals(BuyResult.SUCCESS_PARTY, guildHallServiceTester.isBuySuccess(adventurer));
+        assertEquals(BuyResult.SUCCESSPARTY, guildHallServiceTester.isBuySuccess(adventurer));
     }
 
     @Test
     void isBuySuccessSUCCESSRESERVE() {
         fillActiveParty();
         Adventurer adventurer = new Adventurer("a", 1, 1, 100,  1);
-        assertEquals(BuyResult.SUCCESS_RESERVE, guildHallServiceTester.isBuySuccess(adventurer));
+        assertEquals(BuyResult.SUCCESSRESERVE, guildHallServiceTester.isBuySuccess(adventurer));
     }
 
     @Test
@@ -121,19 +121,19 @@ public class GuildHallServiceTest {
         Adventurer adventurer = new Adventurer("a", 1, 1, 2000,  1);
         // Want no gold over being full as the player can always go to manage party and retire an adventurer.
         // But the only way to get gold is doing expeditions.
-        assertEquals(BuyResult.NO_GOLD, guildHallServiceTester.isBuySuccess(adventurer));
+        assertEquals(BuyResult.NOGOLD, guildHallServiceTester.isBuySuccess(adventurer));
     }
 
     @Test
     void isItemBuySuccessNOGOLD() {
         Item item = new ItemBuilderImpl().withCost(2000).build();
-        assertEquals(BuyResult.NO_GOLD, guildHallServiceTester.isItemBuySuccess(item));
+        assertEquals(BuyResult.NOGOLD, guildHallServiceTester.isItemBuySuccess(item));
     }
 
     @ Test
     void isItemBuySuccessSUCCESSITEMSTORAGE() {
         Item item = new ItemBuilderImpl().withCost(100).withApplyToAdventurer(true).build();
-        assertEquals(BuyResult.SUCCESS_ITEM_STORAGE, guildHallServiceTester.isItemBuySuccess(item));
+        assertEquals(BuyResult.SUCCESSITEMSTORAGE, guildHallServiceTester.isItemBuySuccess(item));
     }
 
     @Test
@@ -146,7 +146,7 @@ public class GuildHallServiceTest {
     @Test
     void isItemBuySuccessSUCCESSITEMSTORAGEExactGold() {
         Item item = new ItemBuilderImpl().withCost(1000).withApplyToAdventurer(true).build();
-        assertEquals(BuyResult.SUCCESS_ITEM_STORAGE, guildHallServiceTester.isItemBuySuccess(item));
+        assertEquals(BuyResult.SUCCESSITEMSTORAGE, guildHallServiceTester.isItemBuySuccess(item));
     }
 
     @Test
@@ -159,7 +159,7 @@ public class GuildHallServiceTest {
     @Test
     void isItemBuySuccessSUCCESSITEMAPPLIED() {
         Item item = new ItemBuilderImpl().withCost(100).withApplyWholeParty(true).build();
-        assertEquals(BuyResult.SUCCESS_ITEM_APPLIED, guildHallServiceTester.isItemBuySuccess(item));
+        assertEquals(BuyResult.SUCCESSITEMAPPLIED, guildHallServiceTester.isItemBuySuccess(item));
     }
 
     @Test
@@ -184,7 +184,7 @@ public class GuildHallServiceTest {
             gameStateTester.addToItemStorage(new ItemBuilderImpl().build());
         }
         Item item = new ItemBuilderImpl().withCost(100).withApplyWholeParty(true).build();
-        assertEquals(BuyResult.SUCCESS_ITEM_APPLIED, guildHallServiceTester.isItemBuySuccess(item));
+        assertEquals(BuyResult.SUCCESSITEMAPPLIED, guildHallServiceTester.isItemBuySuccess(item));
     }
 
     @Test

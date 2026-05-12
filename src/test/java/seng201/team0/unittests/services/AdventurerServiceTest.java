@@ -34,15 +34,15 @@ public class AdventurerServiceTest {
     void testStaminaNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        int expectedStamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * gameStateTester.getDifficulty()), STAT_MIN_CAP, STAT_MAX_CAP);
+        int expectedStamina = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * gameStateTester.getDifficulty()), STATMINCAP, STATMAXCAP);
         assertEquals(expectedStamina, adventurer.getStamina());
     }
 
     @Test
     void testPerceptionNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
-        rng.nextInt(STAT_RANGE);
-        int expectedPerception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * gameStateTester.getDifficulty()), STAT_MIN_CAP, STAT_MAX_CAP);
+        rng.nextInt(STATRANGE);
+        int expectedPerception = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * gameStateTester.getDifficulty()), STATMINCAP, STATMAXCAP);
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
         assertEquals(expectedPerception, adventurer.getPerception());
     }
@@ -50,10 +50,10 @@ public class AdventurerServiceTest {
     @Test
     void testHireCostNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
-        int stamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
-        int perception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        int stamina = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * 1.0), STATMINCAP, STATMAXCAP);
+        int perception = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * 1.0), STATMINCAP, STATMAXCAP);
         double quality = (stamina + perception) / 2.0;
-        int expectedHireCost = (int) Math.min(MAX_HIRE_COST, quality * (rng.nextDouble() + HIRE_BASE_WEIGHT));
+        int expectedHireCost = (int) Math.min(MAXHIRECOST, quality * (rng.nextDouble() + HIREBASEWEIGHT));
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
         assertEquals(expectedHireCost, adventurer.getHireCost());
     }
@@ -61,11 +61,11 @@ public class AdventurerServiceTest {
     @Test
     void testPayNormalDifficulty() {
         gameStateTester.setDifficulty(1.0);
-        int stamina = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
-        int perception = Math.clamp((int) ((rng.nextInt(STAT_RANGE) + STAT_INITIAL_MIN) * 1.0), STAT_MIN_CAP, STAT_MAX_CAP);
+        int stamina = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * 1.0), STATMINCAP, STATMAXCAP);
+        int perception = Math.clamp((int) ((rng.nextInt(STATRANGE) + STATINITIALMIN) * 1.0), STATMINCAP, STATMAXCAP);
         double quality = (stamina + perception) / 2.0;
         rng.nextDouble();
-        int expectedPay = (int) (quality * (rng.nextDouble() + PAY_BASE_WEIGHT) / gameStateTester.getDifficulty());
+        int expectedPay = (int) (quality * (rng.nextDouble() + PAYBASEWEIGHT) / gameStateTester.getDifficulty());
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
         assertEquals(expectedPay, adventurer.getPay());
     }
@@ -74,35 +74,35 @@ public class AdventurerServiceTest {
     void testStaminaNotExceedCap() {
         gameStateTester.setDifficulty(696969.0); //high funny number which will obviously go above cap
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        assertTrue(adventurer.getStamina() <= STAT_MAX_CAP);
+        assertTrue(adventurer.getStamina() <= STATMAXCAP);
     }
 
     @Test
     void testStaminaNotExceedMinCap() {
         gameStateTester.setDifficulty(0.000001);
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        assertTrue(adventurer.getStamina() >= STAT_MIN_CAP);
+        assertTrue(adventurer.getStamina() >= STATMINCAP);
     }
 
     @Test
     void testPerceptionNotExceedCap() {
         gameStateTester.setDifficulty(696969.0); //high funny number which will obviously go above cap
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        assertTrue(adventurer.getPerception() <= STAT_MAX_CAP);
+        assertTrue(adventurer.getPerception() <= STATMAXCAP);
     }
 
     @Test
     void testPerceptionNotExceedMinCap() {
         gameStateTester.setDifficulty(0.000001);
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        assertTrue(adventurer.getPerception() >= STAT_MIN_CAP);
+        assertTrue(adventurer.getPerception() >= STATMINCAP);
     }
 
     @Test
     void testHireCostNotExceedCap() {
         gameStateTester.setDifficulty(696969.0);
         Adventurer adventurer = adventurerServiceTester.generateAdventurer();
-        assertTrue(adventurer.getHireCost() <= AdventurerService.MAX_HIRE_COST);
+        assertTrue(adventurer.getHireCost() <= AdventurerService.MAXHIRECOST);
     }
 
     @Test
