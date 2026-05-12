@@ -29,12 +29,15 @@ public enum ExpeditionType {
 
     /**
      * @return a user-friendly version of the enum name.
+     * A description
      */
     public String getName() {
         return name;
     }
     /**
-     * @return the fileName of the image we display on this type selection button.
+     * @return the fileName
+     * the image we display on this type selection button.
+     *
      */
     public String getFileName() {
         return fileName;
