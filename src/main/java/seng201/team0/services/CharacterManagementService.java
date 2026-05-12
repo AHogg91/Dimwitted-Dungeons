@@ -105,8 +105,8 @@ public class CharacterManagementService {
 
     /**
      * Checks if you can retire an adventurer
-     * If from main party, check that active party is not <= 1
-     * Else, check active party is not empty or reserve party is not <= 1
+     * If from main party, check that active party is not less than equal to 1
+     * Else, check active party is not empty or reserve party is not less than equal to 1
      * @param isMainPartySelected true if user selected an adventurer from active party
      * @return true if you can retire adventurer
      */
