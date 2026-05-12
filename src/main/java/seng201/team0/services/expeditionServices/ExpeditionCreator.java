@@ -27,7 +27,7 @@ public class ExpeditionCreator {
      * what actually iterates through the gathered information is the InputStreamReader, which extends reader,
      * and allows us to parse through the JSON information. What it returns is the ENTIRE JSON file, which
      * we typeCast to a JSONArray, to index through.
-     * @returns the JSONArray that holds every ExpeditionSequeunce in the JSON.
+     * @return the JSONArray that holds every ExpeditionSequeunce in the JSON.
      */
     public JSONArray loadExpeditions() {
         JSONParser ourParser = new JSONParser();
@@ -53,7 +53,7 @@ public class ExpeditionCreator {
      * each item in that (Expedition), each item in that (ExpeditionOption) and creates each item in that
      * (ExpeditionCheck, ExpeditionChange), then passing each item back up to properly construct each Expedition,
      * then Sequence.
-     * @returns this list of ExpeditionSequences.
+     * @return this list of ExpeditionSequences.
      */
     public ArrayList<ExpeditionSequence> createExpeditions(GameState gameState) {
         JSONArray allJsonExpeditions = loadExpeditions();
@@ -116,7 +116,7 @@ public class ExpeditionCreator {
 
     /**
      * @param jsonEnum, is the target enum we wish to get, in string form
-     * @returns the correct type (ExpeditionTarget) from said string.
+     * @return the correct type (ExpeditionTarget) from said string.
      */
     public ExpeditionTarget iterateTargetEnum(String jsonEnum){
         String targetStr = jsonEnum.trim().toUpperCase(); //I've been putting them in uppercase, this is just hedging bets
@@ -124,7 +124,7 @@ public class ExpeditionCreator {
     }
     /**
      * @param jsonEnum, is the type enum we wish to get, in string form
-     * @returns the correct type (ExpeditionType) from said string.
+     * @return the correct type (ExpeditionType) from said string.
      */
     public ExpeditionType iterateTypeEnum(String jsonEnum){
         String targetStr = jsonEnum.trim().toUpperCase();

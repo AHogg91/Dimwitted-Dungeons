@@ -82,7 +82,7 @@ public class ExpeditionCheck {
     }
 
     /**
-     * @returns whether the general check has been passed.
+     * @return whether the general check has been passed.
      * This is determined by ensuring all stat checks have been passed.
      * The checks here are defined by the constructor, and some difficulty defined above.
      * Note, that random variance is omitted from difficulty above, and applied after the fact here.

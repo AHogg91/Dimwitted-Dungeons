@@ -68,7 +68,7 @@ public class ExpeditionOption {
         return this.completionMessage;}
 
     /**
-     * @returns the boolean of whether or not this expeditionOption was successful, dictated by the ExpeditionCheck.
+     * @return the boolean of whether or not this expeditionOption was successful, dictated by the ExpeditionCheck.
      */
     public boolean getPassedAttempt() {
         return this.passedAttempt;}

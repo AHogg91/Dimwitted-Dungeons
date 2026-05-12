@@ -26,13 +26,19 @@ public class ExpeditionService {
         allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
     }
 
-    /**@returns allExpeditions, for testing.*/
+    /**
+     * @return allExpeditions, for testing.
+     */
     public static ArrayList<ExpeditionSequence> getAllExpeditions() {
-        return allExpeditions;}
+        return allExpeditions;
+    }
 
-    /**@returns filtered arraylist, for testing.*/
+    /**
+     * @return filtered arraylist, for testing.
+     */
     public ArrayList<ExpeditionSequence> getFiltered() {
-        return filtered;}
+        return filtered;
+    }
 
     /**
      * @return a single ExpeditionSequence from our totality,
@@ -46,7 +52,7 @@ public class ExpeditionService {
 
     /**
      * @param type, the ExpeditionType we wish for a Sequence of
-     * @return, said Sequence, should be of ExpeditionType type.
+     * @return said Sequence, should be of ExpeditionType type.
      * Checks if we've already filtered our list for our type, if not, does. If has, checks it's not empty,
      * and returns/pops a sequence of that type. ExpeditionService is instantiated once per Controller cycle,
      * this means multiple Sequences can happen, so this is intended to prevent duplicates.

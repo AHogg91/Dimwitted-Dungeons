@@ -15,7 +15,7 @@ public class ExpeditionStorage {
     /**
      * @param gameState, needs to be passed down to Creator if Sequeunces aren't loaded, used to properly
      *                   construct all ExpeditionChecks/Changes
-     * @returns the static expeditionSequences, the list of every Sequence loaded from JSON
+     * @return the static expeditionSequences, the list of every Sequence loaded from JSON
      */
     public static ArrayList<ExpeditionSequence> getAllExpeditions(GameState gameState) {
         if (allExpeditions == null) {

@@ -28,7 +28,7 @@ public enum ExpeditionType {
     }
 
     /**
-     * @returns a user-friendly version of the enum name.
+     * @return a user-friendly version of the enum name.
      */
     public String getName() {
         return name;
@@ -40,7 +40,7 @@ public enum ExpeditionType {
         return fileName;
     }
     /**
-     * @returns the text associated with our ExpeditionTypes
+     * @return the text associated with our ExpeditionTypes
      * NOTE CURRENTLY NOT USED.
      */
     public String getLabel(){

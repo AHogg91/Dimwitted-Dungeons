@@ -5,7 +5,7 @@ import seng201.team0.models.GameState;
 /**
  * Abstract parent class for all UI controller classes.
  * @author seng201 teaching team - initially
- * @author jonat 13/04/26 onwards
+ * @author jonat and ahq 13/04/26 onwards
  */
 public abstract class ScreenController {
     /**
