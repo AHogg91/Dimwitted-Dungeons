@@ -175,19 +175,22 @@ public class ExpeditionController extends ScreenController{
         }
     }
 
-    /**
-     * Each button is static, each method a tag for each button's onAction,
-     * NOTE, option4/option5 may not be used 100% of the time, are disabled in
-     * expeditionUpdate
-     */
+     //Each button is static, each method a tag for each button's onAction,
+     //NOTE, option4/option5 may not be used 100% of the time, are disabled in expeditionUpdate
+
+    /** Handles expedition option one being clicked */
     @FXML
     public void onOption1Clicked(){handleOptionClick(0);}
+    /** Handles expedition option two being clicked */
     @FXML
     public void onOption2Clicked(){handleOptionClick(1);}
+    /** Handles expedition option three being clicked */
     @FXML
     public void onOption3Clicked(){handleOptionClick(2);}
+    /** Handles expedition option four being clicked, may be disabled depending on the expedition */
     @FXML
     public void onOption4Clicked(){handleOptionClick(3);}
+    /** Handles expedition option five being clicked, may be disabled depending on the expedition */
     @FXML
     public void onOption5Clicked(){handleOptionClick(4);}
 

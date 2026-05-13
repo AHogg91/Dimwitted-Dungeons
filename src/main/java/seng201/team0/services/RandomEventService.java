@@ -50,6 +50,7 @@ public class RandomEventService {
      * 10% chance to retire an adventurer
      * 40% to get a random item
      * 60% to get a stat boost
+     * @param roll double which is result of random next double.
      */
     public void applyEvent(double roll) { // followed tutors advice on splitting into different function to test without randomness
         if (roll <= 0.1 && gameState.getActiveParty().size() > 1) {
