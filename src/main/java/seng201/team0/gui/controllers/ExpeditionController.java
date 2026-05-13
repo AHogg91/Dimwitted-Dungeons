@@ -243,7 +243,7 @@ public class ExpeditionController extends ScreenController{
                 removeDeadAdventurers();
                 if (gameState.getActiveParty().isEmpty()){
                     navigator.launchScreen(new FinishController(navigator,gameState,
-                            false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+                            false,"EVERYONE DIED!"));
                 }
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
@@ -292,7 +292,7 @@ public class ExpeditionController extends ScreenController{
         if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
 
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    true,"YOU WON! YES...!!!! IM FREEEEEEEEEE"));
+                    true,"YOU WON!"));
             return;
         }
         gameState.addGold(50); //Dunno if adding this is a good idea, but got told to.
@@ -301,15 +301,15 @@ public class ExpeditionController extends ScreenController{
             gameState.spendGold(partyService.partyTotalPay());
         } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"YOU ARE BROKE! CANT PAY YO WAGES!"));
+                    false,"YOU ARE BROKE! CANT PAY YOUR WAGES!"));
             return;
         }
         partyService.changePartyStamina(-5); //static stamina loss
         removeDeadAdventurers();
         if (gameState.getActiveParty().isEmpty()){
-            System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+            System.out.println("EVERYONE DIED!");
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+                    false,"EVERYONE DIED!"));
             return;
         }
         if (Math.random() <= 1.0 / 2) {

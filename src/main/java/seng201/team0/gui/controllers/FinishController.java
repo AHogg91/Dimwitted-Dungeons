@@ -46,6 +46,7 @@ public class FinishController extends ScreenController {
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
         expeditionsRemaining.setText(gameState.getExpeditionsAmount()-gameState.getCompletedExpeditions()+"");
         goldAmount.setText(gameState.getGold()+"");
+        pointTotal.setText(gameState.getCompletedExpeditions() + gameState.getExpeditionsAmount() + gameState.getGold() +"");
     }
 
     /**

@@ -17,7 +17,7 @@ public class NamePool {
      */
     public NamePool() {
         List<String> firstNames = List.of("Gael", "Roderika", "Rodrigo", "Sinn", "Theoden", "Gough", "Boggart", "Heimdall", "Sarene", "Jareth", "Albert", "Ledo", "Yoel", "Maeve", "Vin");
-        List<String> lastNames = List.of("Grubb", "The Wise", "The Great", "Ashe", "Izalith", "Wolfheart", "Blackwood", "Treebeard", "The Warden", "Kingslayer", "Pyke", "Bashere", "Astoria", "IronFist", "Ergen");
+        List<String> lastNames = List.of("Grubb", "The Wise", "The Great", "Ashe", "Izalith", "Wolf", "Black", "Black", "Warden", "King", "Pyke", "Bashere", "Astoria", "IronFist", "Ergen");
         for (String first : firstNames) {
             for (String last : lastNames) {
                 names.add(first + " " + last);
