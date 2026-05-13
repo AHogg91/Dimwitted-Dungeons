@@ -16,7 +16,6 @@ import seng201.team0.services.expeditionServices.ExpeditionService;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Controller for the expedition screen, manages expedition flow from expedition sequences.
@@ -324,7 +323,7 @@ public class ExpeditionController extends ScreenController{
      */
     @Override
     protected String getFxmlFile() {
-        return "/fxml/expeditionScreen.fxml";
+        return "/fxml/ExpeditionScreen.fxml";
     }
     /**
      * @return the title that we display at the top of the screen

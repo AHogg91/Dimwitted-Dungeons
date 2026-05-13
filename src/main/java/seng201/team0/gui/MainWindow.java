@@ -14,7 +14,7 @@ import java.io.IOException;
 public class MainWindow extends Application {
 
     /**
-     * Opens the gui with the fxml content specified in resources/fxml/SetUp.fxml
+     * Opens the gui with the fxml content specified in resources/fxml/Setup.fxml
      * Also creates new gameState and Screen navigator for use across the whole application.
      * @param primaryStage The current fxml stage, handled by javaFX Application class
      * @throws IOException if there is an issue loading fxml file

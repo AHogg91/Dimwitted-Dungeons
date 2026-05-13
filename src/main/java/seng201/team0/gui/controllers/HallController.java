@@ -113,7 +113,7 @@ public class HallController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/hallMenu.fxml";
+        return "/fxml/HallMenu.fxml";
     }
 
     @Override

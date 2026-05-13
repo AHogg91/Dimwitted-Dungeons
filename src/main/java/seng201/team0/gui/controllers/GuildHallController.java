@@ -234,7 +234,7 @@ public class GuildHallController extends ScreenController {
     }
     @Override
     protected String getFxmlFile() {
-        return "/fxml/guildHall.fxml";
+        return "/fxml/GuildHall.fxml";
     }
 
     @Override

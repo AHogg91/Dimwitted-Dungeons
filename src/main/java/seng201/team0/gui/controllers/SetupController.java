@@ -183,7 +183,7 @@ public class SetupController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/setup.fxml";
+        return "/fxml/Setup.fxml";
     }
 
     @Override

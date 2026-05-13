@@ -3,7 +3,7 @@ package seng201.team0.models.expeditionModels;
 import java.util.List;
 
 /**
- * An Expedition is the item we display on our expeditionScreen.fxml, it consists of some text
+ * An Expedition is the item we display on our ExpeditionScreen.fxml, it consists of some text
  * that leads one into the narrative setting, and contains a list of options, these options contain their
  * own functionality and methods to determine both the checks, and changes applied to our party.
  */

@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import seng201.team0.gui.MainWindow;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.GameState;
@@ -71,7 +70,7 @@ public class FinishController extends ScreenController {
      */
     @Override
     protected String getFxmlFile() {
-        return "/fxml/finishScreen.fxml";
+        return "/fxml/FinishScreen.fxml";
     }
     /**
      * @return the title that we display at the top of the screen
