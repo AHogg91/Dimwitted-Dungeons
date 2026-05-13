@@ -39,13 +39,19 @@ public class RandomEventService {
     }
 
     /**
-     * Rolls a random event
+     * Randomly rolls a double between 0 and 1 and calls applyEvent
+     */
+    public void rollEvent() {
+        applyEvent(rng.nextDouble());
+    }
+
+    /**
+     * Determines what event to apply depending on roll amount.
      * 10% chance to retire an adventurer
      * 40% to get a random item
      * 60% to get a stat boost
      */
-    public void rollEvent() {
-        double roll = rng.nextDouble();
+    public void applyEvent(double roll) { // followed tutors advice on splitting into different function to test without randomness
         if (roll <= 0.1 && gameState.getActiveParty().size() > 1) {
             retireAdventurer();
         } else if (roll <= 0.4 && gameState.getItemStorage().size() < 5) {

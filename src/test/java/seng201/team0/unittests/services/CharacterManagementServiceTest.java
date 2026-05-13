@@ -88,6 +88,39 @@ public class CharacterManagementServiceTest {
     }
 
     @Test
+    void equipItemReservePartyChangeStamina() {
+        Item item = new ItemBuilderImpl().withStamina(10).withApplyToAdventurer(true).build();
+        gameStateTester.addToItemStorage(item);
+        Adventurer adventurer = new Adventurer("a", 1, 1, 1, 1);
+        int initialStamina = adventurer.getStamina();
+        gameStateTester.addToReserves(adventurer);
+        characterManagementServiceTester.equipItem(0, 0, false);
+        assertEquals(initialStamina + 10, adventurer.getStamina());
+    }
+
+    @Test
+    void equipItemReservePartyChangePerception() {
+        Item item = new ItemBuilderImpl().withPerception(10).withApplyToAdventurer(true).build();
+        gameStateTester.addToItemStorage(item);
+        Adventurer adventurer = new Adventurer("a", 1, 1, 1, 1);
+        int initialPerception = adventurer.getPerception();
+        gameStateTester.addToReserves(adventurer);
+        characterManagementServiceTester.equipItem(0, 0, false);
+        assertEquals(initialPerception + 10, adventurer.getPerception());
+    }
+
+    @Test
+    void equipItemReservePartyChangePay() {
+        Item item = new ItemBuilderImpl().withPay(10).withApplyToAdventurer(true).build();
+        gameStateTester.addToItemStorage(item);
+        Adventurer adventurer = new Adventurer("a", 1, 1, 1, 20);
+        int initialPay = adventurer.getPay();
+        gameStateTester.addToReserves(adventurer);
+        characterManagementServiceTester.equipItem(0, 0, false);
+        assertEquals(initialPay - 10, adventurer.getPay());
+    }
+
+    @Test
     void equipItemRemovesItemFromStorage() {
         Item item = new ItemBuilderImpl().build();
         gameStateTester.addToItemStorage(item);
