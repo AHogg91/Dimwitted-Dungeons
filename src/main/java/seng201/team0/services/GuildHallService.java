@@ -141,6 +141,7 @@ public class GuildHallService {
     }
 
     /**
+     * Getter for the list of available adventurers
      * @return availableAdventurers list.
      */
     public ArrayList<Adventurer> getAvailableAdventurers() {
@@ -148,6 +149,7 @@ public class GuildHallService {
     }
 
     /**
+     * Getter for the current item list
      * @return currentItems list.
      */
     public List<Item> getCurrentItems() {

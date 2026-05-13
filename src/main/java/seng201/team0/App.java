@@ -3,8 +3,7 @@ package seng201.team0;
 import seng201.team0.gui.MainWindow;
 
 /**
- * Default entry point class
- * @author seng201 teaching team
+ * Entry point into our application which launches main window wrapper
  */
 public class App {
 
@@ -18,8 +17,3 @@ public class App {
         MainWindow.launchWrapper(args);
     }
 }
-/** Path to follow 'screen generation':
- * Mainwindow launchWrapper method
- * - interior java
- * Mainwindow start method
- */

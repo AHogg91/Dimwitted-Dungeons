@@ -95,6 +95,7 @@ public class Adventurer {
     }
 
     /** isEqual method for adventurer, checks if an adventurer stats are the same as another adventurer
+     * @param a adventurer to compare
      * @return true if adventurer is the same i.e. its stamina, pay, perception and hire cost are equal.
      */
     public boolean isEqual(Adventurer a){

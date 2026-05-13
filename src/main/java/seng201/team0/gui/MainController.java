@@ -12,6 +12,7 @@ import seng201.team0.services.CounterService;
  * @author seng201 teaching team
  */
 public class MainController extends ScreenController{
+
     public MainController(ScreenNavigator navigator, GameState gameState){
         super(navigator, gameState); //Every 'Controller' will extend the ScreenController (to implement 'generic' methods)
     }

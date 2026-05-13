@@ -76,7 +76,7 @@ public class SetupController extends ScreenController {
      */
     public void initialize() {
         refresh();
-        onNormalClicked();
+        onNormalClicked(); // can not avoid duplicate code from shop and setup, required to use the list.of to set labels properly for both classes (even with helper)
         nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);
         stamLabels = List.of(advStam0, advStam1, advStam2, advStam3, advStam4);
         percLabels = List.of(advPerc0, advPerc1, advPerc2, advPerc3, advPerc4);
@@ -85,7 +85,7 @@ public class SetupController extends ScreenController {
         buyButtons = List.of(advBuy0, advBuy1, advBuy2, advBuy3, advBuy4);
 
         availableAdventurers = setUpService.getAvailableAdventurers();
-        for (int i = 0; i < availableAdventurers.size(); i++) {
+        for (int i = 0; i < availableAdventurers.size(); i++) { // same here tried with helper class but IntelliJ still said duplicated code, just boilerplate
             Adventurer adventurer = availableAdventurers.get(i);
             nameLabels.get(i).setText(adventurer.getName());
             stamLabels.get(i).setText("Stamina: " + adventurer.getStamina());

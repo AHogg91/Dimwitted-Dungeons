@@ -10,11 +10,26 @@ import java.util.List;
 public class ExpeditionSequence {
     private ExpeditionType expeditionType; /** Clarifies which expeditionType this sequence belongs to */
     private List<Expedition> expeditions; /** A list of expeditions, garnered from the JSON file, so they aren't random*/
+    /**
+     * Constructor for expedition sequence
+     * @param type Enum which is the expedition type
+     * @param expeditions list of the expeditions, garnered from the JSON file
+     */
     public ExpeditionSequence(ExpeditionType type, List<Expedition> expeditions){
         this.expeditionType=type;
         this.expeditions=expeditions;
     }
+
+    /**
+     * Getter for the expedition type
+     * @return ExpeditionType which is an enum
+     */
     public ExpeditionType getExpeditionType(){return this.expeditionType;}
+
+    /**
+     * Getter for the expedition list
+     * @return List which contains the expeditions
+     */
     public List<Expedition> getExpeditions(){return this.expeditions;}
 }
 

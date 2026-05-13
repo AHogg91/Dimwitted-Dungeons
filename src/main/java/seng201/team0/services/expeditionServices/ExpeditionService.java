@@ -15,18 +15,22 @@ import java.util.Random;
  * The initial loading and storage is handled by ExpeditionCreator, and Expedition Storage.
  */
 public class ExpeditionService {
-    private static ArrayList<ExpeditionSequence> allExpeditions; /**Static list of every expeditionSequence*/
-    private ArrayList<ExpeditionSequence> filtered; /**The list of ExpeditionSequences with the given TYPE we want */
+    /**Static list of every expeditionSequence*/
+    private static ArrayList<ExpeditionSequence> allExpeditions;
+    /**The list of ExpeditionSequences with the given TYPE we want */
+    private ArrayList<ExpeditionSequence> filtered;
     /**
-     * @param gameState is needed here, to convolutedly pass to storage, and in the case the
-     * Sequences haven't been loaded, creates them from the JSON, which requires the same instance of
+     * Constructor for expedition service.
+     * In the case the sequences haven't been loaded, creates them from the JSON, which requires the same instance of
      * GameState we run on to load to our expeditionChecks/Changes.
+     * @param gameState is needed here, to convolutedly pass to storage.
      */
     public ExpeditionService(GameState gameState){
         allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
     }
 
     /**
+     * Getter for all expedition sequences
      * @return allExpeditions, for testing.
      */
     public static ArrayList<ExpeditionSequence> getAllExpeditions() {
@@ -34,6 +38,7 @@ public class ExpeditionService {
     }
 
     /**
+     * Getter for a filtered array list of expedition sequences.
      * @return filtered arraylist, for testing.
      */
     public ArrayList<ExpeditionSequence> getFiltered() {
@@ -41,6 +46,7 @@ public class ExpeditionService {
     }
 
     /**
+     * Gets a single expedition sequence from our totality randomly
      * @return a single ExpeditionSequence from our totality,
      * handles case if there are No Sequences available in the JSON file
      */
@@ -51,12 +57,12 @@ public class ExpeditionService {
         return allExpeditions.get(rng.nextInt(allExpeditions.size()));}
 
     /**
-     * @param type, the ExpeditionType we wish for a Sequence of
-     * @return said Sequence, should be of ExpeditionType type.
      * Checks if we've already filtered our list for our type, if not, does. If has, checks it's not empty,
      * and returns/pops a sequence of that type. ExpeditionService is instantiated once per Controller cycle,
      * this means multiple Sequences can happen, so this is intended to prevent duplicates.
      * Notice it does not delete from the permanent static expeditions Storage, rather the locally defined 'filtered'.
+     * @param type, the ExpeditionType we wish for a Sequence of
+     * @return said Sequence, should be of ExpeditionType type.
      */
     public ExpeditionSequence getSequenceFromType(ExpeditionType type) {
         if (filtered == null){

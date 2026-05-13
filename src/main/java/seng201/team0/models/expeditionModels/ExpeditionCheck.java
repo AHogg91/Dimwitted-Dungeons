@@ -23,6 +23,7 @@ public class ExpeditionCheck {
     private final ExpeditionTarget target;
 
     /**
+     * Constructor for expedition check
      * @param gameState, passed to most classes, holds static information that needs to be accessed from many points.
      * @param target, an ExpeditionTarget, defines whom the changes should apply to
      * @param perceptionThreshold, an integer that clarifies roundabout how high the bar for the perception check should be.
@@ -42,6 +43,7 @@ public class ExpeditionCheck {
     }
 
     /**
+     * Getter for the expedition target
      * @return the expeditionTarget for whom we intend to apply changes to.
      */
     public ExpeditionTarget getTarget(){
@@ -60,6 +62,7 @@ public class ExpeditionCheck {
         };
     }
     /**
+     * Getter for the chosen adventurer
      * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
      */
     public Adventurer getChosenAdventurer(){
@@ -67,11 +70,12 @@ public class ExpeditionCheck {
     }
 
     /**
-     * @return double 'difficulty',
+     * Gets difficulty for an expedition
      * Being a small scaling factor per expedition completed, a scaling per party member, only applies to partyChecks,
      * otherwise, individual checks become impossible - Also as events typically give entire party stamina/perception.
      * This is then multiplied by the game difficulty.
-     * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
+     * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.*
+     * @return double 'difficulty',
      */
     public double getDifficulty(){
         double partyScaling =1;
@@ -82,6 +86,7 @@ public class ExpeditionCheck {
     }
 
     /**
+     * Determines whether the general check has been passed.
      * @return whether the general check has been passed.
      * This is determined by ensuring all stat checks have been passed.
      * The checks here are defined by the constructor, and some difficulty defined above.

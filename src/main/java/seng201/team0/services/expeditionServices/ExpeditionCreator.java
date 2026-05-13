@@ -22,7 +22,7 @@ import java.util.List;
  */
 public class ExpeditionCreator {
     /**
-     * This method is what litterally loads each iterable item from the JSON file using inputStream,
+     * This method is what literally loads each iterable item from the JSON file using inputStream,
      * which is a godsend, and allows us to load all our resources from a jar file, garnered from: <a href="https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/">...</a>
      * what actually iterates through the gathered information is the InputStreamReader, which extends reader,
      * and allows us to parse through the JSON information. What it returns is the ENTIRE JSON file, which
@@ -48,11 +48,11 @@ public class ExpeditionCreator {
     }
 
     /**
-     * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
      * This method primarily just indexes through each item in the total array (Expedition Sequence) then
      * each item in that (Expedition), each item in that (ExpeditionOption) and creates each item in that
      * (ExpeditionCheck, ExpeditionChange), then passing each item back up to properly construct each Expedition,
      * then Sequence.
+     * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
      * @return this list of ExpeditionSequences.
      */
     public ArrayList<ExpeditionSequence> createExpeditions(GameState gameState) {
@@ -115,6 +115,7 @@ public class ExpeditionCreator {
     }
 
     /**
+     * Converts string from JSON into its corresponding expedition target enum
      * @param jsonEnum, is the target enum we wish to get, in string form
      * @return the correct type (ExpeditionTarget) from said string.
      */
@@ -123,6 +124,7 @@ public class ExpeditionCreator {
         return ExpeditionTarget.valueOf(targetStr);
     }
     /**
+     * Converts string from JSON into its corresponding expedition type enum
      * @param jsonEnum, is the type enum we wish to get, in string form
      * @return the correct type (ExpeditionType) from said string.
      */

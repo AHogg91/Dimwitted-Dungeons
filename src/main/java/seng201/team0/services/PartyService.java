@@ -10,19 +10,20 @@ import java.util.Random;
  * Fundamentally simple service that just adjusts the entire gameState's activeParty, as well as getting specific members
  */
 public class PartyService {
-    public List<Adventurer> activeParty; /**The party we are currently working with*/
+    /** List of the active party we are currently working with */
+    public List<Adventurer> activeParty;
     /**
-     * @param activeParty, just passed from the gameState instance we use.
-     * Basic initializer, hypothetically could have had access to gameState entirety,
+     * Basic constructor, hypothetically could have had access to gameState entirety,
      * would then have functionality to remove/add members, however we do this plenty in other places.
+     * @param activeParty, just passed from the gameState instance we use.
      */
     public PartyService(List<Adventurer> activeParty){
         this.activeParty=activeParty;
     }
 
     /**
-     * @return the activeParty
-     * basic getter
+     * Basic getter for the active party
+     * @return Array list of the activeParty
      */
     public ArrayList<Adventurer> getActiveParty(){
         return (ArrayList<Adventurer>) this.activeParty;}
@@ -59,14 +60,18 @@ public class PartyService {
 
     /**
      * Iterates through the entire party
-     * For every adventurer in our party, changes stamina by an amount (can be both +-)*/
+     * For every adventurer in our party, changes stamina by an amount (can be both +-)
+     * @param stamina integer of stamina amount to change by
+     */
     public void changePartyStamina(int stamina){
         for (Adventurer adventurer: this.activeParty){
             adventurer.changeStamina(stamina);}}
 
     /**
      * Iterates through the entire party
-     * For every adventurer in our party, changes perception by an amount (can be both +-)*/
+     * For every adventurer in our party, changes perception by an amount (can be both +-)
+     * @param perception integer of perception amount to change by
+     */
     public void changePartyPerception(int perception){
         for (Adventurer adventurer: this.activeParty){
             adventurer.changePerception(perception);}}
@@ -74,7 +79,9 @@ public class PartyService {
     /**
      * Iterates through the entire party
      * For every adventurer in our party, changes pay by an amount (can be both +-)
-     * NOTE, changes will not exceed 0. Takes positive integers for negative change, see {@link Adventurer}*/
+     * NOTE, changes will not exceed 0. Takes positive integers for negative change, see {@link Adventurer}
+     * @param pay integer of pay amount to change by
+     */
     public void changePartyPay(int pay){
         for (Adventurer adventurer: this.activeParty){
             adventurer.changePay(pay);}}
@@ -104,6 +111,7 @@ public class PartyService {
     }
 
     /**
+     * Gets a random adventurer from active party
      * @return a random adventurer
      * Can only be a member within our activeParty
      */

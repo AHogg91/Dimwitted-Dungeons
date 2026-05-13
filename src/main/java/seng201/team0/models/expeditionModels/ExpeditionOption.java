@@ -16,6 +16,7 @@ public class ExpeditionOption {
     private final ExpeditionChange failureChange;
     private boolean passedAttempt;
     /**
+     * Expedition option constructor
      * @param optionDescription, what's displayed on the optionButtons in the controller
      * @param successMessage, what to display if the check is Passed
      * @param failureMessage, what to display if the check is Failed
@@ -55,20 +56,37 @@ public class ExpeditionOption {
         }
     }
 
+    /**
+     * Getter for the success message
+     * @return String which is the success message
+     */
     public String getSuccessMessage(){
         return successMessage;}
 
+    /**
+     * Getter for the failure message
+     * @return String which is the failer message
+     */
     public String getFailureMessage(){
         return failureMessage;}
 
+    /**
+     * Getter for the option description
+     * @return String which is the option description
+     */
     public String getName() {
         return this.optionDescription;}
 
+    /**
+     * Getter for the completion message
+     * @return a string which is the completion message
+     */
     public String getCompletionMessage(){
         return this.completionMessage;}
 
     /**
-     * @return the boolean of whether or not this expeditionOption was successful, dictated by the ExpeditionCheck.
+     * Getter for if the expedition option was passed
+     * @return the boolean of whether this expeditionOption was successful, dictated by the ExpeditionCheck.
      */
     public boolean getPassedAttempt() {
         return this.passedAttempt;}

@@ -22,13 +22,19 @@ public class AdventurerService {
     /** Create rng to be used to randomize adventurer stats */
     private final Random rng;
 
-    /** Constants to be used for random adventurers, made them constants for readability and easier testing */
+    /** Constant for max hire cost */
     public static final int MAXHIRECOST = 300;
+    /** Constant for the initial minimum of an adventurer stat */
     public static final int STATINITIALMIN = 10;
+    /** Range of a stat */
     public static final int STATRANGE = 40;
+    /** The minimum stat cap (1 to avoid 0) */
     public static final int STATMINCAP = 1;
+    /** Maximum amount of a stat */
     public static final int STATMAXCAP = 50;
+    /** High cost base random weighting */
     public static final int HIREBASEWEIGHT = 8;
+    /** Pay base random weighting */
     public static final int PAYBASEWEIGHT = 1;
 
     /**

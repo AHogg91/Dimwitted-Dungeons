@@ -16,6 +16,14 @@ import seng201.team0.models.GameState;
 public class FinishController extends ScreenController {
     private boolean hasWon;
     private String finishMessage;
+
+    /**
+     * Constructor for the finish controller
+     * @param navigator Screen navigator passed through every controller
+     * @param gameState Current game state passed through every controller
+     * @param hasWon Boolean which is if the player won or not
+     * @param finishMessage String which is the finish message
+     */
     public FinishController(ScreenNavigator navigator, GameState gameState, boolean hasWon, String finishMessage){
         super(navigator, gameState);
         this.hasWon=hasWon;

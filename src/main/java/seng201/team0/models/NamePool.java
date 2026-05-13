@@ -27,7 +27,8 @@ public class NamePool {
     }
 
     /**
-     * @return next name in list and removes it to avoid duplicates
+     * Gives the next name in the list and removes it from list
+     * @return String which is the next name in list and removes it to avoid duplicates
      */
     public String nextName() {
         return names.removeFirst();
