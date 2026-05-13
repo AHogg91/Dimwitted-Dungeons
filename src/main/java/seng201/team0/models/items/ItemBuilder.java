@@ -39,12 +39,12 @@ public interface ItemBuilder {
      * @param applyWholeParty boolean which is true if item applies to the whole party.
      * @return this builder with applyWholeParty set
      */
-    ItemBuilder withApplyWholeParty(Boolean applyWholeParty);
+    ItemBuilder withApplyWholeParty(boolean applyWholeParty);
     /** if item should apply to an individual adventurer
      * @param applyToAdventurer boolean which is true if the item applies to a single adventurer
      * @return this builder with applyToAdventurer set
      */
-    ItemBuilder withApplyToAdventurer(Boolean applyToAdventurer);
+    ItemBuilder withApplyToAdventurer(boolean applyToAdventurer);
     /** Builds an item
      * @return The built item instance
      */

@@ -23,10 +23,10 @@ public class PartyService {
 
     /**
      * Basic getter for the active party
-     * @return Array list of the activeParty
+     * @return List of the activeParty
      */
-    public ArrayList<Adventurer> getActiveParty(){
-        return (ArrayList<Adventurer>) this.activeParty;}
+    public List<Adventurer> getActiveParty(){
+        return this.activeParty;}
 
     /**
      * Iterates through the entire party
@@ -91,7 +91,7 @@ public class PartyService {
      * For every adventurer in our party, dictates whether they have the highest stamina
      * @return Adventurer with the highest stamina, if multiple have equal highest, returns first instance*/
     public Adventurer getStrongestAdventurer(){
-        Adventurer strongest = this.activeParty.get(0);
+        Adventurer strongest = this.activeParty.getFirst();
         for (Adventurer adventurer : this.activeParty) {
             if (adventurer.getStamina() > strongest.getStamina()) {
                 strongest = adventurer;}}
@@ -103,7 +103,7 @@ public class PartyService {
      * For every adventurer in our party, dictates whether they have the highest perception
      * @return Adventurer with the highest perception, if multiple have equal highest, returns first instance*/
     public Adventurer getPerceptiveAdventurer(){
-        Adventurer most_perceptive = this.activeParty.get(0);
+        Adventurer most_perceptive = this.activeParty.getFirst();
         for (Adventurer adventurer : this.activeParty) {
             if (adventurer.getPerception() > most_perceptive.getPerception()) {
                 most_perceptive = adventurer;}}
@@ -130,10 +130,10 @@ public class PartyService {
 
     /**
      * Iterates through entire party
-     * @return those characters whos stamina is less than or equal to zero.
+     * @return those characters whose stamina is less than or equal to zero.
      */
-    public ArrayList<Adventurer> getDeadMembers(){
-        ArrayList<Adventurer> deadMembers = new ArrayList<>();
+    public List<Adventurer> getDeadMembers(){
+        List<Adventurer> deadMembers = new ArrayList<>();
         for (Adventurer adventurer: this.activeParty){
             if (adventurer.getStamina()<=0){
                 deadMembers.add(adventurer);

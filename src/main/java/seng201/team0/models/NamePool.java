@@ -10,7 +10,7 @@ import java.util.List;
 public class NamePool {
 
     /** Array list for possible adventurer names */
-    private final ArrayList<String> names = new ArrayList<>();
+    private final List<String> names = new ArrayList<>();
 
     /** Constructs names by combining first and last name lists/
      * Shuffles list for uniqueness every game
