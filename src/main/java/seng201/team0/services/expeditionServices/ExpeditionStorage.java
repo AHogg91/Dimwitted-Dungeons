@@ -9,6 +9,7 @@ import java.util.ArrayList;
 /**
  * The main Storage for our ExpeditionSequences, if they haven't been loaded, gets {@link ExpeditionCreator} to.
  * Remains a static storage so that every instance called in ExpeditionService doesn't require a re-load from JSON.
+ * We've ascertained that using this static context is viable, as it will be unchanging after load.
  *
  */
 public class ExpeditionStorage {

@@ -37,6 +37,7 @@ public class HallController extends ScreenController {
     @FXML private Label expeditionsFinished;
     @FXML private Label totalExpeditions;
     @FXML private Label goldAmount;
+    @FXML private Label explanationLabel;
 
     /**
      * Loads all nescessary values to start the page anew,
@@ -44,6 +45,9 @@ public class HallController extends ScreenController {
      * we use collections.shuffle() as a method to avoid generating multiple random numbers, when that could give duplicates
      * */
     public void initialize() {
+        if (gameState.getCompletedExpeditions() == 0){
+            explanationLabel.setVisible(false);
+        }
         List<Label> labelList = asList(expedition1Name,expedition2Name,expedition3Name);
         this.buttonList = asList(expedition1Button,expedition2Button,expedition3Button); //reuse so defining totally
         ImageLoader imageLoader = new ImageLoader();

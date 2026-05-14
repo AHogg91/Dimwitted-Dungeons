@@ -117,14 +117,16 @@ public class ExpeditionCreator {
     /**
      * @param jsonEnum, is the target enum we wish to get, in string form
      * @return the correct type (ExpeditionTarget) from said string.
+     * trims text and capatilizes, this is just hedging bets
      */
     public ExpeditionTarget iterateTargetEnum(String jsonEnum){
-        String targetStr = jsonEnum.trim().toUpperCase(); //I've been putting them in uppercase, this is just hedging bets
+        String targetStr = jsonEnum.trim().toUpperCase();
         return ExpeditionTarget.valueOf(targetStr);
     }
     /**
      * @param jsonEnum, is the type enum we wish to get, in string form
      * @return the correct type (ExpeditionType) from said string.
+     * trims text and capatilizes, this is just hedging bets
      */
     public ExpeditionType iterateTypeEnum(String jsonEnum){
         String targetStr = jsonEnum.trim().toUpperCase();
