@@ -341,7 +341,7 @@
             {
               "text": "Approach quietly and inspect the mushrooms",
               "success": "You notice a hidden cache beneath the stones and gather useful supplies. The forest seems to accept your caution.",
-              "failure": "You disturb the ring and a burst of spores leaves *PARTY* coughing and disoriented. The forest keeps its secrets.",
+              "failure": "You disturb the ring and a burst of spores leaves everyone coughing and disoriented. The forest keeps its secrets.",
               "check": {
                 "target": "PARTY",
                 "stamina": 25,
@@ -495,7 +495,7 @@
             {
               "text": "Climb over the root quickly",
               "success": "You scramble over and find a pocket of berries on the far side. The forest seems less hostile now.",
-              "failure": "The root shifts under your weight and dumps *PARTY* into a muddy hollow. The scratching gets louder.",
+              "failure": "The root shifts under your weight and dumps everyone into a muddy hollow. The scratching gets louder.",
               "check": {
                 "target": "PARTY",
                 "stamina": 35,
@@ -649,7 +649,7 @@
             {
               "text": "Climb down the ledge and search below",
               "success": "You secure a careful descent and recover a small stash of gold from the basin below.",
-              "failure": "The stone gives way and *PARTY* scrambles back up with bruised pride and worse footing.",
+              "failure": "The stone gives way and everyone scrambles back up with bruised pride and worse footing.",
               "check": {
                 "target": "PARTY",
                 "stamina": 45,
@@ -728,7 +728,7 @@
             {
               "text": "Wade through the water cautiously",
               "success": "You avoid the worst of the currents and find a dry shelf with supplies tucked into a crack.",
-              "failure": "The water drags at your legs and *PARTY* loses time and balance in the dark.",
+              "failure": "The water drags at your legs and everyone loses time and balance in the dark.",
               "check": {
                 "target": "PARTY",
                 "stamina": 32,
@@ -808,7 +808,7 @@
             {
               "text": "Climb the siege path",
               "success": "You scale the wall and find a supply nook stocked with preserved rations and a few coins.",
-              "failure": "The stones crumble under your grip and *PARTY* slides back down in an undignified heap.",
+              "failure": "The stones crumble under your grip and everyone slides back down in an undignified heap.",
               "check": {
                 "target": "PARTY",
                 "stamina": 40,
@@ -1116,7 +1116,7 @@
             {
               "text": "Cross the pool by the edges",
               "success": "You find stable footing and avoid the submerged cracks beneath the water.",
-              "failure": "The edge crumbles and *PARTY* loses balance, splashing into the cold pool.",
+              "failure": "The edge crumbles and everyone loses balance, splashing into the cold pool.",
               "check": {
                 "target": "PARTY",
                 "stamina": 40,
@@ -1584,7 +1584,7 @@
             {
               "text": "Climb over the book barricade",
               "success": "You cross without damaging the books and find a hidden reading desk with a small gold reward.",
-              "failure": "The books slip and *PARTY* takes a noisy tumble back down the stairs.",
+              "failure": "The books slip and everyone takes a noisy tumble back down the stairs.",
               "check": {
                 "target": "PARTY",
                 "stamina": 35,
@@ -1743,7 +1743,7 @@
             {
               "text": "Push upward through the ash",
               "success": "You keep your footing and find a sheltered ledge with supplies left by previous climbers.",
-              "failure": "The ash gives way and *PARTY* sinks ankle-deep into exhaustion and panic.",
+              "failure": "The ash gives way and everyone sinks ankle-deep into exhaustion and panic.",
               "check": {
                 "target": "PARTY",
                 "stamina": 55,
@@ -1817,7 +1817,7 @@
             {
               "text": "Cross the basalt bridge",
               "success": "You time the crossing well and gain access to a sheltered cavern with a view of the crater.",
-              "failure": "The bridge cracks and *PARTY* is forced to retreat before the heat can chew through your gear.",
+              "failure": "The bridge cracks and everyone is forced to retreat before the heat can chew through your gear.",
               "check": {
                 "target": "PARTY",
                 "stamina": 60,
@@ -1896,7 +1896,7 @@
           {
             "text": "Inspect the rim for safe footing",
             "success": "You identify the stable stones and gain a secure path along the crater edge.",
-            "failure": "The rim shifts and *PARTY* loses precious time pulling back from the drop.",
+            "failure": "The rim shifts and everyone loses precious time pulling back from the drop.",
             "check": {
               "target": "PARTY",
               "stamina": 50,

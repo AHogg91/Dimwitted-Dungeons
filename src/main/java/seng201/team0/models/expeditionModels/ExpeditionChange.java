@@ -150,8 +150,8 @@ public class ExpeditionChange {
         } else {
             newChange = change;
         }
-        if (change > 0) { text += targetTitle + " gained " +(int)Math.ceil(newChange); }
-        else if (change < 0) { text += targetTitle+" lost " + abs((int)Math.floor(newChange));}
+        if (newChange > 0) { text += targetTitle + " gained " +(int)Math.ceil(newChange); }
+        else if (newChange < 0) { text += targetTitle+" lost " + abs((int)Math.floor(newChange));}
         return text;
     }
 }

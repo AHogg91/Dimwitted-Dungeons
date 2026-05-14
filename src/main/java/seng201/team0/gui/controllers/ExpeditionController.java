@@ -142,6 +142,7 @@ public class ExpeditionController extends ScreenController{
         for (int i = 0;i<options.size();i++){
             buttons.get(i).setStyle("");
             buttons.get(i).setDisable(false);
+            options.get(i).iterateTargetText();
             buttons.get(i).setText(options.get(i).getName());
         }
         chosenOptionMessage.setText("Make your choice..");
@@ -240,9 +241,10 @@ public class ExpeditionController extends ScreenController{
             } else { //confirmed option, run
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
+                removeDeadAdventurers();
                 updatePage();
                 lockButtons();
-                removeDeadAdventurers();
+
                 if (gameState.getActiveParty().isEmpty()){
                     navigator.launchScreen(new FinishController(navigator,gameState,
                             false,"EVERYONE DIED!"));
@@ -309,9 +311,8 @@ public class ExpeditionController extends ScreenController{
         partyService.changePartyStamina(-5); //static stamina loss
         removeDeadAdventurers();
         if (gameState.getActiveParty().isEmpty()){
-            System.out.println("EVERYONE DIED!");
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"EVERYONE DIED!"));
+                    false,"The party collapses in exhaustion, no stamina to make it back home..."));
             return;
         }
         if (Math.random() <= 1.0 / 2) {

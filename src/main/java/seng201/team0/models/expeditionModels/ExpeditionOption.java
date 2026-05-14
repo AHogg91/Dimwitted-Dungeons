@@ -32,7 +32,6 @@ public class ExpeditionOption {
         this.currentCheck = currentCheck;
         this.successChange = successChange;
         this.failureChange = failureChange;
-        iterateTargetText();
     }
 
     /**
