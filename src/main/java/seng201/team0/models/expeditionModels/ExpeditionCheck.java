@@ -94,7 +94,7 @@ public class ExpeditionCheck {
      * To prevent errors with pre-defined test-code (ask partner), we must DIVIDE by our difficulty, to scale correctly.
      */
     public boolean makeCheck(){
-
+        assertChosenAdventurer();
         double difficulty = getDifficulty();
         if (this.target==ExpeditionTarget.PARTY) {
             return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)

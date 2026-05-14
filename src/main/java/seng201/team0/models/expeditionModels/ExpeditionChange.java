@@ -18,10 +18,11 @@ import static java.lang.Math.abs;
  * of cacheing or gross exorbitant efficiency maxing.
  */
 public class ExpeditionChange {
+    /** The gameState */
     private final GameState gameState;
-    private int perceptionChange;
-    private int staminaChange;
-    private int goldChange;
+    private final int perceptionChange;
+    private final int staminaChange;
+    private final int goldChange;
     private Adventurer chosenAdventurer;
     private final ExpeditionTarget target;
     private final PartyService partyService;
