@@ -55,9 +55,9 @@ public class ExpeditionCreator {
      * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
      * @return this list of ExpeditionSequences.
      */
-    public ArrayList<ExpeditionSequence> createExpeditions(GameState gameState) {
+    public List<ExpeditionSequence> createExpeditions(GameState gameState) {
         JSONArray allJsonExpeditions = loadExpeditions();
-        ArrayList<ExpeditionSequence> allExpeditionSequences = new ArrayList<>();
+        List<ExpeditionSequence> allExpeditionSequences = new ArrayList<>();
         for (Object term : allJsonExpeditions) { //goes through each expeditionSequence
             JSONObject jsonSequence = (JSONObject) term;
             ExpeditionType expeditionType = iterateTypeEnum((String) jsonSequence.get("type"));

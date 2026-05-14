@@ -43,12 +43,7 @@ public class ExpeditionChange {
         this.goldChange=goldChange;
 
         this.partyService=new PartyService(gameState.getActiveParty());
-        this.chosenAdventurer = switch (this.target) {
-            case STRONGEST -> partyService.getStrongestAdventurer();
-            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
-            case RANDOM -> partyService.getRandomAdventurer();
-            default -> null;
-        };
+        assertChosenAdventurer();
     }
     /**
      * Gets the expedition target for whom we intend to apply changes to.
@@ -80,11 +75,19 @@ public class ExpeditionChange {
     //Only thing making game extremely difficult is paying off adventurers
     public double getDifficulty(){
         Random rng = new Random();
-        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance //Removed as it completely ruins everything
+
         double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.05); //decreasing 5% per expedition Completed
         double partyScaling = 1 - (gameState.getActiveParty().size()-3)*0.2; //way less convoluted, less balancing tho
-        //double partyScaling = Math.pow((double) gameState.getActiveParty().size()/3,0.9); //balances the weight per party, gives a SLIGHT advantadge to smaller parties
         return gameState.getDifficulty()*expeditionScaling*partyScaling;
+    }
+
+    public void assertChosenAdventurer() {
+        this.chosenAdventurer = switch (this.target) {
+            case STRONGEST -> partyService.getStrongestAdventurer();
+            case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
+            case RANDOM -> partyService.getRandomAdventurer();
+            default -> null;
+        };
     }
 
     /**
@@ -95,6 +98,7 @@ public class ExpeditionChange {
      * EG: Spend 1000 Gold, you shouldn't be charged 1014.
      */
     public void makeChange(){
+        assertChosenAdventurer();
         double difficulty = getDifficulty();
         if (this.target == ExpeditionTarget.PARTY){
             partyService.changePartyStamina((int)(Math.ceil(this.staminaChange*difficulty)));
@@ -151,7 +155,7 @@ public class ExpeditionChange {
             newChange = change;
         }
         if (newChange > 0) { text += targetTitle + " gained " +(int)Math.ceil(newChange); }
-        else if (newChange < 0) { text += targetTitle+" lost " + abs((int)Math.floor(newChange));}
+        else if (newChange < 0) { text += targetTitle+" lost " + abs((int)Math.ceil(newChange));}
         return text;
     }
 }

@@ -15,28 +15,32 @@ import java.util.Random;
  * The initial loading and storage is handled by ExpeditionCreator, and Expedition Storage.
  */
 public class ExpeditionService {
-    private static ArrayList<ExpeditionSequence> allExpeditions; /**Static list of every expeditionSequence*/
-    private ArrayList<ExpeditionSequence> filtered; /**The list of ExpeditionSequences with the given TYPE we want */
+    /**Static list of every expeditionSequence*/
+    private final List<ExpeditionSequence> allExpeditions;
+    /**The list of ExpeditionSequences with the given TYPE we want */
+    private List<ExpeditionSequence> filtered;
     /**
-     * @param gameState is needed here, to convolutedly pass to storage, and in the case the
      * Sequences haven't been loaded, creates them from the JSON, which requires the same instance of
      * GameState we run on to load to our expeditionChecks/Changes.
+     * @param gameState
+     *
      */
     public ExpeditionService(GameState gameState){
-        allExpeditions = ExpeditionStorage.getAllExpeditions(gameState);
+        ExpeditionStorage expeditionStorage = new ExpeditionStorage();
+        allExpeditions = expeditionStorage.getAllExpeditions(gameState);
     }
 
     /**
      * @return allExpeditions, for testing.
      */
-    public static ArrayList<ExpeditionSequence> getAllExpeditions() {
+    public List<ExpeditionSequence> getAllExpeditions() {
         return allExpeditions;
     }
 
     /**
      * @return filtered arraylist, for testing.
      */
-    public ArrayList<ExpeditionSequence> getFiltered() {
+    public List<ExpeditionSequence> getFiltered() {
         return filtered;
     }
 

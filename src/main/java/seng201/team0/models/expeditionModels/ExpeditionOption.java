@@ -81,6 +81,7 @@ public class ExpeditionOption {
      * So in this case we need to apply the correct text, even if failureChange/successChange aren't of that target type.
      */
     public void iterateTargetText(){
+        currentCheck.assertChosenAdventurer();
         if (currentCheck.getChosenAdventurer()!= null) {
             this.optionDescription=optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
             this.failureMessage=failureMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());

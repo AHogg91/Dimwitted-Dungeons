@@ -51,9 +51,9 @@ public class ExpeditionCheck {
     }
 
     /**
-     * Doing this here, more so for testings sake, as this means I can add new members to party after check has been initialized
+     * Re-defines who the Check should apply to, updated as characters often die/retire
      */
-    private void assertChosenAdventurer() {
+    public void assertChosenAdventurer() {
         this.chosenAdventurer = switch (this.target) {
             case STRONGEST -> partyService.getStrongestAdventurer();
             case PERCEPTIVE -> partyService.getPerceptiveAdventurer();
@@ -94,21 +94,15 @@ public class ExpeditionCheck {
      * To prevent errors with pre-defined test-code (ask partner), we must DIVIDE by our difficulty, to scale correctly.
      */
     public boolean makeCheck(){
-        assertChosenAdventurer();
+
         double difficulty = getDifficulty();
-        //Random rng = new Random();
-        //double variance = 0.95 + (rng.nextDouble() * 0.10); //0.95 to 1.05, so +- 5% variance
-        int variance = 1; //just doing this so I can actually test
         if (this.target==ExpeditionTarget.PARTY) {
-            return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)*variance //multiplying afterwards since division isn't a strict +-5%
-                && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)*variance
+            return partyService.partyTotalStamina() >= (staminaThreshold/difficulty)
+                && partyService.partyTotalPerception() >= (perceptionThreshold/difficulty)
                 && gameState.getGold() >= goldThreshold;
         } else {
-            //System.out.println("Hey individual check of type: "+this.target);
-            //System.out.println(perceptionThreshold+" "+staminaThreshold);
-            //System.out.println((perceptionThreshold/difficulty)*variance+" "+(staminaThreshold/difficulty)*variance);
-            return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)*variance
-                && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)*variance
+            return this.chosenAdventurer.getStamina() >= (staminaThreshold/difficulty)
+                && this.chosenAdventurer.getPerception() >= (perceptionThreshold/difficulty)
                     && gameState.getGold() >= goldThreshold;
         }
     }

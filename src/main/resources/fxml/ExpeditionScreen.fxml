@@ -10,7 +10,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox layoutX="200.0" layoutY="-2.0" prefHeight="43.0" prefWidth="200.0">
+      <HBox layoutX="14.0" layoutY="15.0" prefHeight="43.0" prefWidth="200.0">
          <children>
             <Label text="Expedition">
                <font>
@@ -31,7 +31,7 @@
                </font></Label>
          </children>
       </HBox>
-      <Label fx:id="expeditionDescription" alignment="CENTER" layoutX="188.0" layoutY="36.0" prefHeight="66.0" prefWidth="390.0" text="Label" textAlignment="CENTER" wrapText="true" />
+      <Label fx:id="expeditionDescription" alignment="CENTER" layoutX="231.0" layoutY="16.0" prefHeight="86.0" prefWidth="347.0" text="Label" textAlignment="CENTER" wrapText="true" />
       <VBox fx:id="optionsContainer" layoutX="182.0" layoutY="108.0" prefHeight="149.0" prefWidth="403.0">
          <children>
             <Button fx:id="expeditionOption1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onOption1Clicked" text="Option One" />
@@ -45,7 +45,7 @@
             <Button fx:id="expeditionOption5" mnemonicParsing="false" onAction="#onOption5Clicked" prefHeight="26.0" prefWidth="523.0" text="Button" />
          </children>
       </VBox>
-      <Label fx:id="goldAmount" layoutX="467.0" layoutY="17.0" text="Gold?" />
+      <Label fx:id="goldAmount" layoutX="14.0" layoutY="49.0" text="Gold?" />
       <HBox layoutX="182.0" layoutY="259.0" prefHeight="95.0" prefWidth="403.0">
          <children>
             <Label fx:id="chosenOptionMessage" alignment="CENTER" prefHeight="106.0" prefWidth="403.0" text="Make your choice..." textAlignment="CENTER" wrapText="true" />
@@ -55,7 +55,7 @@
          <children>
             <Button fx:id="makeExpeditionChoice" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMakeExpeditionChoiceClicked" prefHeight="26.0" prefWidth="400.0" text="Choose" />
          </children></VBox>
-      <VBox layoutX="14.0" layoutY="69.0" prefHeight="278.0" prefWidth="144.0">
+      <VBox layoutX="14.0" layoutY="81.0" prefHeight="278.0" prefWidth="144.0">
          <children>
             <VBox prefHeight="200.0" prefWidth="100.0">
                <children>

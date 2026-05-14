@@ -5,6 +5,7 @@ import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionSequence;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The main Storage for our ExpeditionSequences, if they haven't been loaded, gets {@link ExpeditionCreator} to.
@@ -13,14 +14,16 @@ import java.util.ArrayList;
  *
  */
 public class ExpeditionStorage {
-    static ArrayList<ExpeditionSequence> allExpeditions; /**The static list of Sequences*/
+    /**The static list of Sequences*/
+    private static List<ExpeditionSequence> allExpeditions;
     /**
      * Getter for the static expedition sequences which is the list of every sequence loaded from json
      * @param gameState, needs to be passed down to Creator if Sequeunces aren't loaded, used to properly
      *                   construct all ExpeditionChecks/Changes
      * @return the static expeditionSequences, the list of every Sequence loaded from JSON
+     *
      */
-    public static ArrayList<ExpeditionSequence> getAllExpeditions(GameState gameState) {
+    public List<ExpeditionSequence> getAllExpeditions(GameState gameState) {
         if (allExpeditions == null) {
             ExpeditionCreator creator = new ExpeditionCreator();
             allExpeditions = creator.createExpeditions(gameState);

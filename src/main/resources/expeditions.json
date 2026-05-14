@@ -2220,7 +2220,7 @@
         "options": [
           {
             "text": "Ask the raven for directions",
-            "success": "The raven guides you toward hidden treasure, spits a wad of slush at *RANDOM*'s feet."
+            "success": "The raven guides you toward hidden treasure, spits a wad of slush at *RANDOM*'s feet.",
             "failure": "The raven insults *RANDOM* personally and with remarkable creativity.",
             "check": { "target": "PARTY", "stamina": 20, "perception": 55, "gold": 0 },
             "successChange": { "target": "RANDOM", "stamina": -1, "perception": 2, "gold": 120 },
@@ -2232,7 +2232,7 @@
             "failure": "The shelves rearrange themselves specifically to confuse *RANDOM*, the bird guffaws.",
             "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 20, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 170 },
-            "failChange": { "target": "PARTY", "stamina": -4, "perception": -3, "gold": 0 }
+            "failChange": { "target": "RANDOM", "stamina": -4, "perception": -3, "gold": 0 }
           },
           {
             "text": "Kick down the shelves with *STRONGEST*",
