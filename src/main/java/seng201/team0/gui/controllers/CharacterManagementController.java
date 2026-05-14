@@ -343,7 +343,7 @@ public class CharacterManagementController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/characterManagement2.fxml";
+        return "/fxml/CharacterManagement.fxml";
     }
 
     @Override

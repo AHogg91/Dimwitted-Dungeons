@@ -16,7 +16,6 @@ import seng201.team0.services.expeditionServices.ExpeditionService;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Controller for the expedition screen, manages expedition flow from expedition sequences.
@@ -176,19 +175,22 @@ public class ExpeditionController extends ScreenController{
         }
     }
 
-    /**
-     * Each button is static, each method a tag for each button's onAction,
-     * NOTE, option4/option5 may not be used 100% of the time, are disabled in
-     * expeditionUpdate
-     */
+     //Each button is static, each method a tag for each button's onAction,
+     //NOTE, option4/option5 may not be used 100% of the time, are disabled in expeditionUpdate
+
+    /** Handles expedition option one being clicked */
     @FXML
     public void onOption1Clicked(){handleOptionClick(0);}
+    /** Handles expedition option two being clicked */
     @FXML
     public void onOption2Clicked(){handleOptionClick(1);}
+    /** Handles expedition option three being clicked */
     @FXML
     public void onOption3Clicked(){handleOptionClick(2);}
+    /** Handles expedition option four being clicked, may be disabled depending on the expedition */
     @FXML
     public void onOption4Clicked(){handleOptionClick(3);}
+    /** Handles expedition option five being clicked, may be disabled depending on the expedition */
     @FXML
     public void onOption5Clicked(){handleOptionClick(4);}
 
@@ -243,7 +245,7 @@ public class ExpeditionController extends ScreenController{
                 removeDeadAdventurers();
                 if (gameState.getActiveParty().isEmpty()){
                     navigator.launchScreen(new FinishController(navigator,gameState,
-                            false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+                            false,"EVERYONE DIED!"));
                 }
                 chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
                 makeExpeditionChoice.setText("Move Forth!");
@@ -292,7 +294,7 @@ public class ExpeditionController extends ScreenController{
         if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
 
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    true,"YOU WON! YES...!!!! IM FREEEEEEEEEE"));
+                    true,"YOU WON!"));
             return;
         }
         gameState.addGold(50); //Dunno if adding this is a good idea, but got told to.
@@ -301,15 +303,15 @@ public class ExpeditionController extends ScreenController{
             gameState.spendGold(partyService.partyTotalPay());
         } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"YOU ARE BROKE! CANT PAY YO WAGES!"));
+                    false,"YOU ARE BROKE! CANT PAY YOUR WAGES!"));
             return;
         }
         partyService.changePartyStamina(-5); //static stamina loss
         removeDeadAdventurers();
         if (gameState.getActiveParty().isEmpty()){
-            System.out.println("EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH");
+            System.out.println("EVERYONE DIED!");
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"EVERYONE DIED BRUHHHHHHHHHHHHHHHHHHH"));
+                    false,"EVERYONE DIED!"));
             return;
         }
         if (Math.random() <= 1.0 / 2) {
@@ -324,7 +326,7 @@ public class ExpeditionController extends ScreenController{
      */
     @Override
     protected String getFxmlFile() {
-        return "/fxml/expeditionScreen.fxml";
+        return "/fxml/ExpeditionScreen.fxml";
     }
     /**
      * @return the title that we display at the top of the screen

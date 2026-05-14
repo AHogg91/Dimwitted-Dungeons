@@ -27,6 +27,7 @@ public class ExpeditionChange {
     private final PartyService partyService;
 
     /**
+     * Constructor for expedition change
      * @param gameState, passed to most classes, holds static information that needs to be accessed from many points.
      * @param target, an ExpeditionTarget, defines whom the changes should apply to
      * @param perceptionChange, an integer that clarifies roundabout how much perception should change
@@ -50,6 +51,7 @@ public class ExpeditionChange {
         };
     }
     /**
+     * Gets the expedition target for whom we intend to apply changes to.
      * @return the expeditionTarget for whom we intend to apply changes to.
      */
     public ExpeditionTarget getTarget(){
@@ -57,6 +59,7 @@ public class ExpeditionChange {
     }
 
     /**
+     * Gets the chosen adventurer, depending on target, if target is PARTY, returns null.
      * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
      */
     public Adventurer getChosenAdventurer(){
@@ -64,12 +67,14 @@ public class ExpeditionChange {
     }
 
     /**
-     * @return double 'difficulty',
+     * Gets difficulty for an expedition
      * A small scaling factor per expedition completed, a division of party size by 3 -
      * (Starting party 3 = normal check, party of size 6 twice as hard for balancing, and a wee benefit to individuals),
      * as events typically give entire party stamina/perception,
      * This is then multiplied by the game difficulty.
      * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
+     * @return double 'difficulty',
+
      */
     //Want to add change so easy isn't overwhelmingly easy
     //Only thing making game extremely difficult is paying off adventurers
@@ -105,6 +110,7 @@ public class ExpeditionChange {
     }       //keeping unchanged cause some events dictate spending specific gold amounts
 
     /**
+     * Gets the string of an expedition change
      * @return a string of text, being the culmination of all changes made,
      * {@code changeTextCreator} is called if a change IS made to any stat,
      * if no changes at all occur, returns "You walk away feeling unchanged..."
@@ -127,6 +133,7 @@ public class ExpeditionChange {
     }
 
     /**
+     * Builds a string describing the stat gain or loss for an adventurer or whole party
      * @param change being the integer number we intend to change by,
      * @param goldCheck, gold should stay static when changing, if we make a deal for (1000 gold), you shouldn't be charged (1023)
      * @return The String of text, which clarifies who lost/gained a specific amount of some statistic (added in getChangeText()).

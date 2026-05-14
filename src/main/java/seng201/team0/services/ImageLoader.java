@@ -39,6 +39,12 @@ public class ImageLoader {
             expeditionTypeBackgrounds.put(type, bg);
         }
     }
+
+    /**
+     * Getter for the expedition type background images
+     * @param type Expedition type enum
+     * @return the background image mapped with the expedition type.
+     */
     public Background getExpediitonTypeBackground(ExpeditionType type){
         return expeditionTypeBackgrounds.get(type);
     }

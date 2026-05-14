@@ -27,16 +27,14 @@ public class ExpeditionService {
     }
 
     /**
-     * @return allExpeditions,
-     * for testing.
+     * @return allExpeditions, for testing.
      */
     public static ArrayList<ExpeditionSequence> getAllExpeditions() {
         return allExpeditions;
     }
 
     /**
-     * @return filtered arraylist,
-     * for testing.
+     * @return filtered arraylist, for testing.
      */
     public ArrayList<ExpeditionSequence> getFiltered() {
         return filtered;

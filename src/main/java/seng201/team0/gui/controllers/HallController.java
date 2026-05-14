@@ -16,13 +16,19 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 
+/**
+ * Controller for the hall screen
+ * Handles displaying current and total expeditions, gold amount, selecting expedition types,
+ * going to shop or manage characters and going on an expedition.
+ */
 public class HallController extends ScreenController {
+    /** Enum of the chosen expedition type */
     private ExpeditionType chosenExpeditionType = null;
+    /** A list of all expedition type enum values */
     private List<ExpeditionType> typeEnums = asList(ExpeditionType.class.getEnumConstants());
+    /** A list of buttons for choosing expedition type */
     private List<Button> buttonList;
-    public HallController(ScreenNavigator navigator, GameState gameState){
-        super(navigator, gameState);
-    }
+
     @FXML private Label expedition1Name;
     @FXML private Label expedition2Name;
     @FXML private Label expedition3Name;
@@ -38,6 +44,17 @@ public class HallController extends ScreenController {
     @FXML private Label totalExpeditions;
     @FXML private Label goldAmount;
     @FXML private Label explanationLabel;
+
+    /**
+     * Constructor for the hall controller
+     * @param navigator screen navigator passed through every controller
+     * @param gameState game state passed through every controller
+     */
+
+    public HallController(ScreenNavigator navigator, GameState gameState){
+        super(navigator, gameState);
+    }
+
 
     /**
      * Loads all nescessary values to start the page anew,
@@ -100,7 +117,7 @@ public class HallController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/hallMenu.fxml";
+        return "/fxml/HallMenu.fxml";
     }
 
     @Override

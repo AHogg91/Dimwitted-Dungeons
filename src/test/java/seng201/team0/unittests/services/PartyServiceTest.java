@@ -4,7 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.GameState;
-import seng201.team0.services.CounterService;
 import seng201.team0.services.PartyService;
 
 import java.util.ArrayList;

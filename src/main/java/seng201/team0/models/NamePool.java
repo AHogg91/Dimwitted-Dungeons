@@ -10,14 +10,14 @@ import java.util.List;
 public class NamePool {
 
     /** Array list for possible adventurer names */
-    private final ArrayList<String> names = new ArrayList<>();
+    private final List<String> names = new ArrayList<>();
 
     /** Constructs names by combining first and last name lists/
      * Shuffles list for uniqueness every game
      */
     public NamePool() {
         List<String> firstNames = List.of("Gael", "Roderika", "Rodrigo", "Sinn", "Theoden", "Gough", "Boggart", "Heimdall", "Sarene", "Jareth", "Albert", "Ledo", "Yoel", "Maeve", "Vin");
-        List<String> lastNames = List.of("Grubb", "The Wise", "The Great", "Ashe", "Izalith", "Wolfheart", "Blackwood", "Treebeard", "The Warden", "Kingslayer", "Pyke", "Bashere", "Astoria", "IronFist", "Ergen");
+        List<String> lastNames = List.of("Grubb", "The Wise", "The Great", "Ashe", "Izalith", "Wolf", "Black", "Black", "Warden", "King", "Pyke", "Bashere", "Astoria", "IronFist", "Ergen");
         for (String first : firstNames) {
             for (String last : lastNames) {
                 names.add(first + " " + last);
@@ -27,7 +27,8 @@ public class NamePool {
     }
 
     /**
-     * @return next name in list and removes it to avoid duplicates
+     * Gives the next name in the list and removes it from list
+     * @return String which is the next name in list and removes it to avoid duplicates
      */
     public String nextName() {
         return names.removeFirst();

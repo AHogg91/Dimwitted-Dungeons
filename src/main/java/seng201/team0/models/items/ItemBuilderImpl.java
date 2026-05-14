@@ -66,14 +66,14 @@ public class ItemBuilderImpl implements ItemBuilder{
 
     /** Constructs item that applied to whole party */
     @Override
-    public ItemBuilder withApplyWholeParty(Boolean applyWholeParty) {
+    public ItemBuilder withApplyWholeParty(boolean applyWholeParty) {
         this.applyWholeParty = applyWholeParty;
         return this;
     }
 
     /** Constructs item that is applied to an individual adventurer */
     @Override
-    public ItemBuilder withApplyToAdventurer(Boolean applyToAdventurer) {
+    public ItemBuilder withApplyToAdventurer(boolean applyToAdventurer) {
         this.applyToAdventurer = applyToAdventurer;
         return this;
     }

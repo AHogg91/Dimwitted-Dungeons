@@ -74,7 +74,7 @@ public class GuildHallController extends ScreenController {
      * Also gets lists of names, costs, descriptions, buy buttons for items.
      * Calls set adventurers and items and refresh ui.
      */
-    public void initialize() {
+    public void initialize() { // can not avoid duplicate code from shop and setup, required to use the list.of to set labels properly for both classes (even with helper class)
         nameLabels = List.of(advName0, advName1, advName2, advName3, advName4);
         stamLabels = List.of(advStam0, advStam1, advStam2, advStam3, advStam4);
         percLabels = List.of(advPerc0, advPerc1, advPerc2, advPerc3, advPerc4);
@@ -95,7 +95,7 @@ public class GuildHallController extends ScreenController {
      * Set adventurer stats labels.
      * Also set adventurer buy button action depending on if adventurer been bought or not.
      */
-    private void setAdventurers() {
+    private void setAdventurers() { // same here tried with helper class but IntelliJ still said duplicated code, just boilerplate
         availableAdventurers = guildHallService.getAvailableAdventurers();
         for (int i = 0; i < availableAdventurers.size(); i++) {
             Adventurer adventurer = availableAdventurers.get(i);
@@ -234,7 +234,7 @@ public class GuildHallController extends ScreenController {
     }
     @Override
     protected String getFxmlFile() {
-        return "/fxml/guildHall.fxml";
+        return "/fxml/GuildHall.fxml";
     }
 
     @Override

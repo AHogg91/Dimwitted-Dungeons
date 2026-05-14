@@ -15,6 +15,7 @@ import java.util.ArrayList;
 public class ExpeditionStorage {
     static ArrayList<ExpeditionSequence> allExpeditions; /**The static list of Sequences*/
     /**
+     * Getter for the static expedition sequences which is the list of every sequence loaded from json
      * @param gameState, needs to be passed down to Creator if Sequeunces aren't loaded, used to properly
      *                   construct all ExpeditionChecks/Changes
      * @return the static expeditionSequences, the list of every Sequence loaded from JSON

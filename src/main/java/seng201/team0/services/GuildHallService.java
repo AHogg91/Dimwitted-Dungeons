@@ -23,7 +23,7 @@ public class GuildHallService {
     /** Array list which contains available items */
     private List<Item> currentItems = new ArrayList<>();
     /** HashSet that contains adventurers purchased. Used HashSet for contains method as O(1) lookup */
-    private final Set<Integer> purchasedAdventurers = new HashSet<>();
+    private final Set<Integer> purchasedAdventurers = new HashSet<>();  // hash set can not contain primitives, so need Integer instead of int
     /** HashSet that contains items purchased. Used HashSet for contains method as O(1) lookup */
     private final Set<Integer> purchasedItems = new HashSet<>();
 
@@ -141,6 +141,7 @@ public class GuildHallService {
     }
 
     /**
+     * Getter for the list of available adventurers
      * @return availableAdventurers list.
      */
     public ArrayList<Adventurer> getAvailableAdventurers() {
@@ -148,6 +149,7 @@ public class GuildHallService {
     }
 
     /**
+     * Getter for the current item list
      * @return currentItems list.
      */
     public List<Item> getCurrentItems() {

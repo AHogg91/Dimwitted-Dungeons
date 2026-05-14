@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import seng201.team0.gui.MainWindow;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.GameState;
@@ -16,6 +15,14 @@ import seng201.team0.models.GameState;
 public class FinishController extends ScreenController {
     private boolean hasWon;
     private String finishMessage;
+
+    /**
+     * Constructor for the finish controller
+     * @param navigator Screen navigator passed through every controller
+     * @param gameState Current game state passed through every controller
+     * @param hasWon Boolean which is if the player won or not
+     * @param finishMessage String which is the finish message
+     */
     public FinishController(ScreenNavigator navigator, GameState gameState, boolean hasWon, String finishMessage){
         super(navigator, gameState);
         this.hasWon=hasWon;
@@ -46,6 +53,7 @@ public class FinishController extends ScreenController {
         expeditionsFinished.setText(gameState.getCompletedExpeditions()+"");
         expeditionsRemaining.setText(gameState.getExpeditionsAmount()-gameState.getCompletedExpeditions()+"");
         goldAmount.setText(gameState.getGold()+"");
+        pointTotal.setText(gameState.getCompletedExpeditions() + gameState.getExpeditionsAmount() + gameState.getGold() +"");
     }
 
     /**
@@ -62,7 +70,7 @@ public class FinishController extends ScreenController {
      */
     @Override
     protected String getFxmlFile() {
-        return "/fxml/finishScreen.fxml";
+        return "/fxml/FinishScreen.fxml";
     }
     /**
      * @return the title that we display at the top of the screen

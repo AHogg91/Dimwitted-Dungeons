@@ -267,7 +267,7 @@
          <children>
             <HBox prefHeight="0.0" prefWidth="200.0">
                <children>
-                  <Label text="Item Name:" />
+                  <Label text="Item:" />
                   <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                   <Label fx:id="chosenItemName">
                      <HBox.margin>
@@ -363,7 +363,7 @@
       </VBox>
       <Label fx:id="status" alignment="TOP_RIGHT" contentDisplay="CENTER" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
          <GridPane.margin>
-            <Insets top="13.0" />
+            <Insets />
          </GridPane.margin>
       </Label>
    </children>

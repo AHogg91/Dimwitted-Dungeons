@@ -58,7 +58,7 @@ public class RandomEventController extends ScreenController {
      */
     @Override
     protected String getFxmlFile() {
-        return "/fxml/randomEvent.fxml";
+        return "/fxml/RandomEvent.fxml";
     }
 
     /**

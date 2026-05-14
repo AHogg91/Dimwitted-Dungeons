@@ -22,7 +22,6 @@ public class ExpeditionOption {
      * @param currentCheck, the ExpeditionCheck, which has it's own set of parameters to determine bar of check
      * @param successChange, the ExpeditionChange, with parameters defined to change if the check is passed
      * @param failureChange, the ExpeditionChange, with parameters defined to change if the check is failed
-     *                       when first run, iterates through text to correct and input party member names.
      */
     public ExpeditionOption(String optionDescription, String successMessage, String failureMessage,
                             ExpeditionCheck currentCheck, ExpeditionChange successChange, ExpeditionChange failureChange){
@@ -56,32 +55,15 @@ public class ExpeditionOption {
         }
     }
 
-    /**
-     * @return successMessage
-     * the string displayed when option is passed
-     */
     public String getSuccessMessage(){
         return successMessage;}
 
-    /**
-     * @return failureMessage
-     * the string displayed when option is failed
-     */
     public String getFailureMessage(){
         return failureMessage;}
 
-    /**
-     * @return optionDescription
-     * the narrative text that gives insight into how hard check may be
-     * a literal description of the choice
-     */
     public String getName() {
         return this.optionDescription;}
 
-    /**
-     * @return the string that is to be displayed, a culmination of success/failureMessage, and
-     * the string of changes applied to party/individual.
-     */
     public String getCompletionMessage(){
         return this.completionMessage;}
 

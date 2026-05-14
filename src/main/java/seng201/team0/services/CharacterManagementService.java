@@ -118,6 +118,7 @@ public class CharacterManagementService {
     }
 
     /**
+     * Checks if active party is empty
      * @return true if active party empty
      */
     public boolean isActivePartyEmpty() {
