@@ -8,8 +8,10 @@ import java.util.List;
  * with one Expedition in the sequence being displayed at a time.
  */
 public class ExpeditionSequence {
-    private ExpeditionType expeditionType; /** Clarifies which expeditionType this sequence belongs to */
-    private List<Expedition> expeditions; /** A list of expeditions, garnered from the JSON file, so they aren't random*/
+    /** Clarifies which expeditionType this sequence belongs to */
+    private final ExpeditionType expeditionType;
+    /** A list of expeditions, garnered from the JSON file, so they aren't random*/
+    private final List<Expedition> expeditions;
     public ExpeditionSequence(ExpeditionType type, List<Expedition> expeditions){
         this.expeditionType=type;
         this.expeditions=expeditions;

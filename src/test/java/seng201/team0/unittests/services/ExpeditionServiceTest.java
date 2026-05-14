@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ExpeditionServiceTest {
     ExpeditionService expeditionServiceTest;
     GameState gameStateTester;
-    ArrayList<ExpeditionSequence> allExpeditions;
+    List<ExpeditionSequence> allExpeditions;
 
     @BeforeEach
     void setup() {
