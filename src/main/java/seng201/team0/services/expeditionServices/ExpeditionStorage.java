@@ -1,7 +1,6 @@
 package seng201.team0.services.expeditionServices;
 
 import seng201.team0.models.GameState;
-import seng201.team0.models.expeditionModels.Expedition;
 import seng201.team0.models.expeditionModels.ExpeditionSequence;
 
 import java.util.ArrayList;

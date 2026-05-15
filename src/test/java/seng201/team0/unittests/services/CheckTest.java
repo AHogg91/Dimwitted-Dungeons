@@ -29,7 +29,7 @@ public class CheckTest {
                 new Adventurer("Blank",0,0,0,0)); //Added blank, cause scaling is set that party of 3 implies no change
         for (Adventurer a : adventurerList){
             gameStateTester.addToParty(a);}
-        testPartyService = new PartyService(gameStateTester.getActiveParty());
+        testPartyService = new PartyService(gameStateTester);
 
         testPartyExpeditionCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PARTY, 50,50,1000);
         testPerceptiveIndividualCheck = new ExpeditionCheck(this.gameStateTester, ExpeditionTarget.PERCEPTIVE,25,0,10);

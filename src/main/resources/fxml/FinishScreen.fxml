@@ -64,10 +64,10 @@
       </GridPane>
       <Label fx:id="guildNameLabel" layoutX="242.0" layoutY="118.0" text="&quot;Guild Name&quot;'s Fame:" />
       <Button fx:id="closeButton" layoutX="264.0" layoutY="286.0" mnemonicParsing="false" onAction="#onCloseButtonClicked" text="Quit" />
-      <HBox layoutX="100.0" layoutY="84.0" prefHeight="18.0" prefWidth="398.0">
+      <HBox layoutX="99.0" layoutY="77.0" prefHeight="34.0" prefWidth="398.0">
          <children>
             <Pane prefHeight="200.0" prefWidth="200.0" />
-            <Label fx:id="finishLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="18.0" prefWidth="527.0" text="finish message " textAlignment="CENTER" />
+            <Label fx:id="finishLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="34.0" prefWidth="388.0" text="finish message " textAlignment="CENTER" wrapText="true" />
             <Pane prefHeight="200.0" prefWidth="200.0" />
          </children>
       </HBox>

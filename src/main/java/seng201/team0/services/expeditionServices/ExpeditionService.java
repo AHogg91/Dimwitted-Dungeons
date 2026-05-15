@@ -20,10 +20,8 @@ public class ExpeditionService {
     /**The list of ExpeditionSequences with the given TYPE we want */
     private List<ExpeditionSequence> filtered;
     /**
-     * Sequences haven't been loaded, creates them from the JSON, which requires the same instance of
-     * GameState we run on to load to our expeditionChecks/Changes.
-     * @param gameState
-     *
+     * Gets all expeditions from storage, sets.
+     * @param gameState passed, as if first instance, gameState is needed to create ExpeditionSequences
      */
     public ExpeditionService(GameState gameState){
         ExpeditionStorage expeditionStorage = new ExpeditionStorage();

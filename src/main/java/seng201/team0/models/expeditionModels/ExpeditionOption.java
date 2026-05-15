@@ -74,15 +74,24 @@ public class ExpeditionOption {
         return this.passedAttempt;}
 
     /**
-     *This is just another graphical method, in our expeditionsJson, when referring to a character we must use:
-     * *EXPEDITION_TARGET*, as JSON lacks the capability to store functions/methods.
-     * This method is just about iterating through and replacing any instance with the correct Adventurer (if at all).
+     * Sets the chosenCharacter for each check/change,
+     * defined here, as otherwise each run at seperate times, for differing reasons.
+     */
+    private void assertAllCharacters(){
+        successChange.assertChosenAdventurer();
+        failureChange.assertChosenAdventurer();
+        currentCheck.assertChosenAdventurer();
+    }
+
+    /**
+     * Asserts all characters, so no dead/retired characters will be posthumously stringed.
+     * In our JSON, we store names via a designated type, here, we iterate through and replace them with the correct instance
      * EG: *STRONGEST* will be replaced with the Adventurer with highestStamina.
      * NOTE, currentCheck is the check we use, and while it may be an individual check, the changes applied may affect the entire party.
      * So in this case we need to apply the correct text, even if failureChange/successChange aren't of that target type.
      */
     public void iterateTargetText(){
-        currentCheck.assertChosenAdventurer();
+        assertAllCharacters();
         if (currentCheck.getChosenAdventurer()!= null) {
             this.optionDescription=optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
             this.failureMessage=failureMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());

@@ -23,7 +23,7 @@ public class PartyServiceTest {
         gameStateTester.addToParty(AidanAdventurer);
         adventurerList.add(JonoAdventurer);
         adventurerList.add(AidanAdventurer);
-        partyServiceTester = new PartyService(gameStateTester.getActiveParty());
+        partyServiceTester = new PartyService(gameStateTester);
     }
     @Test
     void testTotalStamina() { //I don't know if iterating through this list defeats the point or what

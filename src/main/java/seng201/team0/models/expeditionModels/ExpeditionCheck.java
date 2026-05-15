@@ -37,8 +37,8 @@ public class ExpeditionCheck {
         this.goldThreshold=goldThreshold;
 
         this.target = target;
-        this.partyService=new PartyService(gameState.getActiveParty());
-        assertChosenAdventurer();
+        this.partyService=new PartyService(gameState);
+        assertChosenAdventurer(); //Note, added here so we can test.
 
     }
 
@@ -62,11 +62,13 @@ public class ExpeditionCheck {
         };
     }
     /**
-     * Getter for the chosen adventurer
+     * Need to call assertChosenAdventurer, as there are many instances where the 'best-suited'
+     * character changes before we can call the method.
      * @return the chosenAdventurer, depending on target, if target is PARTY, returns null.
      */
     public Adventurer getChosenAdventurer(){
-        return this.chosenAdventurer;
+        assertChosenAdventurer();
+        return chosenAdventurer;
     }
 
     /**

@@ -43,8 +43,8 @@ public class ExpeditionChange {
         this.staminaChange=staminaChange;
         this.goldChange=goldChange;
 
-        this.partyService=new PartyService(gameState.getActiveParty());
-        assertChosenAdventurer();
+        this.partyService=new PartyService(gameState);
+        assertChosenAdventurer(); //Note, added here so we can test.
     }
     /**
      * Gets the expedition target for whom we intend to apply changes to.
@@ -66,8 +66,7 @@ public class ExpeditionChange {
      * Gets difficulty for an expedition
      * A small scaling factor per expedition completed, a division of party size by 3 -
      * (Starting party 3 = normal check, party of size 6 twice as hard for balancing, and a wee benefit to individuals),
-     * as events typically give entire party stamina/perception,
-     * This is then multiplied by the game difficulty.
+     * as events typically give entire party stamina/perception.
      * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.
      * @return double 'difficulty',
 
@@ -99,14 +98,14 @@ public class ExpeditionChange {
      * EG: Spend 1000 Gold, you shouldn't be charged 1014.
      */
     public void makeChange(){
-        assertChosenAdventurer();
+        assertChosenAdventurer(); //asserts, as characters can die within a sequence
         double difficulty = getDifficulty();
         if (this.target == ExpeditionTarget.PARTY){
-            partyService.changePartyStamina((int)(Math.ceil(this.staminaChange*difficulty)));
-            partyService.changePartyPerception((int)(Math.ceil(this.perceptionChange*difficulty)));
+            partyService.changePartyStamina((int)(Math.round(this.staminaChange*difficulty)));
+            partyService.changePartyPerception((int)(Math.round(this.perceptionChange*difficulty)));
         } else {
-            chosenAdventurer.changeStamina((int)(Math.ceil(this.staminaChange*difficulty)));
-            chosenAdventurer.changePerception((int)(Math.ceil(this.perceptionChange*difficulty)));
+            chosenAdventurer.changeStamina((int)(Math.round(this.staminaChange*difficulty)));
+            chosenAdventurer.changePerception((int)(Math.round(this.perceptionChange*difficulty)));
         }
         if (this.goldChange >= 0){
             gameState.addGold((int)(Math.ceil(this.goldChange*difficulty)));
@@ -155,8 +154,8 @@ public class ExpeditionChange {
         } else {
             newChange = change;
         }
-        if (newChange > 0) { text += targetTitle + " gained " +(int)Math.ceil(newChange); }
-        else if (newChange < 0) { text += targetTitle+" lost " + abs((int)Math.ceil(newChange));}
+        if (newChange > 0) { text += targetTitle + " gained " +(int)Math.round(newChange); }
+        else if (newChange < 0) { text += targetTitle+" lost " + abs((int)Math.round(newChange));}
         return text;
     }
 }

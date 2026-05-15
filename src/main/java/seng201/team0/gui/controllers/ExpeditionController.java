@@ -37,6 +37,8 @@ public class ExpeditionController extends ScreenController{
     private List<ExpeditionOption> options;
     /** The type of expedition */
     private final ExpeditionType expeditionType;
+    /** Party Service needed to make changes to party */
+    private PartyService partyService;
 
     /** Option the player has highlighted but not yet confirmed. null if not selected any */
     private ExpeditionOption chosenOption = null;
@@ -48,6 +50,7 @@ public class ExpeditionController extends ScreenController{
     private Boolean passedExpeditionOption;
     /** List of labels to display adventurers */
     private List<Label> nameLabels, stamLabels, percLabels;
+
 
     /**
      * Creates an ExpeditionController (The controller for all functionality on the page)
@@ -65,6 +68,7 @@ public class ExpeditionController extends ScreenController{
         this.expeditionSequence = expeditionService.getSequenceFromType(expeditionType);
         this.currentExpedition = expeditionSequence.getExpeditions().get(expeditionNo); //using it here as an idea
         this.options = currentExpedition.getExpeditionOptions();
+        this.partyService = new PartyService(gameState);
     }
 
     @FXML private Label expeditionsFinished;
@@ -164,17 +168,6 @@ public class ExpeditionController extends ScreenController{
 
     }
 
-    /**
-     * Uses {@link PartyService} to iterate through all dead (stamina <= 0) members in active party,
-     * and remove them. Defined here as PartyService is merely a bunch of getter/setter methods,
-     * does not have access to GameState.
-     */
-    private void removeDeadAdventurers() {
-        PartyService partyService = new PartyService(gameState.getActiveParty());
-        for (Adventurer adventurer : partyService.getDeadMembers()) {
-            gameState.removeFromParty(adventurer);
-        }
-    }
 
      //Each button is static, each method a tag for each button's onAction,
      //NOTE, option4/option5 may not be used 100% of the time, are disabled in expeditionUpdate
@@ -241,7 +234,7 @@ public class ExpeditionController extends ScreenController{
             } else { //confirmed option, run
                 this.chosenOption.attemptOption(); //Still need to update page
                 this.passedExpeditionOption = chosenOption.getPassedAttempt();
-                removeDeadAdventurers();
+                this.partyService.removeDeadAdventurers();
                 updatePage();
                 lockButtons();
 
@@ -299,8 +292,7 @@ public class ExpeditionController extends ScreenController{
                     true,"YOU WON!"));
             return;
         }
-        gameState.addGold(50); //Dunno if adding this is a good idea, but got told to.
-        PartyService partyService = new PartyService(gameState.getActiveParty());
+        gameState.addGold(50);
         try {
             gameState.spendGold(partyService.partyTotalPay());
         } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
@@ -309,7 +301,7 @@ public class ExpeditionController extends ScreenController{
             return;
         }
         partyService.changePartyStamina(-5); //static stamina loss
-        removeDeadAdventurers();
+        partyService.removeDeadAdventurers();
         if (gameState.getActiveParty().isEmpty()){
             navigator.launchScreen(new FinishController(navigator,gameState,
                     false,"The party collapses in exhaustion, no stamina to make it back home..."));

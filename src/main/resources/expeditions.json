@@ -25,7 +25,7 @@
             "text": "Throw the troll some Gold (50)",
             "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
             "failure": "'Not a lot there bro, He spits in everybody's face and walks off'",
-            "check": { "target": "PARTY", "stamina": 35, "perception": 30, "gold": 100 },
+            "check": { "target": "PARTY", "stamina": 35, "perception": 30, "gold": 200 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": -50 },
             "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -50 }
           },
@@ -35,7 +35,7 @@
             "failure": "'WHAT?!' the troll lunges at random member",
             "check": { "target": "PARTY", "stamina": 80, "perception": 40, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 4, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -1, "perception": -10, "gold": -10 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -20, "gold": -20 }
           }
         ]
       },
@@ -44,17 +44,17 @@
         "options": [
           {
             "text": "Ruffle through the backpack",
-            "success": "You find 150 gold and some useful supplies.",
+            "success": "You find 250 gold and some useful supplies.",
             "failure": "The bag is filled with nails, tough luck.",
             "check": { "target": "PARTY", "stamina": 30, "perception": 70, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 150 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 250 },
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Call out to see if anyone is nearby",
             "success": "A friendly traveler emerges and tells you about the local area.",
-            "failure": "A knife is thrown at *RANDOM* from the darkness, before you book it",
-            "check": { "target": "PARTY", "stamina": 10, "perception": 50, "gold": 0 },
+            "failure": "A knife is thrown from the darkness, before you book it",
+            "check": { "target": "PARTY", "stamina": 20, "perception": 50, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 7, "gold": 0 },
             "failChange": { "target": "RANDOM", "stamina": -7, "perception": -3, "gold": 0 }
           },
@@ -64,15 +64,15 @@
             "failure": "An Ogre steps out from the darkness, and with one kick, sends the party flying",
             "check": { "target": "PARTY", "stamina": 70, "perception": 70, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 250 },
-            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": -50 }
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": -50 }
           },
           {
             "text": "Ignore it and move on",
             "success": "You avoid potential danger and stay safe.",
             "failure": "You miss an easy opportunity for resources, coward. The party gets hit with a tree-branch",
-            "check": { "target": "PARTY", "stamina": 0, "perception": 10, "gold": 0 },
+            "check": { "target": "PARTY", "stamina": 0, "perception": 20, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           }
         ]
       },
@@ -84,24 +84,24 @@
             "success": "A deer dashes away from a full-looking knapsack",
             "failure": "A wild boar charges at *STRONGEST*!",
             "check": { "target": "PARTY", "stamina": 40, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 120 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 220 },
             "failChange": { "target": "PARTY", "stamina": -5, "perception": -2, "gold": 0 }
           },
           {
             "text": "Stay on your toes, move on",
             "success": "You safely move on.",
             "failure": "Coward. You trip over roots and your supplies get covered in mud.",
-            "check": { "target": "PARTY", "stamina": 10, "perception": 30, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": -20 }
+            "check": { "target": "PARTY", "stamina": 20, "perception": 30, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -20 }
           },
           {
             "text": "Set a trap",
             "success": "We're having hare for dinner!",
             "failure": "After all that time of setting up the trap, you catch nothing, it gets dark.",
             "check": { "target": "PARTY", "stamina": 20, "perception": 60, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 5, "perception": 1, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 2, "gold": 0 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -118,14 +118,14 @@
             "success": "The squirrel nods. 'At ease.' It tosses you a stash of nuts… and some gold?? Before leaving, it gestures vaguely down the path ahead.",
             "failure": "The squirrel chitters angrily and pelts you with acorns. As it leaves, it makes a series of aggressive squeaks toward the forest ahead… probably nothing.",
             "check": { "target": "PARTY", "stamina": 55, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 110 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 220 },
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Try to catch the squirrel",
             "success": "You grab it! It immediately escapes, but drops something shiny. It chitters loudly before vanishing into the trees… almost like it's warning something.",
             "failure": "It dodges effortlessly and you slam into a tree. The squirrel watches briefly, then loudly chatters toward the forest before disappearing.",
-            "check": { "target": "STRONGEST", "stamina": 30, "perception": 10, "gold": 0 },
+            "check": { "target": "STRONGEST", "stamina": 30, "perception": 20, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 95 },
             "failChange": { "target": "STRONGEST", "stamina": -3, "perception": -3, "gold": 0 }
           },
@@ -134,7 +134,7 @@
             "success": "'A fair trade,' it squeaks, leading you briefly toward the path before darting off. You feel… slightly endorsed.",
             "failure": "It sniffs, looks offended, and throws your offering back. It then aggressively squeaks toward the forest ahead before leaving.",
             "check": { "target": "PARTY", "stamina": 70, "perception": 0, "gold": 25 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 100 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 200 },
             "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -25 }
           }
         ]
@@ -148,14 +148,14 @@
             "failure": "The tree does not appreciate your tone and drops a branch on you. Somewhere in the distance: faint, smug chittering.",
             "check": { "target": "PARTY", "stamina": 50, "perception": 60, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 3, "perception": 2, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": 0 }
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": 0 }
           },
           {
             "text": "Try climb over it quickly",
             "success": "You scramble over before it reacts and find some supplies on the other side. The forest noises quiet as you move on.",
             "failure": "Halfway over, it shakes violently. You fall. Hard. The chittering gets louder. This feels targeted.",
             "check": { "target": "PARTY", "stamina": 55, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 120 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 220 },
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
@@ -163,8 +163,8 @@
             "success": "With a mighty shove, it topples. You find some nuts and gold underneath. The forest goes very quiet… maybe too quiet.",
             "failure": "It pushes back. Harder. *STRONGEST* loses that exchange. The distant chittering sounds almost… amused.",
             "check": { "target": "STRONGEST", "stamina": 30, "perception": 0, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 105 },
-            "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 205 },
+            "failChange": { "target": "STRONGEST", "stamina": -5, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -182,7 +182,7 @@
             "success": "You feel invigorated! Also slightly sparkly.",
             "failure": "You spin uncontrollably and fall over. Hard.",
             "check": { "target": "PARTY", "stamina": 55, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 5, "perception": 1, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 2, "gold": 0 },
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
@@ -191,14 +191,14 @@
             "failure": "You trip on a root anyway. The forest disapproves.",
             "check": { "target": "PARTY", "stamina": 40, "perception": 50, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           },
           {
             "text": "Take a small sample of the mushrooms",
             "success": "It pulses safely in your hand.",
             "failure": "It reacts violently and shocks you.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 30 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 30 },
             "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           }
         ]
@@ -219,8 +219,8 @@
             "success": "You pass safely and find a small stash.",
             "failure": "You panic halfway and gasp. Bad move.",
             "check": { "target": "PARTY", "stamina": 55, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 90 },
-            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 90 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Light a torch and burn a path through the spores",
@@ -235,16 +235,16 @@
             "success": "You carefully avoid most spores and stay stable.",
             "failure": "The cloth traps spores and you cough anyway.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 30 },
-            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 30 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Turn back and mark the area",
             "success": "You safely avoid the hazard and note the location.",
             "failure": "You get slightly disoriented while retreating.",
             "check": { "target": "PARTY", "stamina": 40, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 20 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 20 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -267,18 +267,18 @@
           {
             "text": "Inspect the water carefully",
             "success": "You notice coins at the bottom.",
-            "failure": "*RANDOM* slips and falls in. Lmao",
-            "check": { "target": "PARTY", "stamina": 45, "perception": 100, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 20 },
-            "failChange": { "target": "RANDOM", "stamina": -3, "perception": -1, "gold": 0 }
+            "failure": "Someone slips and falls in. Lmao",
+            "check": { "target": "PARTY", "stamina": 45, "perception": 200, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 20 },
+            "failChange": { "target": "RANDOM", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Throw a pebble into the water to test it",
             "success": "Glimmers of gold headway to... FREE MONEY!!!",
             "failure": "Nothing happens, the party waits... Nothing happens.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 55, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 1, "gold": 30 },
-            "failChange": { "target": "PARTY", "stamina": -1, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 30 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           }
         ]
       },
@@ -290,16 +290,16 @@
             "success": "*PERCEPTIVE* casually finds a chest, smirking.",
             "failure": "A fish slaps *PERCEPTIVE*",
             "check": { "target": "PERCEPTIVE", "stamina": 2, "perception": 30, "gold": 0 },
-            "successChange": { "target": "PERCEPTIVE", "stamina": 1, "perception": 1, "gold": 90 },
+            "successChange": { "target": "PERCEPTIVE", "stamina": 2, "perception": 2, "gold": 90 },
             "failChange": { "target": "PERCEPTIVE", "stamina": -2, "perception": -2, "gold": 0 }
           },
           {
             "text": "Leave immediately",
             "success": "You avoid danger.",
-            "failure": "*RANDOM* trips while leaving. Classic.",
+            "failure": "Someone trips while leaving. Classic.",
             "check": { "target": "PARTY", "stamina": 40, "perception": 90, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
-            "failChange": { "target": "RANDOM", "stamina": -2, "perception": -1, "gold": 0 }
+            "failChange": { "target": "RANDOM", "stamina": -2, "perception": -2, "gold": 0 }
           },
           {
             "text": "Probe the water with a stick before moving",
@@ -307,23 +307,23 @@
             "failure": "Something snaps the stick from your hand.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 50, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 2, "gold": 60 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -1, "gold": 0 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           },
           {
             "text": "Circle the pond searching for tracks",
             "success": "You find signs of buried loot.",
             "failure": "You disturb something unpleasant in the mud.",
             "check": { "target": "PARTY", "stamina": 50, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 80 },
-            "failChange": { "target": "PARTY", "stamina": -3, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 80 },
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -2, "gold": 0 }
           },
           {
             "text": "Call out to see if anything responds",
             "success": "Only echoes... a warm breeze lingers in the air, you feel a tad of an inexplicable feeling",
             "failure": "Something splashes nearby, startling you.",
             "check": { "target": "PARTY", "stamina": 45, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 20 },
-            "failChange": { "target": "PARTY", "stamina": 0, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 20 },
+            "failChange": { "target": "PARTY", "stamina": 0, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -350,14 +350,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 2,
                 "gold": 35
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -368,7 +368,7 @@
               "check": {
                 "target": "PERCEPTIVE",
                 "stamina": 8,
-                "perception": 18,
+                "perception": 28,
                 "gold": 0
               },
               "successChange": {
@@ -379,7 +379,7 @@
               },
               "failChange": {
                 "target": "PERCEPTIVE",
-                "stamina": -1,
+                "stamina": -2,
                 "perception": -2,
                 "gold": 0
               }
@@ -396,7 +396,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 55
               },
@@ -420,19 +420,19 @@
                 "target": "PARTY",
                 "stamina": 20,
                 "perception": 20,
-                "gold": 15
+                "gold": 25
               },
               "successChange": {
                 "target": "PARTY",
                 "stamina": 0,
-                "perception": 1,
-                "gold": 10
+                "perception": 2,
+                "gold": 20
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
-                "gold": -10
+                "stamina": -2,
+                "perception": -2,
+                "gold": -20
               }
             },
             {
@@ -464,7 +464,7 @@
               "failure": "You stare too long and the deer simply walks off, leaving you with wet boots and no clue.",
               "check": {
                 "target": "PARTY",
-                "stamina": 15,
+                "stamina": 25,
                 "perception": 30,
                 "gold": 0
               },
@@ -476,8 +476,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -506,12 +506,12 @@
                 "target": "PARTY",
                 "stamina": 2,
                 "perception": 0,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -3,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -550,7 +550,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 40
               },
@@ -584,14 +584,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 2,
                 "gold": 25
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -609,7 +609,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 2,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -630,7 +630,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 60
               },
@@ -665,7 +665,7 @@
               "failChange": {
                 "target": "PARTY",
                 "stamina": -3,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -681,7 +681,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 0
               },
@@ -698,7 +698,7 @@
               "failure": "The dripping water masks the sound and you end up studying empty rock for too long.",
               "check": {
                 "target": "PARTY",
-                "stamina": 15,
+                "stamina": 25,
                 "perception": 40,
                 "gold": 0
               },
@@ -710,8 +710,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -737,8 +737,8 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
-                "perception": 1,
+                "stamina": 2,
+                "perception": 2,
                 "gold": 20
               },
               "failChange": {
@@ -824,7 +824,7 @@
               "failChange": {
                 "target": "PARTY",
                 "stamina": -3,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -840,7 +840,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 0
               },
@@ -858,13 +858,13 @@
               "check": {
                 "target": "PARTY",
                 "stamina": 0,
-                "perception": 15,
+                "perception": 25,
                 "gold": 50
               },
               "successChange": {
                 "target": "PARTY",
                 "stamina": 0,
-                "perception": 1,
+                "perception": 2,
                 "gold": -25
               },
               "failChange": {
@@ -897,8 +897,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -937,7 +937,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 45
               },
@@ -971,14 +971,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
-                "perception": 1,
+                "stamina": 2,
+                "perception": 2,
                 "gold": 0
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -996,7 +996,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 0,
-                "gold": 10
+                "gold": 20
               },
               "failChange": {
                 "target": "STRONGEST",
@@ -1023,8 +1023,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -1051,14 +1051,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 2,
                 "gold": 40
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1125,14 +1125,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -3,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1148,7 +1148,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 0
               },
@@ -1165,7 +1165,7 @@
               "failure": "The symbols blur and the pool offers nothing but a cold reflection of your mistake.",
               "check": {
                 "target": "PARTY",
-                "stamina": 15,
+                "stamina": 25,
                 "perception": 45,
                 "gold": 0
               },
@@ -1177,8 +1177,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -1205,14 +1205,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 2,
                 "gold": 30
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1230,7 +1230,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 2,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -1292,7 +1292,7 @@
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1310,7 +1310,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 3,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -1331,7 +1331,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 60
               },
@@ -1359,14 +1359,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
-                "perception": 1,
+                "stamina": 2,
+                "perception": 2,
                 "gold": 25
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1382,7 +1382,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 0
               },
@@ -1399,7 +1399,7 @@
               "failure": "The reflections are intentionally misleading and the hall steals your confidence instead of your time.",
               "check": {
                 "target": "PARTY",
-                "stamina": 15,
+                "stamina": 25,
                 "perception": 45,
                 "gold": 0
               },
@@ -1411,8 +1411,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -1445,8 +1445,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1525,8 +1525,8 @@
               },
               "failChange": {
                 "target": "PARTY",
-                "stamina": -1,
-                "perception": -1,
+                "stamina": -2,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1544,7 +1544,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 3,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -1565,7 +1565,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 20
               },
@@ -1593,14 +1593,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
-                "perception": 1,
+                "stamina": 2,
+                "perception": 2,
                 "gold": 30
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -2,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1633,7 +1633,7 @@
               "failure": "The upper shelves conceal the structure too well and your map ends up useless.",
               "check": {
                 "target": "PARTY",
-                "stamina": 10,
+                "stamina": 20,
                 "perception": 40,
                 "gold": 0
               },
@@ -1646,7 +1646,7 @@
               "failChange": {
                 "target": "PARTY",
                 "stamina": 0,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -1667,15 +1667,15 @@
               "failure": "No one answers, and the lamp flickers once in what feels suspiciously like mockery.",
               "check": {
                 "target": "PARTY",
-                "stamina": 15,
+                "stamina": 25,
                 "perception": 35,
                 "gold": 30
               },
               "successChange": {
                 "target": "PARTY",
                 "stamina": 0,
-                "perception": 1,
-                "gold": -15
+                "perception": 2,
+                "gold": -25
               },
               "failChange": {
                 "target": "PARTY",
@@ -1698,7 +1698,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 3,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -1759,7 +1759,7 @@
               "failChange": {
                 "target": "PARTY",
                 "stamina": -4,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1775,7 +1775,7 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
+                "stamina": 2,
                 "perception": 0,
                 "gold": 0
               },
@@ -1798,14 +1798,14 @@
               },
               "successChange": {
                 "target": "PARTY",
-                "stamina": 1,
-                "perception": 1,
+                "stamina": 2,
+                "perception": 2,
                 "gold": 45
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -3,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             }
@@ -1827,13 +1827,13 @@
               "successChange": {
                 "target": "PARTY",
                 "stamina": 2,
-                "perception": 1,
+                "perception": 2,
                 "gold": 25
               },
               "failChange": {
                 "target": "PARTY",
                 "stamina": -4,
-                "perception": -1,
+                "perception": -2,
                 "gold": 0
               }
             },
@@ -1851,7 +1851,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 2,
-                "gold": 15
+                "gold": 25
               },
               "failChange": {
                 "target": "PERCEPTIVE",
@@ -1905,14 +1905,14 @@
             },
             "successChange": {
               "target": "PARTY",
-              "stamina": 1,
-              "perception": 1,
+              "stamina": 2,
+              "perception": 2,
               "gold": 20
             },
             "failChange": {
               "target": "PARTY",
               "stamina": -3,
-              "perception": -1,
+              "perception": -2,
               "gold": 0
             }
           },
@@ -1977,15 +1977,15 @@
             "success": "You avoid every loose stone and slip past unnoticed. The troll continues snoring while you recover useful supplies.",
             "failure": "A loose rock tumbles into the troll's face. It wakes furious and swings wildly through the tunnel.",
             "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 25, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 2, "gold": 90 },
-            "failChange": { "target": "PARTY", "stamina": -4, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 90 },
+            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": 0 }
           },
           {
             "text": "Challenge the troll to an arm wrestle with *STRONGEST*",
             "success": "Against all reason, *STRONGEST* wins. The troll respects strength and hands over part of its hoard.",
             "failure": "The troll slams *STRONGEST* into the stone floor hard enough to leave a crater.",
             "check": { "target": "STRONGEST", "stamina": 28, "perception": 0, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 140 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 240 },
             "failChange": { "target": "STRONGEST", "stamina": -6, "perception": 0, "gold": 0 }
           },
           {
@@ -1993,8 +1993,8 @@
             "success": "The troll happily accepts and points you toward a hidden tunnel filled with old treasure.",
             "failure": "'These things smell like shite mate, wag off' he punches *RANDOM*",
             "check": { "target": "PARTY", "stamina": 20, "perception": 20, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 70 },
-            "failChange": { "target": "RANDOM", "stamina": -5, "perception": -1, "gold": 0 }
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 70 },
+            "failChange": { "target": "RANDOM", "stamina": -5, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -2020,8 +2020,8 @@
             "success": "The knight salutes *STRONGEST* and vanishes, leaving behind enchanted coins.",
             "failure": "The duel becomes very real very quickly.",
             "check": { "target": "STRONGEST", "stamina": 35, "perception": 0, "gold": 0 },
-            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 1, "gold": 180 },
-            "failChange": { "target": "STRONGEST", "stamina": -7, "perception": -1, "gold": 0 }
+            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 2, "gold": 280 },
+            "failChange": { "target": "STRONGEST", "stamina": -7, "perception": -2, "gold": 0 }
           },
           {
             "text": "Attempt to mimic the ghosts",
@@ -2047,7 +2047,7 @@
             "success": "The crystals resonate peacefully. You glimpse forgotten magical knowledge.",
             "failure": "The visions overwhelm *PERCEPTIVE*, causing painful magical backlash.",
             "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 38, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 100 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 200 },
             "failChange": { "target": "PERCEPTIVE", "stamina": -3, "perception": -5, "gold": 0 }
           },
           {
@@ -2055,7 +2055,7 @@
             "success": "Crystals explode everywhere, revealing rare gems beneath.",
             "failure": "The cave retaliates. Razor-sharp shards erupt from the floor, stabbing *STRONGEST* every-which way.",
             "check": { "target": "STRONGEST", "stamina": 40, "perception": 0, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": -1, "perception": 0, "gold": 220 },
+            "successChange": { "target": "PARTY", "stamina": -2, "perception": 0, "gold": 220 },
             "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -2, "gold": 0 }
           },
           {
@@ -2063,7 +2063,7 @@
             "success": "You avoid triggering the cave's defenses and collect valuable fragments.",
             "failure": "The cave starts screaming. Somehow.",
             "check": { "target": "PARTY", "stamina": 55, "perception": 70, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 3, "gold": 170 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 3, "gold": 270 },
             "failChange": { "target": "PARTY", "stamina": -5, "perception": -3, "gold": 0 }
           }
         ]
@@ -2082,7 +2082,7 @@
             "success": "The guardians return to dormancy and hidden treasure compartments open.",
             "failure": "You accidentally activate every guardian at once.",
             "check": { "target": "PERCEPTIVE", "stamina": 0, "perception": 35, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 4, "gold": 180 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 4, "gold": 280 },
             "failChange": { "target": "PARTY", "stamina": -6, "perception": -3, "gold": 0 }
           },
           {
@@ -2090,16 +2090,16 @@
             "success": "The idol cracks open, revealing ancient relics and treasure.",
             "failure": "*STRONGEST* takes their sweet time... and a guardian absolutely shreds *STRONGEST*.",
             "check": { "target": "STRONGEST", "stamina": 32, "perception": 5, "gold": 0 },
-            "successChange": { "target": "STRONGEST", "stamina": -1, "perception": 0, "gold": 260 },
+            "successChange": { "target": "STRONGEST", "stamina": -2, "perception": 0, "gold": 260 },
             "failChange": { "target": "STRONGEST", "stamina": -9, "perception": -2, "gold": 0 }
           },
           {
-            "text": "Offer tribute to the temple (120 gold)",
+            "text": "Offer tribute to the temple (220 gold)",
             "success": "The temple spirits deem you worthy and bless the party, they don't even take all the gold!",
             "failure": "The temple spirits deem your offering pathetic.",
-            "check": { "target": "PARTY", "stamina": 35, "perception": 40, "gold": 120 },
+            "check": { "target": "PARTY", "stamina": 35, "perception": 40, "gold": 220 },
             "successChange": { "target": "PARTY", "stamina": 4, "perception": 4, "gold": -60 },
-            "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": -120 }
+            "failChange": { "target": "PARTY", "stamina": -3, "perception": -3, "gold": -220 }
           }
         ]
       }
@@ -2116,8 +2116,8 @@
             "text": "Let *PERCEPTIVE* resist the psychic whispers",
             "success": "You uncover hidden knowledge without losing yourselves to madness.",
             "failure": "The whispers invade *PERCEPTIVE*'s mind with horrifying clarity.",
-            "check": { "target": "PERCEPTIVE", "stamina": 10, "perception": 40, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 0, "perception": 6, "gold": 140 },
+            "check": { "target": "PERCEPTIVE", "stamina": 20, "perception": 40, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": 0, "perception": 6, "gold": 240 },
             "failChange": { "target": "PERCEPTIVE", "stamina": -4, "perception": -6, "gold": 0 }
           },
           {
@@ -2125,7 +2125,7 @@
             "success": "It works significantly better than expected.",
             "failure": "The mind-flayers stop the shelf midair and throw it back harder.",
             "check": { "target": "STRONGEST", "stamina": 38, "perception": 0, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 1, "gold": 200 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 200 },
             "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -3, "gold": 0 }
           },
           {
@@ -2133,7 +2133,7 @@
             "success": "You identify repeating patterns in the architecture and locate a hidden archive.",
             "failure": "The map becomes physically incorrect as the library shifts around you.",
             "check": { "target": "PARTY", "stamina": 40, "perception": 85, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 190 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 290 },
             "failChange": { "target": "PARTY", "stamina": -4, "perception": -5, "gold": 0 }
           }
         ]
@@ -2152,7 +2152,7 @@
             "success": "You barely make it across while collecting molten gemstones embedded in the rock.",
             "failure": "The bridge partially collapses beneath you in a shower of magma.",
             "check": { "target": "PARTY", "stamina": 90, "perception": 45, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": -2, "perception": 1, "gold": 260 },
+            "successChange": { "target": "PARTY", "stamina": -2, "perception": 2, "gold": 260 },
             "failChange": { "target": "PARTY", "stamina": -9, "perception": -2, "gold": 0 }
           },
           {
@@ -2160,7 +2160,7 @@
             "success": "You predict its patrol pattern perfectly and sneak through safely.",
             "failure": "The serpent notices your staring, and sweeps the party away.",
             "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 42, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 150 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 250 },
             "failChange": { "target": "PARTY", "stamina": -7, "perception": -4, "gold": 0 }
           },
           {
@@ -2169,7 +2169,7 @@
             "failure": "*STRONGEST* gets punched directly into cooling lava.",
             "check": { "target": "STRONGEST", "stamina": 42, "perception": 0, "gold": 0 },
             "successChange": { "target": "STRONGEST", "stamina": -2, "perception": 0, "gold": 320 },
-            "failChange": { "target": "STRONGEST", "stamina": -12, "perception": -2, "gold": 0 }
+            "failChange": { "target": "STRONGEST", "stamina": -22, "perception": -2, "gold": 0 }
           }
         ]
       }
@@ -2186,7 +2186,7 @@
             "success": "The mind-flayers become fascinated by your argument about whether the ocean counts as a soup, bisque, or broth. They allow you access to a hidden archive.",
             "failure": "*RANDOM* accidentally asks if the mind-flayers lay eggs. The room becomes very hostile very quickly.",
             "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 38, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 160 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 260 },
             "failChange": { "target": "RANDOM", "stamina": -5, "perception": -4, "gold": 0 }
           },
           {
@@ -2194,23 +2194,23 @@
             "success": "The bookshelf lands perfectly. One mind-flayer actually applauds before fleeing.",
             "failure": "The bookshelf stops midair and launches directly back into *RANDOM*.",
             "check": { "target": "STRONGEST", "stamina": 36, "perception": 0, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 1, "gold": 190 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 290 },
             "failChange": { "target": "RANDOM", "stamina": -8, "perception": -2, "gold": 0 }
           },
           {
-            "text": "Offer to pay the overdue library fees (100 gold)",
+            "text": "Offer to pay the overdue library fees (200 gold)",
             "success": "The tentacled librarian is so shocked someone actually paid that he refunds part of it and gives you a map.",
             "failure": "The fees included 600 years of interest, the librarian doesn't look too happy you're about to rescind your offer...",
-            "check": { "target": "PARTY", "stamina": 25, "perception": 45, "gold": 100 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 3, "gold": -40 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -3, "gold": -100 }
+            "check": { "target": "PARTY", "stamina": 25, "perception": 45, "gold": 200 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 3, "gold": -40 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -3, "gold": -200 }
           },
           {
             "text": "Ask the flayers to teach *PERCEPTIVE* a high level spell",
             "success": "Being creatures of wisdom, they agree to teach *PERCEPTIVE* how to transmute gold, from their own blood.",
             "failure": "*RANDOM* accidentally learns a spell that turns water into mayonnaise.",
-            "check": { "target": "PERCEPTIVE", "stamina": 11, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": -10, "perception": 6, "gold": 500 },
+            "check": { "target": "PERCEPTIVE", "stamina": 22, "perception": 50, "gold": 0 },
+            "successChange": { "target": "PARTY", "stamina": -20, "perception": 6, "gold": 500 },
             "failChange": { "target": "RANDOM", "stamina": -3, "perception": -6, "gold": 0 }
           }
         ]
@@ -2223,15 +2223,15 @@
             "success": "The raven guides you toward hidden treasure, spits a wad of slush at *RANDOM*'s feet.",
             "failure": "The raven insults *RANDOM* personally and with remarkable creativity.",
             "check": { "target": "PARTY", "stamina": 20, "perception": 55, "gold": 0 },
-            "successChange": { "target": "RANDOM", "stamina": -1, "perception": 2, "gold": 120 },
-            "failChange": { "target": "RANDOM", "stamina": -1, "perception": -4, "gold": 0 }
+            "successChange": { "target": "RANDOM", "stamina": -2, "perception": 2, "gold": 220 },
+            "failChange": { "target": "RANDOM", "stamina": -2, "perception": -4, "gold": 0 }
           },
           {
             "text": "Have *PERCEPTIVE* map the shifting shelves",
             "success": "You uncover a hidden reading chamber full of ancient valuables.",
             "failure": "The shelves rearrange themselves specifically to confuse *RANDOM*, the bird guffaws.",
             "check": { "target": "PERCEPTIVE", "stamina": 5, "perception": 20, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": 1, "perception": 5, "gold": 170 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": 270 },
             "failChange": { "target": "RANDOM", "stamina": -4, "perception": -3, "gold": 0 }
           },
           {
@@ -2239,8 +2239,8 @@
             "success": "*STRONGEST* discovers the library had a secret shortcut the entire time, the bird goes silent.",
             "failure": "Several shelves collapse directly onto *STRONGEST*, the bird loses it's mind, guffawing with glee.",
             "check": { "target": "STRONGEST", "stamina": 34, "perception": 0, "gold": 0 },
-            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 0, "gold": 180 },
-            "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -1, "gold": 0 }
+            "successChange": { "target": "STRONGEST", "stamina": 2, "perception": 0, "gold": 280 },
+            "failChange": { "target": "STRONGEST", "stamina": -8, "perception": -2, "gold": 0 }
           },
           {
             "text": "Bribe the raven with shiny coins (70 gold)",
@@ -2248,10 +2248,11 @@
             "failure": "The raven steals the money then immediately flies into a wall, you notice it doesn't have eyes.",
             "check": { "target": "PARTY", "stamina": 20, "perception": 35, "gold": 70 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": -30 },
-            "failChange": { "target": "PARTY", "stamina": -1, "perception": -2, "gold": -70 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -70 }
           }
         ]
       }
     ]
   }
+
 ]

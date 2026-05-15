@@ -1,6 +1,7 @@
 package seng201.team0.services;
 
 import seng201.team0.models.Adventurer;
+import seng201.team0.models.GameState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,14 +12,16 @@ import java.util.Random;
  */
 public class PartyService {
     /** List of the active party we are currently working with */
-    public List<Adventurer> activeParty;
+    private List<Adventurer> activeParty;
+    /** Current gameState, used to remove dead members */
+    private final GameState gameState;
     /**
-     * Basic constructor, hypothetically could have had access to gameState entirety,
-     * would then have functionality to remove/add members, however we do this plenty in other places.
-     * @param activeParty, just passed from the gameState instance we use.
+     * Basic constructor, has access to GameState as apposed to just the party, so it can remove adventurers
+     * @param gameState, just accesses the activeParty for continued use.
      */
-    public PartyService(List<Adventurer> activeParty){
-        this.activeParty=activeParty;
+    public PartyService(GameState gameState){
+        this.activeParty=gameState.getActiveParty();
+        this.gameState=gameState;
     }
 
     /**
@@ -139,6 +142,15 @@ public class PartyService {
                 deadMembers.add(adventurer);
             }
         } return deadMembers;
+    }
+    /**
+     * Iterates through all dead (stamina <= 0) members in active party,
+     * and removes them.
+     */
+    public void removeDeadAdventurers() {
+        for (Adventurer adventurer : getDeadMembers()) {
+            gameState.removeFromParty(adventurer);
+        }
     }
 
 }

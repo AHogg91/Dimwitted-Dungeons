@@ -27,7 +27,7 @@ public class ExpeditionOptionTest {
         List<Adventurer> adventurerList = List.of(new Adventurer("Jono",10,10,10,10), new Adventurer("Aidan",10,10,10,10), new Adventurer("Blank",0,0,0,0));
         for (Adventurer a : adventurerList){ //(10,10),(10,10),(0,0)
             gameStateTester.addToParty(a);}
-        testPartyService = new PartyService(gameStateTester.getActiveParty());
+        testPartyService = new PartyService(gameStateTester);
 
         testCheck = new ExpeditionCheck(gameStateTester, ExpeditionTarget.PARTY,5,5,1000);
         successChange = new ExpeditionChange(gameStateTester,ExpeditionTarget.PARTY,5,5,0);

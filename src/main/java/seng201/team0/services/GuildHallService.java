@@ -111,7 +111,7 @@ public class GuildHallService {
             return BuyResult.SUCCESSITEMSTORAGE;
         }
         if (item.getApplyWholeParty()) { //successfully buy item and applied
-            PartyService partyService = new PartyService(gameState.getActiveParty());
+            PartyService partyService = new PartyService(gameState);
             gameState.spendGold(item.getCost());
             partyService.changePartyStamina(item.getStamina());
             partyService.changePartyPerception(item.getPerception());
