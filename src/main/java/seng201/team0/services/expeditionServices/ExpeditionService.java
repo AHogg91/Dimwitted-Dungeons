@@ -29,6 +29,7 @@ public class ExpeditionService {
     }
 
     /**
+     * Getter for all expedition sequences
      * @return allExpeditions, for testing.
      */
     public List<ExpeditionSequence> getAllExpeditions() {
@@ -36,13 +37,15 @@ public class ExpeditionService {
     }
 
     /**
-     * @return filtered arraylist, for testing.
+     * Getter for a filtered expedition sequence list
+     * @return filtered list, for testing.
      */
     public List<ExpeditionSequence> getFiltered() {
         return filtered;
     }
 
     /**
+     * Gets a random expedition sequence
      * @return a single ExpeditionSequence from our totality,
      * handles case if there are No Sequences available in the JSON file
      */
@@ -53,12 +56,13 @@ public class ExpeditionService {
         return allExpeditions.get(rng.nextInt(allExpeditions.size()));}
 
     /**
-     * @param type, the ExpeditionType we wish for a Sequence of
-     * @return said Sequence, should be of ExpeditionType type.
-     * Checks if we've already filtered our list for our type, if not, does. If has, checks it's not empty,
+     * Checks if we've already filtered our list for our type, if not, does. If it has, checks it's not empty,
      * and returns/pops a sequence of that type. ExpeditionService is instantiated once per Controller cycle,
      * this means multiple Sequences can happen, so this is intended to prevent duplicates.
      * Notice it does not delete from the permanent static expeditions Storage, rather the locally defined 'filtered'.
+     * @param type, the ExpeditionType we wish for a Sequence of
+     * @return said Sequence, should be of ExpeditionType type.
+
      */
     public ExpeditionSequence getSequenceFromType(ExpeditionType type) {
         if (filtered == null){

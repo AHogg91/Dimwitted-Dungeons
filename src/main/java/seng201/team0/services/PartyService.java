@@ -125,13 +125,6 @@ public class PartyService {
     }
 
     /**
-     * Prints all adventurers in activeParty, used for testing.
-     */
-    public void printParty(){
-        for (Adventurer adventurer: this.activeParty){
-            System.out.println(adventurer);}}
-
-    /**
      * Iterates through entire party
      * @return those characters whose stamina is less than or equal to zero.
      */
@@ -144,7 +137,7 @@ public class PartyService {
         } return deadMembers;
     }
     /**
-     * Iterates through all dead (stamina <= 0) members in active party,
+     * Iterates through all dead (stamina less than equal to 0) members in active party,
      * and removes them.
      */
     public void removeDeadAdventurers() {

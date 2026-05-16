@@ -81,6 +81,10 @@ public class ExpeditionChange {
         return gameState.getDifficulty()*expeditionScaling*partyScaling;
     }
 
+    /**
+     * Determines and sets the target adventurer for the expedition based on the target type.
+     * I.e. based on strongest, perceptive or random.
+     */
     public void assertChosenAdventurer() {
         this.chosenAdventurer = switch (this.target) {
             case STRONGEST -> partyService.getStrongestAdventurer();

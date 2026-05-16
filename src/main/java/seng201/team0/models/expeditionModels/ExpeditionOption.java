@@ -7,19 +7,28 @@ package seng201.team0.models.expeditionModels;
  * It itself has functionality to show whether or not this option's check has been passed.
  */
 public class ExpeditionOption {
-    private String optionDescription; /** The label displayed, the "CHOICE" being made */
+    /** The label displayed, the "CHOICE" being made */
+    private String optionDescription;
+    /** String of what to display if the check is Passed */
     private String successMessage;
+    /** String of what to display if the check is Failed */
     private String failureMessage;
-    private String completionMessage; /** The text that appears after check */
+    /** The text that appears after check */
+    private String completionMessage;
+    /** The current expedition check */
     private final ExpeditionCheck currentCheck;
+    /** the ExpeditionCheck, which has its own set of parameters to determine bar of check */
     private final ExpeditionChange successChange;
+    /** the ExpeditionChange, with parameters defined to change if the check is failed */
     private final ExpeditionChange failureChange;
+    /** boolean which is if the attempt was passed */
     private boolean passedAttempt;
     /**
+     * Expedition option constructor
      * @param optionDescription, what's displayed on the optionButtons in the controller
      * @param successMessage, what to display if the check is Passed
      * @param failureMessage, what to display if the check is Failed
-     * @param currentCheck, the ExpeditionCheck, which has it's own set of parameters to determine bar of check
+     * @param currentCheck, the ExpeditionCheck, which has its own set of parameters to determine bar of check
      * @param successChange, the ExpeditionChange, with parameters defined to change if the check is passed
      * @param failureChange, the ExpeditionChange, with parameters defined to change if the check is failed
      */
@@ -55,12 +64,24 @@ public class ExpeditionOption {
         }
     }
 
+    /**
+     * Getter for success message
+     * @return String which is the success message
+     */
     public String getSuccessMessage(){
         return successMessage;}
 
+    /**
+     * Getter for failure message
+     * @return String which is the failure message
+     */
     public String getFailureMessage(){
         return failureMessage;}
 
+    /**
+     * Getter for option description
+     * @return String which is the option description
+     */
     public String getName() {
         return this.optionDescription;}
 
@@ -68,6 +89,7 @@ public class ExpeditionOption {
         return this.completionMessage;}
 
     /**
+     * Getter for if the expedition option was successful
      * @return the boolean of whether or not this expeditionOption was successful, dictated by the ExpeditionCheck.
      */
     public boolean getPassedAttempt() {

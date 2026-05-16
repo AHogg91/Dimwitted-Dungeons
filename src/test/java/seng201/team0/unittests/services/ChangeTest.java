@@ -132,16 +132,7 @@ public class ChangeTest {
         Adventurer perceptiveAdventurer = testPartyService.getPerceptiveAdventurer();
         assertNotEquals(perceptiveAdventurer, testIndividualPerceptiveChange.getChosenAdventurer());
     }
-    /*@Test
-    void changeAppliedToRandom(){
-        testIndividualRandomChange.makeChange();
-        assertNotEquals(perceptiveAdventurer, testIndividualPerceptiveChange.getChosenAdventurer());
-    }*/
 
-    //if (this.goldChange >= 0){
-    //            gameState.addGold((int)(Math.ceil(this.goldChange*difficulty)));
-    //        } else {
-    //            gameState.spendGold(abs((int)(this.goldChange)));}
     @Test
     void goldChangeExceedsCurrentGold(){
         gameStateTester.spendGold(999);
@@ -184,4 +175,33 @@ public class ChangeTest {
         noChange.makeChange();
         assertEquals("You walk away feeling unchanged...",noChange.getChangeText());
     }
+
+    @Test
+    void getChangeTestPerception() {
+        ExpeditionChange perceptionChange = new ExpeditionChange(gameStateTester, ExpeditionTarget.PARTY, 1, 0, 0);
+        perceptionChange.makeChange();
+        assertEquals("The Party gained 1 perception", perceptionChange.getChangeText());
+    }
+
+    @Test
+    void getChangeTestStamina() {
+        ExpeditionChange StaminaChange = new ExpeditionChange(gameStateTester, ExpeditionTarget.PARTY, 0, 1, 0);
+        StaminaChange.makeChange();
+        assertEquals("The Party gained 1 stamina", StaminaChange.getChangeText());
+    }
+
+    @Test
+    void getChangeTestGold() {
+        ExpeditionChange goldChange = new ExpeditionChange(gameStateTester, ExpeditionTarget.PARTY, 0, 0, 1);
+        goldChange.makeChange();
+        assertEquals("The Party gained 1 Gold", goldChange.getChangeText());
+    }
+
+    @Test
+    void getChangeAllChange() {
+        ExpeditionChange allChange = new ExpeditionChange(gameStateTester, ExpeditionTarget.PARTY, 1, 1, 1);
+        allChange.makeChange();
+        assertEquals("The Party gained 1 perception\nThe Party gained 1 stamina\nThe Party gained 1 Gold", allChange.getChangeText());
+    }
+
 }

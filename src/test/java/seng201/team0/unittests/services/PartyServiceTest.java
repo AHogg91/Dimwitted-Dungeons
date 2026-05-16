@@ -92,4 +92,26 @@ public class PartyServiceTest {
         partyServiceTester.changePartyStamina(-5000);
         assertEquals(partyServiceTester.getActiveParty(),partyServiceTester.getDeadMembers());
     }
+
+    @Test
+    void removeDeadAdventurersRemovesAdventurers() {
+        partyServiceTester.changePartyStamina(-5000);
+        partyServiceTester.removeDeadAdventurers();
+        assertTrue(partyServiceTester.getActiveParty().isEmpty());
+    }
+
+    @Test
+    void removeDeadAdventurersPartyAliveNoChange() {
+        partyServiceTester.removeDeadAdventurers();
+        assertEquals(adventurerList, gameStateTester.getActiveParty());
+    }
+
+    @Test
+    void removeDeadAdventurersRemoveOne() {
+        Adventurer adventurer = partyServiceTester.getActiveParty().getFirst();
+        adventurer.changeStamina(-5000);
+        partyServiceTester.removeDeadAdventurers();
+        assertFalse(partyServiceTester.getActiveParty().contains(adventurer));
+    }
+
 }
