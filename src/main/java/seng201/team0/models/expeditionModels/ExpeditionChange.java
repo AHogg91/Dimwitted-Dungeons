@@ -12,10 +12,7 @@ import static java.lang.Math.abs;
 /**
  * An ExpeditionChange is essentially a storage for information, it indicates the changes that should be made
  * to our given party, it also stores the information that those changes entail.
- * It's main piece of functionality is to 'apply' the change, which it does to our gameState's given activeParty.
- * Below, in getChangeText and changeTextCreator, it expresses the changes made in a string format.
- * Note that the ExpeditionChange is only really meant to be used in one single instance, so there's a distinct lack
- * of cacheing or gross exorbitant efficiency maxing.
+ * It's main piece of functionality is to 'apply' the change, which it does via gameState's given activeParty.
  */
 public class ExpeditionChange {
     /** The gameState */
@@ -73,7 +70,7 @@ public class ExpeditionChange {
      */
     //Want to add change so easy isn't overwhelmingly easy
     //Only thing making game extremely difficult is paying off adventurers
-    public double getDifficulty(){
+    private double getDifficulty(){
         Random rng = new Random();
 
         double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.05); //decreasing 5% per expedition Completed

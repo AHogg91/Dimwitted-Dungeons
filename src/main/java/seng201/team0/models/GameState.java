@@ -1,13 +1,17 @@
 package seng201.team0.models;
 
 import seng201.team0.models.expeditionModels.Expedition;
+import seng201.team0.models.expeditionModels.ExpeditionType;
 import seng201.team0.models.items.Item;
 import seng201.team0.services.AdventurerService;
 import seng201.team0.services.GuildHallService;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+
+import static java.util.Arrays.asList;
 
 /**
  * Game state class which contains useful statistics which is used by multiple classes using same shared instance
@@ -42,8 +46,10 @@ public class GameState {
     /** Integer for expedition amount */
     private int expeditionsAmount;
 
-    /** List for all expeditions */
-    private ArrayList<Expedition> allExpeditions;
+    /** List for current expedition types */
+    private List<ExpeditionType> expeditionTypes;
+    /** List for all expedition types */
+    private final List<ExpeditionType> typeEnums = asList(ExpeditionType.class.getEnumConstants());
 
     /**
      * Constructor for game state.
@@ -59,6 +65,7 @@ public class GameState {
         this.itemStorage = new ArrayList<>();
         this.completedExpeditions = 0;
         this.expeditionsAmount = 5; //minimum amount
+        generateExpeditionTypes();
     }
 
     //guild name methods
@@ -228,6 +235,18 @@ public class GameState {
             guildHallService = new GuildHallService(this);
         }
         return guildHallService;
+    }
+
+    public void generateExpeditionTypes(){
+        expeditionTypes = new ArrayList<>();
+        Collections.shuffle(typeEnums);
+        for (int i = 0; i<3; i++){
+            ExpeditionType randomType = typeEnums.get(i);
+            expeditionTypes.add(randomType);
+        }}
+
+    public List<ExpeditionType> getExpeditionTypes(){
+        return this.expeditionTypes;
     }
 
     /**

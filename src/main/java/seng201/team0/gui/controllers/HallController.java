@@ -24,8 +24,8 @@ import static java.util.Arrays.asList;
 public class HallController extends ScreenController {
     /** Enum of the chosen expedition type */
     private ExpeditionType chosenExpeditionType = null;
-    /** A list of all expedition type enum values */
-    private List<ExpeditionType> typeEnums = asList(ExpeditionType.class.getEnumConstants());
+    /** A list of our current expeditionType options */
+    private List<ExpeditionType> expeditionTypes = gameState.getExpeditionTypes();
     /** A list of buttons for choosing expedition type */
     private List<Button> buttonList;
 
@@ -59,7 +59,6 @@ public class HallController extends ScreenController {
     /**
      * Loads all nescessary values to start the page anew,
      * sets functionality and design for expedition options
-     * we use collections.shuffle() as a method to avoid generating multiple random numbers, when that could give duplicates
      * */
     public void initialize() {
         if (gameState.getCompletedExpeditions() == 0){
@@ -67,24 +66,26 @@ public class HallController extends ScreenController {
         }
         List<Label> labelList = asList(expedition1Name,expedition2Name,expedition3Name);
         this.buttonList = asList(expedition1Button,expedition2Button,expedition3Button); //reuse so defining totally
-        ImageLoader imageLoader = new ImageLoader();
 
         toNextExpedition.setDisable(true);
-        Collections.shuffle(typeEnums);
+        //loads all images
+        ImageLoader imageLoader = new ImageLoader();
         for (int i = 0; i<3; i++){
-            ExpeditionType randomType = typeEnums.get(i);
+            ExpeditionType randomType = expeditionTypes.get(i);
             labelList.get(i).setText(randomType.getName());
             buttonList.get(i).setBackground(imageLoader.getExpediitonTypeBackground(randomType));
-            System.out.println(randomType);
         }
         expeditionsFinished.setText(gameState.getCompletedExpeditions() + "");
         totalExpeditions.setText(gameState.getExpeditionsAmount() + "");
         goldAmount.setText("Gold: " + gameState.getGold());
     }
+    /** Handles expedition type one being clicked */
     @FXML
     private void onExpedition1ButtonClicked(){handleExpeditionButtonClicked(0);}
+    /** Handles expedition type two being clicked */
     @FXML
     private void onExpedition2ButtonClicked(){handleExpeditionButtonClicked(1);}
+    /** Handles expedition type three being clicked */
     @FXML
     private void onExpedition3ButtonClicked(){handleExpeditionButtonClicked(2);}
 
@@ -93,21 +94,21 @@ public class HallController extends ScreenController {
             toNextExpedition.setDisable(false);
         }
         for (int i = 0; i<3; i++){
-            ExpeditionType randomType = typeEnums.get(i);
-            buttonList.get(i).setStyle("");
-
-        }
-        this.chosenExpeditionType = typeEnums.get(index);
-        System.out.println(this.chosenExpeditionType);
+            buttonList.get(i).setStyle("");}
+        this.chosenExpeditionType = expeditionTypes.get(index);
         buttonList.get(index).setStyle("-fx-border-color: #4DB5B8; -fx-border-width: 4;");
     }
 
     @FXML
     private void onToCharacterManagementClicked(){navigator.launchScreen(new CharacterManagementController(navigator, gameState));}
 
+    /**
+     * Reloads shop, gets new Expeditions for next iteration, launches Expedition
+     */
     @FXML
     private void onNextExpeditionClicked() {
         gameState.resetGuildHall();
+        gameState.generateExpeditionTypes();
         navigator.launchScreen(new ExpeditionController(navigator,gameState,this.chosenExpeditionType));
     }
     @FXML

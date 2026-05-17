@@ -8,8 +8,8 @@ import java.util.List;
  * own functionality and methods to determine both the checks, and changes applied to our party.
  */
 public class Expedition {
-    private String expeditionMessage;
-    private List<ExpeditionOption> expeditionOptions;
+    private final String expeditionMessage;
+    private final List<ExpeditionOption> expeditionOptions;
 
     /**
      * Expedition constructor

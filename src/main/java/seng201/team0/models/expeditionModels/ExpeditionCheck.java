@@ -10,7 +10,7 @@ import static seng201.team0.models.expeditionModels.ExpeditionTarget.*;
 
 /**
  * The ExpeditionCheck class is used to determine whether or not an ExpeditionOption has been passed,
- * for this, we need some requirements to bound. This class dictates and works in
+ * can make checks for individual party members or the party as a whole.
  */
 public class ExpeditionCheck {
     private final GameState gameState;
@@ -79,7 +79,7 @@ public class ExpeditionCheck {
      * Note that gameState has difficulty inversed (1.5 easy, 1 normal, 0.5 hard) so addons here may seem inverted.*
      * @return double 'difficulty',
      */
-    public double getDifficulty(){
+    public double getDifficulty(){ //note public, for testing
         double partyScaling =1;
         double expeditionScaling = 1 - (gameState.getCompletedExpeditions()*0.05); //decreasing 5% per expedition Completed
         if (this.target==ExpeditionTarget.PARTY) {
