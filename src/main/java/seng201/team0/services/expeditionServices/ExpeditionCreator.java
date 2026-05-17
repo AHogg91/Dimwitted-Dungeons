@@ -52,7 +52,7 @@ public class ExpeditionCreator {
      * each item in that (Expedition), each item in that (ExpeditionOption) and creates each item in that
      * (ExpeditionCheck, ExpeditionChange), then passing each item back up to properly construct each Expedition,
      * then Sequence.
-     * Throws error if any Expedition's set of options is < 3, or > 5.
+     * Throws error if any Expedition's set of options is less than 3, or greater than 5.
      * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
      * @return this list of ExpeditionSequences.
      */

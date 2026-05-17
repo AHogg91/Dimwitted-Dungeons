@@ -85,6 +85,10 @@ public class ExpeditionOption {
     public String getName() {
         return this.optionDescription;}
 
+    /**
+     * Getter for completion message
+     * @return String which is the completion message
+     */
     public String getCompletionMessage(){
         return this.completionMessage;}
 
