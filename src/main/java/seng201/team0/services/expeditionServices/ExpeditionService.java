@@ -45,21 +45,11 @@ public class ExpeditionService {
     }
 
     /**
-     * Gets a random expedition sequence
-     * @return a single ExpeditionSequence from our totality,
-     * handles case if there are No Sequences available in the JSON file
-     */
-    public ExpeditionSequence getRandomSequence() {
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            throw new IndexOutOfBoundsException("No sequences available to retrieve.");}
-        Random rng = new Random();
-        return allExpeditions.get(rng.nextInt(allExpeditions.size()));}
-
-    /**
      * Checks if we've already filtered our list for our type, if not, does. If it has, checks it's not empty,
      * and returns/pops a sequence of that type. ExpeditionService is instantiated once per Controller cycle,
      * this means multiple Sequences can happen, so this is intended to prevent duplicates.
      * Notice it does not delete from the permanent static expeditions Storage, rather the locally defined 'filtered'.
+     * If runs out of ExpeditionSequences to choose from, throws error.
      * @param type, the ExpeditionType we wish for a Sequence of
      * @return said Sequence, should be of ExpeditionType type.
 
@@ -77,6 +67,6 @@ public class ExpeditionService {
         Random rng = new Random();
         ExpeditionSequence tempExp = filtered.get(rng.nextInt(filtered.size()));
         filtered.remove(tempExp);
-        return tempExp;//tempExp; //Reintegrated no duplicates for SAME mission
+        return tempExp; //Reintegrated no duplicates for SAME mission
     }
 }

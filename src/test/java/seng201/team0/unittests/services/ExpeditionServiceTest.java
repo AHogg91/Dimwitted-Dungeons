@@ -28,12 +28,6 @@ public class ExpeditionServiceTest {
     }
 
     @Test
-    void allExpeditionsContainsRandomTest() {
-        ExpeditionSequence whoKnows = expeditionServiceTest.getRandomSequence();
-        assertTrue(allExpeditions.contains(whoKnows));
-    }
-
-    @Test
     void allExpeditionsContainsTypeTest() {
         ExpeditionSequence whoKnows = expeditionServiceTest.getSequenceFromType(ExpeditionType.FOREST);
         assertTrue(allExpeditions.contains(whoKnows));

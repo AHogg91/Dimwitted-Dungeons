@@ -237,17 +237,6 @@ public class GameState {
         return guildHallService;
     }
 
-    public void generateExpeditionTypes(){
-        expeditionTypes = new ArrayList<>();
-        Collections.shuffle(typeEnums);
-        for (int i = 0; i<3; i++){
-            ExpeditionType randomType = typeEnums.get(i);
-            expeditionTypes.add(randomType);
-        }}
-
-    public List<ExpeditionType> getExpeditionTypes(){
-        return this.expeditionTypes;
-    }
 
     /**
      * Resets current guild hall to generate a new shop
@@ -258,6 +247,26 @@ public class GameState {
 
 
     // expedition methods
+
+    /**
+     * Re-sets expeditionTypes to a new randomized set of three
+     * Called when we complete an Expedition
+     */
+    public void generateExpeditionTypes(){
+        expeditionTypes = new ArrayList<>();
+        Collections.shuffle(typeEnums);
+        for (int i = 0; i<3; i++){
+            ExpeditionType randomType = typeEnums.get(i);
+            expeditionTypes.add(randomType);
+        }}
+
+    /**
+     * Getter for triple of current ExpeditionTypes
+     * @return List of current ExpeditionTypes
+     */
+    public List<ExpeditionType> getExpeditionTypes(){
+        return this.expeditionTypes;
+    }
     /**
      * Getter for completed expeditions
      * @return integer of completed expeditions

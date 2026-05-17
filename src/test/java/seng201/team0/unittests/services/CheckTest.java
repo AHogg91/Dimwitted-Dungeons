@@ -54,6 +54,13 @@ public class CheckTest {
         testPartyService.changePartyPerception(1000);
         assertTrue(testPartyExpeditionCheck.makeCheck());
     }
+    @Test
+    void failCheckWithZeroGold(){
+        testPartyService.changePartyStamina(1000);
+        testPartyService.changePartyPerception(1000);
+        gameStateTester.spendGold(1000);
+        assertFalse(testPartyExpeditionCheck.makeCheck());
+    }
 
     /**
      * Adding a new adventurer (3 => 4) increases difficulty by 1/(4/5) or 25%
