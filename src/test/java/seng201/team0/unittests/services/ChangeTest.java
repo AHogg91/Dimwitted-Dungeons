@@ -169,6 +169,13 @@ public class ChangeTest {
         String result = testIndividualStrongestChange.changeTextCreator(-50,false);
         assertEquals("Jono lost 50", result);
     }
+
+    @Test
+    void changeTextCreatorZeroChange(){
+        String result = testIndividualStrongestChange.changeTextCreator(0, false);
+        assertEquals("", result);
+    }
+
     @Test
     void absolutelyNoStatChangeText(){
         ExpeditionChange noChange = new ExpeditionChange(gameStateTester,ExpeditionTarget.RANDOM,0,0,0);

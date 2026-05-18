@@ -161,4 +161,9 @@ public class GameStateTest {
         gameStateTester.setExpeditionsAmount(2);
         assertEquals(2, gameStateTester.getExpeditionsAmount());
     }
+
+    @Test
+    void getExpeditionTypesTest() {
+        assertEquals(3, gameStateTester.getExpeditionTypes().size());
+    }
 }

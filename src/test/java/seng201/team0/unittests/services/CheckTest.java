@@ -183,5 +183,11 @@ public class CheckTest {
     void correctPerceptiveIndividualCharacter(){
         assertEquals(testPerceptiveIndividualCheck.getChosenAdventurer(),testPartyService.getPerceptiveAdventurer());}
 
-
+    @Test
+    void testFailIndividualCheckViaGold(){
+        testPartyService.changePartyStamina(15);
+        testPartyService.changePartyPerception(15);
+        gameStateTester.spendGold(1000);
+        assertFalse(testStrongestIndividualCheck.makeCheck());
+    }
 }

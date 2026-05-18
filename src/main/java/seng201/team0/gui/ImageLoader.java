@@ -1,9 +1,8 @@
-package seng201.team0.services;
+package seng201.team0.gui;
 
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import seng201.team0.models.expeditionModels.ExpeditionType;
-import seng201.team0.services.expeditionServices.ExpeditionCreator;
 
 import java.io.InputStream;
 import java.util.HashMap;

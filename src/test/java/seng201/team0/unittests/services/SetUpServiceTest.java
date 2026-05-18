@@ -86,6 +86,12 @@ public class SetUpServiceTest {
     }
 
     @Test
+    void testIsBuyNotSuccessWhenFull() {
+        Adventurer adventurer = new Adventurer("a", 1, 1, 300, 1);
+        assertFalse(setUpServiceTester.isBuySuccess(adventurer, 3));
+    }
+
+    @Test
     void testIsInitialPartyFull3() {
         assertTrue(setUpServiceTester.isInitialPartyFull(3));
     }

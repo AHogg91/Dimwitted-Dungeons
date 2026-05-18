@@ -7,8 +7,7 @@ import seng201.team0.models.GameState;
 import seng201.team0.models.items.ItemBuilderImpl;
 import seng201.team0.services.RandomEventService;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RandomEventServiceTest {
 
@@ -65,6 +64,20 @@ public class RandomEventServiceTest {
         }
         randomEventServiceTester.applyEvent(0.2);
         assertEquals(5, gameStateTester.getItemStorage().size());
+    }
+
+    // cant test for actual item name and description as its random but can check that it exists when item rolled
+
+    @Test
+    void getItemNameTest() {
+        randomEventServiceTester.applyEvent(0.2);
+        assertFalse(randomEventServiceTester.getItemName().isEmpty());
+    }
+
+    @Test
+    void getItemDescriptionTest() {
+        randomEventServiceTester.applyEvent(0.2);
+        assertFalse(randomEventServiceTester.getItemDescription().isEmpty());
     }
 
     @Test
