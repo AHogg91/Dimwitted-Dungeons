@@ -27,3 +27,17 @@
 2. Navigate to the build/libs/ directory (you can do this with `cd build/libs`)
 3. Run the command `java -jar seng201_team0-1.0-SNAPSHOT.jar` to open the application.
 
+## Image Sources
+- ***castle.jpg*** https://photoeverywhere.co.uk/britain/conwy/slides/conway_castle3214.htm  - Creative commons image use 2.5  
+- ***cave.jpg*** https://creepyhalloweenimages.com/free_halloween_photos/spookyplaces/slides/88-victoriacave13.htm  - Creative commons image use 3
+- ***crystalcave.jpg*** https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG
+Wikipedia Commons - Cave of the Crystals 
+- ***forest.jpg*** https://commons.wikimedia.org/wiki/File:Lush_forest_scenery_in_Killarney_Park,_Ireland.jpg
+  Wikipedia Commons - Forest Killarney Park
+- ***library.jpg*** https://commons.wikimedia.org/wiki/File:Boston_Public_Library_Reading_Room.jpg
+  Wikipedia Commons - Boston Library
+- ***temple.jpg*** https://commons.wikimedia.org/wiki/File:Preah_Khan,_Angkor_temples.JPG
+Wikipedia Commons - Angkor Temples
+- ***volcano.jpg*** https://en.wikipedia.org/wiki/File:Volcano_q.jpg
+Wikipedia Commons - Volcano 
+

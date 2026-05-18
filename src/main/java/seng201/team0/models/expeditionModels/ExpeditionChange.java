@@ -109,7 +109,7 @@ public class ExpeditionChange {
             chosenAdventurer.changePerception((int)(Math.round(this.perceptionChange*difficulty)));
         }
         if (this.goldChange >= 0){
-            gameState.addGold((int)(Math.ceil(this.goldChange*difficulty)));
+            gameState.addGold((int)((this.goldChange)));
         } else {
             gameState.spendGold(abs((int)(this.goldChange)));}
     }       //keeping unchanged cause some events dictate spending specific gold amounts

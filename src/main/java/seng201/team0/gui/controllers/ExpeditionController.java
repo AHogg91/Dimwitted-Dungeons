@@ -161,7 +161,7 @@ public class ExpeditionController extends ScreenController{
      * Just loads the next Expedition from the ExpeditionSequence to our class variables
      * then updates the page buttons/labels to show this change.
      */
-    public void nextExpedition(){
+    private void nextExpedition(){
         this.currentExpedition=expeditionSequence.getExpeditions().get(expeditionNo);
         this.options = currentExpedition.getExpeditionOptions();
         expeditionUpdate();
@@ -227,7 +227,7 @@ public class ExpeditionController extends ScreenController{
      * and the button changes to "Move Forth!" On the second click, the sequence advances to the next expedition.
      */
     @FXML
-    public void onMakeExpeditionChoiceClicked(){
+    private void onMakeExpeditionChoiceClicked(){
         if (!this.confirmedOption){ //has option been run?
             if (this.chosenOption == null){ // if nothing selected
                 return;
@@ -258,7 +258,7 @@ public class ExpeditionController extends ScreenController{
      * Advances the sequence of expedition events.
      * If its >=4 we finished the events, otherwise run a new sequence
      */
-    public void advanceSequence(){
+    private void advanceSequence(){
         this.expeditionNo++;
         this.completedInSequence++;
         if (this.expeditionNo>=expeditionSequence.getExpeditions().size()){ //if the current sequence is finished
@@ -284,7 +284,7 @@ public class ExpeditionController extends ScreenController{
      * Else, random 50% chance for a random event or go straight to hall menu.
      * Note that at the end of every expedition, each party member loses 5 stamina, and the party gains 50 gold (gold is to help balancing and is supposedly in the project dictation)
      */
-    public void finished(){
+    private void finished(){
         gameState.completeExpedition();
         if (gameState.getCompletedExpeditions() == gameState.getExpeditionsAmount()){
 

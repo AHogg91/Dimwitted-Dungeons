@@ -21,19 +21,21 @@ import java.util.List;
  * Like ExpeditionStorage, does not depend on constructor, as it's merely a means to garner the sequences.
  */
 public class ExpeditionCreator {
+    /** Field to pass to iterateChange and iterateCheck, required to construct those classes*/
+    private final GameState gameState;
+
     /**
      * This method is what literally loads each iterable item from the JSON file using inputStream,
      * which is a godsend, and allows us to load all our resources from a jar file, garnered from: <a href="https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/">...</a>
      * what actually iterates through the gathered information is the InputStreamReader, which extends reader,
      * and allows us to parse through the JSON information. What it returns is the ENTIRE JSON file, which
-     * we typeCast to a JSONArray, to index through.
-     * @return the JSONArray that holds every ExpeditionSequeunce in the JSON.
+     * we can typeCast to a JSONArray, allowing us to index through.
+     * @return the JSONArray that holds every ExpeditionSequence in the JSON.
      */
-    public JSONArray loadExpeditions() {
+    private JSONArray loadExpeditions() {
         JSONParser ourParser = new JSONParser();
-        //Reader reader = new FileReader("src/main/resources/expeditions.json")
         try (InputStream inputStream = ExpeditionCreator.class.getResourceAsStream("/expeditions.json")) {
-            if (inputStream == null){ //only doing this cause I feel asserting it's not null is dangerous and it was freaking out
+            if (inputStream == null){ //only doing this cause it was freaking out
                 throw new IllegalStateException("Input stream is null");
             }
             Object jsonObj = ourParser.parse((Reader) new InputStreamReader(inputStream, StandardCharsets.UTF_8 ));
@@ -48,72 +50,102 @@ public class ExpeditionCreator {
     }
 
     /**
-     * This method primarily just indexes through each item in the total array (Expedition Sequence) then
-     * each item in that (Expedition), each item in that (ExpeditionOption) and creates each item in that
-     * (ExpeditionCheck, ExpeditionChange), then passing each item back up to properly construct each Expedition,
-     * then Sequence.
-     * Throws error if any Expedition's set of options is less than 3, or greater than 5.
-     * @param gameState, passed to expeditionChecks/Changes, required for their affects on gameState.
+     * Constructor for our ExpeditionCreator
+     * @param gameState required to pass to expeditionChecks/Changes, made field to prevent unnecessary passing down.
+     */
+    public ExpeditionCreator(GameState gameState){
+        this.gameState=gameState;
+    }
+    /**
+     * This method indexes through each item in the total JSON array (each item being an Expedition Sequence)
+     * then each item in that (Expedition), each item in that (ExpeditionOption) and creates each item within;
+     * (ExpeditionCheck, ExpeditionChange), then constructs from the bottom upwards.
+     * We can create java variables by typecasting from the JSON
      * @return this list of ExpeditionSequences.
      */
-    public List<ExpeditionSequence> createExpeditions(GameState gameState) {
+    public List<ExpeditionSequence> createExpeditions() {
+
         JSONArray allJsonExpeditions = loadExpeditions();
         List<ExpeditionSequence> allExpeditionSequences = new ArrayList<>();
         for (Object term : allJsonExpeditions) { //goes through each expeditionSequence
             JSONObject jsonSequence = (JSONObject) term;
             ExpeditionType expeditionType = iterateTypeEnum((String) jsonSequence.get("type"));
-            JSONArray expeditionsJson = (JSONArray) jsonSequence.get("sequence");
-            List<Expedition> expeditions = new ArrayList<>();
-            for (Object expTerm : expeditionsJson){ // through each expedition
-                JSONObject jsonExpedition = (JSONObject) expTerm;
-                String expeditionTitle = (String) jsonExpedition.get("message");
-                JSONArray optionsJson = (JSONArray) jsonExpedition.get("options");
-                List<ExpeditionOption> options = new ArrayList<>();
-                for (Object optTerm : optionsJson) { //goes through each expeditionOption
-                    JSONObject optionJson = (JSONObject) optTerm;
-
-                    String optionTitle = (String) optionJson.get("text");
-                    String successMessage = (String) optionJson.get("success");
-                    String failureMessage = (String) optionJson.get("failure");
-                    //I tried indexing through and type casting to int, threw error and said it was long,
-                    //Everything is of type int so just typecast a second time
-                    JSONObject checkJson = (JSONObject) optionJson.get("check");
-                    ExpeditionCheck check = new ExpeditionCheck(
-                            gameState,
-                            iterateTargetEnum((String) checkJson.get("target")),
-                            ((Long) checkJson.get("perception")).intValue(),
-                            ((Long) checkJson.get("stamina")).intValue(),
-                            ((Long) checkJson.get("gold")).intValue()
-                    );
-                    JSONObject successJson = (JSONObject) optionJson.get("successChange");
-                    ExpeditionChange successChange = new ExpeditionChange(
-                            gameState,
-                            iterateTargetEnum((String) successJson.get("target")),
-                            ((Long) successJson.get("perception")).intValue(),
-                            ((Long) successJson.get("stamina")).intValue(),
-                            ((Long) successJson.get("gold")).intValue()
-                    );
-                    JSONObject failureJson = (JSONObject) optionJson.get("failChange");
-                    ExpeditionChange failureChange = new ExpeditionChange(
-                            gameState,
-                            iterateTargetEnum((String) failureJson.get("target")),
-                            ((Long) failureJson.get("perception")).intValue(),
-                            ((Long) failureJson.get("stamina")).intValue(),
-                            ((Long) failureJson.get("gold")).intValue()
-                    );
-                    options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, check, successChange, failureChange));
-                }   //creates options first
-                if (options.size()<3){
-                    throw new IllegalStateException("Not enough expedition options"); //Could probably test these, not sure how tho
-                }
-                if (options.size()>5){
-                    throw new IllegalStateException("Too many expedition options");
-                }
-                expeditions.add(new Expedition(expeditionTitle, options)); //then creates expeditions
-            } allExpeditionSequences.add(new ExpeditionSequence(expeditionType,expeditions)); //finally sequences
-        }
-        return allExpeditionSequences;
+            allExpeditionSequences.add(new ExpeditionSequence(expeditionType,iterateExpeditions(jsonSequence)));}
+        return allExpeditionSequences; //finally sequences
     }
+
+    /**
+     * Iterates through each of our expeditions in the sequence, gets lesser fields, then returns list of expeditions.
+     * @param jsonSequence the current Sequence we're iterating through
+     * @return the List of Expeditions for this sequence
+     */
+    private List<Expedition> iterateExpeditions(JSONObject jsonSequence){
+        JSONArray expeditionsJson = (JSONArray) jsonSequence.get("sequence");
+        List<Expedition> expeditions = new ArrayList<>();
+        for (Object expTerm : expeditionsJson){ // through each expedition
+            JSONObject jsonExpedition = (JSONObject) expTerm;
+            String expeditionTitle = (String) jsonExpedition.get("message");
+            expeditions.add(new Expedition(expeditionTitle, iterateOptions(jsonExpedition) )); //then creates expeditions
+        } return expeditions; //returns all expeditions in a sequence
+    }
+
+    /**
+     * Iterates through each of our options in the expedition, gets lesser fields, then returns list of options.
+     * Throws error if any Expedition's set of options is less than 3, or greater than 5.
+     * @param jsonExpedition the current Expedition we're iterating through
+     * @return the List of ExpeditionOptions for this expedition.
+     */
+    private List<ExpeditionOption> iterateOptions(JSONObject jsonExpedition){
+        JSONArray optionsJson = (JSONArray) jsonExpedition.get("options");
+        List<ExpeditionOption> options = new ArrayList<>();
+        for (Object optTerm : optionsJson) { //goes through each expeditionOption
+            JSONObject optionJson = (JSONObject) optTerm;
+            String optionTitle = (String) optionJson.get("text");
+            String successMessage = (String) optionJson.get("success");
+            String failureMessage = (String) optionJson.get("failure");
+
+            JSONObject checkJson = (JSONObject) optionJson.get("check");
+            JSONObject successJson = (JSONObject) optionJson.get("successChange");
+            JSONObject failureJson = (JSONObject) optionJson.get("failChange");
+            options.add(new ExpeditionOption(optionTitle, successMessage, failureMessage, iterateCheck(checkJson),
+                    iterateChange(successJson), iterateChange(failureJson)));} //creates option
+
+        if (options.size()<3){
+            throw new IllegalStateException("Not enough expedition options");}
+        if (options.size()>5){
+            throw new IllegalStateException("Too many expedition options");}
+        return options; //returns list of options
+    }
+
+    /**
+     * Creates an ExpeditionCheck from the JSON variables
+     * JSON has numbers returned as Longs, Everything required is of type int so just method to get required ints
+     * @param checkJson the JSONObject that holds all json variables for an ExpeditionCheck
+     * @return said ExpeditionCheck
+     */
+    private ExpeditionCheck iterateCheck(JSONObject checkJson){
+        return new ExpeditionCheck(
+                this.gameState,
+                iterateTargetEnum((String) checkJson.get("target")),
+                ((Long) checkJson.get("perception")).intValue(),
+                ((Long) checkJson.get("stamina")).intValue(),
+                ((Long) checkJson.get("gold")).intValue());}
+
+    /**
+     * Creates an ExpeditionChange from the JSON variables
+     * JSON has numbers returned as Longs, Everything required is of type int so just method to get required ints
+     * @param changeJson the JSONObject that holds all json variables for an ExpeditionChange
+     * @return said ExpeditionChange
+     */
+    private ExpeditionChange iterateChange(JSONObject changeJson){
+        return new ExpeditionChange(
+                this.gameState,
+                iterateTargetEnum((String) changeJson.get("target")),
+                ((Long) changeJson.get("perception")).intValue(),
+                ((Long) changeJson.get("stamina")).intValue(),
+                ((Long) changeJson.get("gold")).intValue());}
+
+
 
     /**
      * Converts string from JSON into its corresponding expedition target enum

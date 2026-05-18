@@ -16,16 +16,17 @@ public class ExpeditionStorage {
     /**The static list of Sequences*/
     private static List<ExpeditionSequence> allExpeditions;
     /**
-     * Getter for the static expedition sequences which is the list of every sequence loaded from json
-     * @param gameState, needs to be passed down to Creator if Sequeunces aren't loaded, used to properly
-     *                   construct all ExpeditionChecks/Changes
+     * Getter for the static expedition sequences which is the list of every sequence loaded from JSON
+     * If the list is not loaded, gets it from {@link ExpeditionCreator}
+     * @param gameState, needs to be passed down to Creator if Sequences aren't loaded, used to properly
+     * construct all ExpeditionChecks/Changes
      * @return the static expeditionSequences, the list of every Sequence loaded from JSON
      *
      */
     public List<ExpeditionSequence> getAllExpeditions(GameState gameState) {
         if (allExpeditions == null) {
-            ExpeditionCreator creator = new ExpeditionCreator();
-            allExpeditions = creator.createExpeditions(gameState);
+            ExpeditionCreator creator = new ExpeditionCreator(gameState);
+            allExpeditions = creator.createExpeditions();
         }
         return allExpeditions;
     }
