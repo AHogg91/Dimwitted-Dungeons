@@ -110,6 +110,7 @@ public class ExpeditionController extends ScreenController{
      */
     public void updatePage(){
         goldAmount.setText("Gold: " + gameState.getGold());
+        goldAmount.setStyle("");
         displayAdventurers();
     }
 
@@ -232,20 +233,26 @@ public class ExpeditionController extends ScreenController{
             if (this.chosenOption == null){ // if nothing selected
                 return;
             } else { //confirmed option, run
-                this.chosenOption.attemptOption(); //Still need to update page
-                this.passedExpeditionOption = chosenOption.getPassedAttempt();
-                this.partyService.removeDeadAdventurers();
-                updatePage();
-                lockButtons();
+                try {
+                    this.chosenOption.attemptOption();
+                    this.passedExpeditionOption = chosenOption.getPassedAttempt();
+                    this.partyService.removeDeadAdventurers();
+                    updatePage();
+                    lockButtons();
 
-                if (gameState.getActiveParty().isEmpty()){
-                    navigator.launchScreen(new FinishController(navigator,gameState,
-                            false,"EVERYONE DIED!"));
+                    if (gameState.getActiveParty().isEmpty()){
+                        navigator.launchScreen(new FinishController(navigator,gameState,
+                                false,"EVERYONE DIED!"));
+                    }
+                    chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
+                    makeExpeditionChoice.setText("Move Forth!");
+                    makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
+                    this.confirmedOption = true;
+                } catch (IllegalStateException e) {
+                    goldAmount.setStyle("-fx-text-fill: red;");
                 }
-                chosenOptionMessage.setText(this.chosenOption.getCompletionMessage());
-                makeExpeditionChoice.setText("Move Forth!");
-                makeExpeditionChoice.setStyle("-fx-background-color: gold; -fx-border-color: #bfbfab");
-                this.confirmedOption = true;
+
+
             }
         } else { //this block attempts to change to the next expedition
             advanceSequence();

@@ -3,10 +3,12 @@ package seng201.team0.gui;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 /**
  * Class that handles navigation between various {@link ScreenController}s. This navigator
@@ -55,6 +57,7 @@ public class ScreenNavigator {
             rootPane.setCenter(setupParent);
             stage.setTitle(controller.getTitle());
             stage.setResizable(false); //Locks Screen Size
+            stage.getIcons().add(new Image(Objects.requireNonNull(ScreenNavigator.class.getResourceAsStream("/images/dimwitteddungeonsicon.png"))));
         } catch (IOException e) {
             e.printStackTrace();
         }

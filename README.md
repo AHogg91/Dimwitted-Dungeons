@@ -41,3 +41,5 @@ Wikipedia Commons - Angkor Temples
 - ***volcano.jpg*** https://en.wikipedia.org/wiki/File:Volcano_q.jpg
 Wikipedia Commons - Volcano 
 
+
+- ***dimwitteddungeonsicon.png*** https://game-icons.net/1x1/delapouite/castle.html#download - Creative commons image use 3 - by Delapouite
