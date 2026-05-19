@@ -25,8 +25,8 @@ public class ExpeditionCreator {
     private final GameState gameState;
 
     /**
-     * This method is what literally loads each iterable item from the JSON file using inputStream,
-     * which is a godsend, and allows us to load all our resources from a jar file, garnered from: <a href="https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/">...</a>
+     * This method is loads each iterable item from the JSON file using inputStream,
+     * and allows us to load all our resources from a jar file, garnered from: <a href="https://www.javaspring.net/blog/how-do-i-read-a-resource-file-from-a-java-jar-file/">...</a>
      * what actually iterates through the gathered information is the InputStreamReader, which extends reader,
      * and allows us to parse through the JSON information. What it returns is the ENTIRE JSON file, which
      * we can typeCast to a JSONArray, allowing us to index through.
@@ -35,7 +35,7 @@ public class ExpeditionCreator {
     private JSONArray loadExpeditions() {
         JSONParser ourParser = new JSONParser();
         try (InputStream inputStream = ExpeditionCreator.class.getResourceAsStream("/expeditions.json")) {
-            if (inputStream == null){ //only doing this cause it was freaking out
+            if (inputStream == null){ // checks if stream is null for easier debugging
                 throw new IllegalStateException("Input stream is null");
             }
             Object jsonObj = ourParser.parse((Reader) new InputStreamReader(inputStream, StandardCharsets.UTF_8 ));
@@ -45,7 +45,7 @@ public class ExpeditionCreator {
         } catch (ParseException e) {
             throw new RuntimeException("parsing failed", e);
         } catch (IOException e) {
-            throw new RuntimeException("IO error", e); //I don't even know what IO error means lol
+            throw new RuntimeException("IO error", e); // an input / output operation failed (general error)
         }
     }
 
