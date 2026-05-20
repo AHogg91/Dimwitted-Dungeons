@@ -38,7 +38,7 @@ public class ExpeditionController extends ScreenController{
     /** The type of expedition */
     private final ExpeditionType expeditionType;
     /** Party Service needed to make changes to party */
-    private PartyService partyService;
+    private final PartyService partyService;
 
     /** Option the player has highlighted but not yet confirmed. null if not selected any */
     private ExpeditionOption chosenOption = null;

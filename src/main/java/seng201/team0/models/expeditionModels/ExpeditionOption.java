@@ -15,6 +15,13 @@ public class ExpeditionOption {
     private String failureMessage;
     /** The text that appears after check */
     private String completionMessage;
+    /** The un-edited string of the option*/
+    private final String originalOptionDescription;
+    /** The un-edited message for the success change */
+    private final String originalSuccessMessage;
+    /** The un-edited message for the failure change */
+    private final String originalFailureMessage;
+
     /** The current expedition check */
     private final ExpeditionCheck currentCheck;
     /** the ExpeditionCheck, which has its own set of parameters to determine bar of check */
@@ -24,7 +31,7 @@ public class ExpeditionOption {
     /** boolean which is if the attempt was passed */
     private boolean passedAttempt;
     /**
-     * Expedition option constructor
+     * Expedition option constructor, sets 'original messages' that can be re-accessed to put in character names.
      * @param optionDescription, what's displayed on the optionButtons in the controller
      * @param successMessage, what to display if the check is Passed
      * @param failureMessage, what to display if the check is Failed
@@ -37,6 +44,10 @@ public class ExpeditionOption {
         this.optionDescription = optionDescription;
         this.successMessage = successMessage;
         this.failureMessage=failureMessage;
+        //
+        this.originalOptionDescription=this.optionDescription; //Required so we can 'reselect' chosen adventurers,
+        this.originalSuccessMessage=this.successMessage; // in the middle of expeditions.
+        this.originalFailureMessage=this.failureMessage;
         //
         this.currentCheck = currentCheck;
         this.successChange = successChange;
@@ -119,15 +130,15 @@ public class ExpeditionOption {
     public void iterateTargetText(){
         assertAllCharacters();
         if (currentCheck.getChosenAdventurer()!= null) {
-            this.optionDescription=optionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
-            this.failureMessage=failureMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
-            this.successMessage=successMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+            this.optionDescription=originalOptionDescription.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+            this.failureMessage=originalFailureMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
+            this.successMessage=originalSuccessMessage.replace("*"+currentCheck.getTarget().name()+"*",currentCheck.getChosenAdventurer().getName());
         }
         if (failureChange.getChosenAdventurer()!= null){
-            this.failureMessage=failureMessage.replace("*"+failureChange.getTarget().name()+"*",failureChange.getChosenAdventurer().getName());
+            this.failureMessage=originalFailureMessage.replace("*"+failureChange.getTarget().name()+"*",failureChange.getChosenAdventurer().getName());
         }
         if (successChange.getChosenAdventurer()!= null){
-            this.successMessage=successMessage.replace("*"+successChange.getTarget().name()+"*",successChange.getChosenAdventurer().getName());
+            this.successMessage=originalSuccessMessage.replace("*"+successChange.getTarget().name()+"*",successChange.getChosenAdventurer().getName());
         }
     }
 

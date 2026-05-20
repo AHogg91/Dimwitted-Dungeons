@@ -11,25 +11,23 @@ import java.util.Random;
  * Fundamentally simple service that just adjusts the entire gameState's activeParty, as well as getting specific members
  */
 public class PartyService {
-    /** List of the active party we are currently working with */
-    private List<Adventurer> activeParty;
-    /** Current gameState, used to remove dead members */
+    /** Current gameState, used to get all members and remove dead members */
     private final GameState gameState;
     /**
-     * Basic constructor, has access to GameState as apposed to just the party, so it can remove adventurers
+     * Basic constructor, has access to GameState, for accessing and managing adventurers.
      * @param gameState, just accesses the activeParty for continued use.
      */
     public PartyService(GameState gameState){
-        this.activeParty=gameState.getActiveParty();
         this.gameState=gameState;
     }
 
     /**
-     * Basic getter for the active party
-     * @return List of the activeParty
+     * Gets activeParty from gameState, privately used to re-define working party
+     * @return List of the active party we are currently working with
      */
     public List<Adventurer> getActiveParty(){
-        return this.activeParty;}
+        assert this.gameState != null;
+        return this.gameState.getActiveParty();}
 
     /**
      * Iterates through the entire party
@@ -37,7 +35,7 @@ public class PartyService {
      */
     public int partyTotalStamina(){
         int totalStamina = 0;
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             totalStamina+=adventurer.getStamina();
         } return totalStamina; }
 
@@ -47,7 +45,7 @@ public class PartyService {
      */
     public int partyTotalPerception(){
         int totalPerception = 0;
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             totalPerception+=adventurer.getPerception();
         } return totalPerception;}
 
@@ -57,7 +55,7 @@ public class PartyService {
      */
     public int partyTotalPay(){
         int totalPay = 0;
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             totalPay+=adventurer.getPay();
         } return totalPay;}
 
@@ -67,7 +65,7 @@ public class PartyService {
      * @param stamina integer of stamina amount to change by
      */
     public void changePartyStamina(int stamina){
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             adventurer.changeStamina(stamina);}}
 
     /**
@@ -76,7 +74,7 @@ public class PartyService {
      * @param perception integer of perception amount to change by
      */
     public void changePartyPerception(int perception){
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             adventurer.changePerception(perception);}}
 
     /**
@@ -86,7 +84,7 @@ public class PartyService {
      * @param pay integer of pay amount to change by
      */
     public void changePartyPay(int pay){
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             adventurer.changePay(pay);}}
 
     /**
@@ -94,8 +92,8 @@ public class PartyService {
      * For every adventurer in our party, dictates whether they have the highest stamina
      * @return Adventurer with the highest stamina, if multiple have equal highest, returns first instance*/
     public Adventurer getStrongestAdventurer(){
-        Adventurer strongest = this.activeParty.getFirst();
-        for (Adventurer adventurer : this.activeParty) {
+        Adventurer strongest = this.getActiveParty().getFirst();
+        for (Adventurer adventurer : this.getActiveParty()) {
             if (adventurer.getStamina() > strongest.getStamina()) {
                 strongest = adventurer;}}
         return strongest;
@@ -106,8 +104,8 @@ public class PartyService {
      * For every adventurer in our party, dictates whether they have the highest perception
      * @return Adventurer with the highest perception, if multiple have equal highest, returns first instance*/
     public Adventurer getPerceptiveAdventurer(){
-        Adventurer most_perceptive = this.activeParty.getFirst();
-        for (Adventurer adventurer : this.activeParty) {
+        Adventurer most_perceptive = this.getActiveParty().getFirst();
+        for (Adventurer adventurer : this.getActiveParty()) {
             if (adventurer.getPerception() > most_perceptive.getPerception()) {
                 most_perceptive = adventurer;}}
         return most_perceptive;
@@ -120,8 +118,8 @@ public class PartyService {
      */
     public Adventurer getRandomAdventurer(){
         Random rng = new Random();
-        int index = rng.nextInt(this.activeParty.size());
-        return this.activeParty.get(index);
+        int index = rng.nextInt(this.getActiveParty().size());
+        return this.getActiveParty().get(index);
     }
 
     /**
@@ -130,7 +128,7 @@ public class PartyService {
      */
     public List<Adventurer> getDeadMembers(){
         List<Adventurer> deadMembers = new ArrayList<>();
-        for (Adventurer adventurer: this.activeParty){
+        for (Adventurer adventurer: this.getActiveParty()){
             if (adventurer.getStamina()<=0){
                 deadMembers.add(adventurer);
             }

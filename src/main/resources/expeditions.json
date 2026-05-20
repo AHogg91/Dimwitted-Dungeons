@@ -25,17 +25,17 @@
             "text": "Throw the troll some Gold (50)",
             "success": "'Mhm cheers mate, what's this for?', you continue onwards...",
             "failure": "'Not a lot there bro, He spits in everybody's face and walks off'",
-            "check": { "target": "PARTY", "stamina": 35, "perception": 30, "gold": 200 },
+            "check": { "target": "PARTY", "stamina": 5, "perception": 35, "gold": 50 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 5, "gold": -50 },
             "failChange": { "target": "PARTY", "stamina": -2, "perception": -6, "gold": -50 }
           },
           {
             "text": "Say hello to the troll and walk past",
             "success": "The troll is gobsmacked, and in shock, lets you pass",
-            "failure": "'WHAT?!' the troll lunges at random member",
+            "failure": "'WHAT?!' the troll lunges at *RANDOM*",
             "check": { "target": "PARTY", "stamina": 80, "perception": 40, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 4, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -20, "gold": -20 }
+            "failChange": { "target": "RANDOM", "stamina": -10, "perception": -10, "gold": 0 }
           }
         ]
       },
@@ -64,7 +64,7 @@
             "failure": "An Ogre steps out from the darkness, and with one kick, sends the party flying",
             "check": { "target": "PARTY", "stamina": 70, "perception": 70, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 0, "perception": 0, "gold": 250 },
-            "failChange": { "target": "PARTY", "stamina": -4, "perception": -2, "gold": -50 }
+            "failChange": { "target": "PARTY", "stamina": -5, "perception": -5, "gold": 0 }
           },
           {
             "text": "Ignore it and move on",
@@ -93,7 +93,7 @@
             "failure": "Coward. You trip over roots and your supplies get covered in mud.",
             "check": { "target": "PARTY", "stamina": 20, "perception": 30, "gold": 0 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 0, "gold": 0 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -20 }
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": 0 }
           },
           {
             "text": "Set a trap",
@@ -130,10 +130,10 @@
             "failChange": { "target": "STRONGEST", "stamina": -3, "perception": -3, "gold": 0 }
           },
           {
-            "text": "Offer it some food",
-            "success": "'A fair trade,' it squeaks, leading you briefly toward the path before darting off. You feel… slightly endorsed.",
+            "text": "Offer it some food and gold (25)",
+            "success": "'A fair trade,' it squeaks, leaving to you it's treasures, before darting off. You feel… slightly endorsed.",
             "failure": "It sniffs, looks offended, and throws your offering back. It then aggressively squeaks toward the forest ahead before leaving.",
-            "check": { "target": "PARTY", "stamina": 70, "perception": 0, "gold": 25 },
+            "check": { "target": "PARTY", "stamina": 65, "perception": 0, "gold": 25 },
             "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": 200 },
             "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -25 }
           }
@@ -432,7 +432,7 @@
                 "target": "PARTY",
                 "stamina": -2,
                 "perception": -2,
-                "gold": -20
+                "gold": 0
               }
             },
             {
@@ -853,7 +853,7 @@
             },
             {
               "text": "Bribe the gate attendant (50 gold)",
-              "success": "The attendant pockets the gold and directs you to a quieter entrance. Efficient, if morally thin.",
+              "success": "The attendant happily takes half the gold and directs you to a quieter entrance. Efficient, if morally thin.",
               "failure": "The attendant takes the gold and still calls for a second opinion. That was a bad deal.",
               "check": {
                 "target": "PARTY",
@@ -1662,13 +1662,13 @@
           "message": "Dust hangs in the air like old thoughts. Somewhere in the stacks, a reading lamp is still lit, as though the room is expecting a question.",
           "options": [
             {
-              "text": "Ask for directions at the desk",
-              "success": "A hidden attendant points you toward the archive wing and accepts a reasonable fee.",
-              "failure": "No one answers, and the lamp flickers once in what feels suspiciously like mockery.",
+              "text": "Ask for directions at the desk, for a fee (30)",
+              "success": "A hidden attendant points you toward the archive wing and accepts a more reasonable fee.",
+              "failure": "A tentacle shoots out from the darkness, grabbing your gold... and nothing else happens...",
               "check": {
                 "target": "PARTY",
                 "stamina": 25,
-                "perception": 35,
+                "perception": 50,
                 "gold": 30
               },
               "successChange": {
@@ -1681,7 +1681,7 @@
                 "target": "PARTY",
                 "stamina": 0,
                 "perception": 0,
-                "gold": -20
+                "gold": -30
               }
             },
             {
@@ -2198,19 +2198,19 @@
             "failChange": { "target": "RANDOM", "stamina": -8, "perception": -2, "gold": 0 }
           },
           {
-            "text": "Offer to pay the overdue library fees (200 gold)",
+            "text": "Offer to pay the overdue library fees (50 gold)",
             "success": "The tentacled librarian is so shocked someone actually paid that he refunds part of it and gives you a map.",
             "failure": "The fees included 600 years of interest, the librarian doesn't look too happy you're about to rescind your offer...",
-            "check": { "target": "PARTY", "stamina": 25, "perception": 45, "gold": 200 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 3, "gold": -40 },
-            "failChange": { "target": "PARTY", "stamina": -2, "perception": -3, "gold": -200 }
+            "check": { "target": "PARTY", "stamina": 25, "perception": 45, "gold": 50 },
+            "successChange": { "target": "PARTY", "stamina": 2, "perception": 5, "gold": -40 },
+            "failChange": { "target": "PARTY", "stamina": -2, "perception": -3, "gold": -50 }
           },
           {
             "text": "Ask the flayers to teach *PERCEPTIVE* a high level spell",
             "success": "Being creatures of wisdom, they agree to teach *PERCEPTIVE* how to transmute gold, from their own blood.",
             "failure": "*RANDOM* accidentally learns a spell that turns water into mayonnaise.",
             "check": { "target": "PERCEPTIVE", "stamina": 22, "perception": 50, "gold": 0 },
-            "successChange": { "target": "PARTY", "stamina": -20, "perception": 6, "gold": 500 },
+            "successChange": { "target": "PERCEPTIVE", "stamina": -10, "perception": 6, "gold": 500 },
             "failChange": { "target": "RANDOM", "stamina": -3, "perception": -6, "gold": 0 }
           }
         ]
@@ -2246,8 +2246,8 @@
             "text": "Bribe the raven with shiny coins (70 gold)",
             "success": "The raven takes fewer coins than expected because it groans it 'likes your mouth flaps'.",
             "failure": "The raven steals the money then immediately flies into a wall, you notice it doesn't have eyes.",
-            "check": { "target": "PARTY", "stamina": 20, "perception": 35, "gold": 70 },
-            "successChange": { "target": "PARTY", "stamina": 2, "perception": 2, "gold": -30 },
+            "check": { "target": "PARTY", "stamina": 40, "perception": 60, "gold": 70 },
+            "successChange": { "target": "PARTY", "stamina": 5, "perception": 10, "gold": -30 },
             "failChange": { "target": "PARTY", "stamina": -2, "perception": -2, "gold": -70 }
           }
         ]
