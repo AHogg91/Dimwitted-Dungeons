@@ -304,14 +304,14 @@ public class ExpeditionController extends ScreenController{
             gameState.spendGold(partyService.partyTotalPay());
         } catch(Exception e){ //spendGold throws exception if total < 0, this way we can still display gold had on finishScreen
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"YOU ARE BROKE! CANT PAY YOUR WAGES!"));
+                    false,"YOU ARE BROKE! CANT PAY WAGES!"));
             return;
         }
         partyService.changePartyStamina(-5); //static stamina loss
         partyService.removeDeadAdventurers();
         if (gameState.getActiveParty().isEmpty()){
             navigator.launchScreen(new FinishController(navigator,gameState,
-                    false,"The party collapses in exhaustion, no stamina to make it back home..."));
+                    false,"The party collapses in exhaustion"));
             return;
         }
         if (Math.random() <= 1.0 / 2) {
