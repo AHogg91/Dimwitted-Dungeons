@@ -9,7 +9,7 @@
 
 ## How To Run The Jar
 
-1. Download the jar from the learn submission 
+1. Download the zip folder from the learn submission and extract it
 2. Open a terminal in the folder the jar is located in 
 3. Run the jar with `java -jar ahq12_jch505_DimwittedDungeons.jar`
 
